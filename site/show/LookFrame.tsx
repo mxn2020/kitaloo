@@ -36,7 +36,8 @@ export function LookFrame({
     setRoom(one.clientWidth);
     return () => watch.disconnect();
   }, []);
-  const screen = room < 480 ? PHONE : { width, height };
+  // A single part needs no phone around it.
+  const screen = room < 480 && width > 600 ? PHONE : { width, height };
   const scale = room / screen.width;
   return (
     <div ref={box} className="look-frame" style={{ height: screen.height * scale }}>

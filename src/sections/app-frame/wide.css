@@ -1,6 +1,9 @@
 /* The four drawings of the frame where there is room. */
 @layer kitaloo.sets {
   @container k-frame (min-width: 54rem) {
+    [data-k="frame-main"] {
+      padding-block-start: calc(var(--k-gap-xl) * 0.9);
+    }
     [data-k="frame-phone"] {
       display: none;
     }

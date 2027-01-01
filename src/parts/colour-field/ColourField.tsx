@@ -1,7 +1,7 @@
 import { useEffect, useState } from "react";
 import { bit, type Pieces } from "../../core/Bit";
 import { useValue } from "../../core/useValue";
-import { isHex } from "../../theme/colour";
+import { isHex, toHex, toLch } from "../../theme/colour";
 import { enParts } from "../../words/en/parts";
 import { useWords } from "../../words/useWords";
 import { Field, FieldBox, type FieldPiece, type FieldShared } from "../field/Field";
@@ -60,7 +60,12 @@ export function ColourField(props: ColourFieldProps) {
           {...bit("field-input", pieces?.input)}
           value={text}
           onValueChange={type}
-          onBlur={() => setText(colour)}
+          onBlur={() => {
+            // "#f60" is a whole colour too, but only once nobody types on.
+            const hex = text.startsWith("#") ? text : `#${text}`;
+            if (!isHex(hex)) setText(colour);
+            else setColour(toHex(toLch(hex)));
+          }}
           spellCheck={false}
           autoComplete="off"
           maxLength={7}

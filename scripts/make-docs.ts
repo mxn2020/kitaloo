@@ -54,7 +54,13 @@ function variablesIn(css: string): Variable[] {
       if (css[at] === ")") depth--;
     }
     if (!themeNames.has(name) && !found.has(name))
-      found.set(name, css.slice(from, at - 1).replace(/\s+/g, " ").trim());
+      found.set(
+        name,
+        css
+          .slice(from, at - 1)
+          .replace(/\s+/g, " ")
+          .trim(),
+      );
   }
   return [...found].map(([name, fallback]) => ({ name, fallback }));
 }
@@ -84,9 +90,9 @@ async function describe(unit: Unit): Promise<UnitDoc> {
       ...[...code.matchAll(/(?:\bk=|data-k=|\bk: )"([\w-]+)"/g)].map((one) => one[1] ?? ""),
       ...[...code.matchAll(/\bbit\("([\w-]+)"/g)].map((one) => one[1] ?? ""),
     ]),
-    states: unique([...css.matchAll(/\[((?:data|aria)-[\w-]+)(?:=[^\]]*)?\]/g)].map((one) => one[1] ?? "")).filter(
-      (one) => one !== "data-k",
-    ),
+    states: unique(
+      [...css.matchAll(/\[((?:data|aria)-[\w-]+)(?:=[^\]]*)?\]/g)].map((one) => one[1] ?? ""),
+    ).filter((one) => one !== "data-k"),
     variables: variablesIn(css),
     uses: units.filter((one) => one !== unit && inside.includes(one.folder)).map((one) => one.name),
     size: { js: kb(size.js), css: kb(size.css) },
@@ -102,7 +108,14 @@ mkdirSync(join(out, "parts"), { recursive: true });
 const write = (name: string, text: string) => writeFileSync(join(out, name), text);
 const json = (value: unknown) => `${JSON.stringify(value, null, 2)}\n`;
 for (const one of docs) write(`parts/${one.name}.json`, json(one));
-const index = docs.map(({ name, title, level, what, size, example }) => ({ name, title, level, what, size, lines: example.split("\n").length }));
+const index = docs.map(({ name, title, level, what, size, example }) => ({
+  name,
+  title,
+  level,
+  what,
+  size,
+  lines: example.split("\n").length,
+}));
 write("parts.json", json(index));
 // The website shows this list before anything is fetched.
 mkdirSync(join(root, "site/made"), { recursive: true });
@@ -134,7 +147,9 @@ write(
           .map((one) => `- [${one.title}](/parts/${one.name}.json): ${first(one.what)}`)
           .join("\n")}`,
     )
-    .join("\n\n")}\n\n## More\n\n- [Everything in one file](/llms-full.txt): props and examples of all units\n`,
+    .join(
+      "\n\n",
+    )}\n\n## More\n\n- [Everything in one file](/llms-full.txt): props and examples of all units\n`,
 );
 const line = (one: PartDoc["props"][number]) =>
   `- ${one.name}${one.isRequired ? "" : "?"}: ${one.type}${one.default ? ` = ${one.default}` : ""}${one.what ? ` (${one.what})` : ""}`;
@@ -144,8 +159,13 @@ write(
     .map(
       (one) =>
         `## ${one.title} (kitaloo/${one.name})\n\n${one.parts
-          .map((part) => `### <${part.name}>\n${part.what}\n${part.props.map(line).join("\n")}${part.alsoTakes ? `\n- and all attributes of <${part.alsoTakes}>` : ""}`)
-          .join("\n\n")}\n\nVariables: ${one.variables.map((v) => v.name).join(", ") || "only those of the theme"}\n\n\`\`\`tsx\n${one.example}\`\`\``,
+          .map(
+            (part) =>
+              `### <${part.name}>\n${part.what}\n${part.props.map(line).join("\n")}${part.alsoTakes ? `\n- and all attributes of <${part.alsoTakes}>` : ""}`,
+          )
+          .join(
+            "\n\n",
+          )}\n\nVariables: ${one.variables.map((v) => v.name).join(", ") || "only those of the theme"}\n\n\`\`\`tsx\n${one.example}\`\`\``,
     )
     .join("\n\n")}\n`,
 );
@@ -153,8 +173,12 @@ write(
 const holes = docs.flatMap((one) => [
   ...(one.what ? [] : [`${one.name}: no sentence about it`]),
   ...one.parts.flatMap((part) => (part.what ? [] : [`${one.name}: <${part.name}> has no comment`])),
-  ...([...one.parts, ...one.functions].every((part) => !part.short.length) ? [`${one.name}: no @example`] : []),
+  ...([...one.parts, ...one.functions].every((part) => !part.short.length)
+    ? [`${one.name}: no @example`]
+    : []),
 ]);
 for (const one of holes) console.error(one);
-console.log(`docs: ${docs.length} units, ${docs.reduce((sum, one) => sum + one.parts.length, 0)} components, ${holes.length} holes`);
+console.log(
+  `docs: ${docs.length} units, ${docs.reduce((sum, one) => sum + one.parts.length, 0)} components, ${holes.length} holes`,
+);
 if (holes.length) process.exitCode = 1;

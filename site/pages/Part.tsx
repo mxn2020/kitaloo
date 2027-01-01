@@ -97,6 +97,26 @@ export default function Part({ name }: { name: string }) {
           </>
         )}
       </p>
+      <section>
+        <h2>{say("part.looks")}</h2>
+        <div className="in-looks" data-level={info.level}>
+          {(Object.keys(looks) as LookName[]).map((one) => (
+            <figure key={one}>
+              <figcaption>{looks[one].name}</figcaption>
+              <Seen height="12rem">
+                <LookFrame
+                  theme={looks[one]}
+                  isPicture
+                  width={info.level === "parts" ? 460 : 900}
+                  height={info.level === "parts" ? 300 : 620}
+                >
+                  <div className={isFull ? undefined : "look-pad"}>{example}</div>
+                </LookFrame>
+              </Seen>
+            </figure>
+          ))}
+        </div>
+      </section>
       {isLost && <Banner kind="bad">/parts/{name}.json</Banner>}
       {details && (
         <>
@@ -135,26 +155,6 @@ export default function Part({ name }: { name: string }) {
         </>
       )}
       {!details && !isLost && <Skeleton lines={6} />}
-      <section>
-        <h2>{say("part.looks")}</h2>
-        <div className="in-looks" data-level={info.level}>
-          {(Object.keys(looks) as LookName[]).map((one) => (
-            <figure key={one}>
-              <figcaption>{looks[one].name}</figcaption>
-              <Seen height="12rem">
-                <LookFrame
-                  theme={looks[one]}
-                  isPicture
-                  width={info.level === "parts" ? 460 : 900}
-                  height={info.level === "parts" ? 300 : 620}
-                >
-                  <div className={isFull ? undefined : "look-pad"}>{example}</div>
-                </LookFrame>
-              </Seen>
-            </figure>
-          ))}
-        </div>
-      </section>
     </div>
   );
 }

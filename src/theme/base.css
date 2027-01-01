@@ -32,8 +32,8 @@
     --k-on-bad: light-dark(#ffffff, #250e0b);
     --k-veil: light-dark(#14161873, #000203b3);
     --k-shade: light-dark(#141618, #000203);
-    --k-font: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
-    --k-font-head: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+    --k-font: system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+    --k-font-head: system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
     --k-font-mono: ui-monospace, "SF Mono", Menlo, Consolas, monospace;
     --k-text: 1rem;
     --k-text-small: 0.9rem;
@@ -68,12 +68,8 @@
     --k-control-big: 3.05rem;
     --k-control-pad: 12.8px;
     --k-shadow-control: 0 1px 2px color-mix(in srgb, var(--k-shade) 10%, transparent);
-    --k-shadow-card:
-      0 1px 2px color-mix(in srgb, var(--k-shade) 10%, transparent),
-      0 6px 16px -6px color-mix(in srgb, var(--k-shade) 18%, transparent);
-    --k-shadow-high:
-      0 2px 6px color-mix(in srgb, var(--k-shade) 12%, transparent),
-      0 18px 48px -12px color-mix(in srgb, var(--k-shade) 34%, transparent);
+    --k-shadow-card: 0 1px 2px color-mix(in srgb, var(--k-shade) 10%, transparent), 0 6px 16px -6px color-mix(in srgb, var(--k-shade) 18%, transparent);
+    --k-shadow-high: 0 2px 6px color-mix(in srgb, var(--k-shade) 12%, transparent), 0 18px 48px -12px color-mix(in srgb, var(--k-shade) 34%, transparent);
     --k-press: 0px;
     --k-fast: 120ms;
     --k-slow: 260ms;

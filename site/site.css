@@ -219,7 +219,7 @@
 .runner-part > :is([data-k="field"], [data-k="stepper"]) {
   width: 100%;
 }
-@container k-frame (max-width: 62rem) {
+@container k-frame (max-width: 70rem) {
   .runner {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }

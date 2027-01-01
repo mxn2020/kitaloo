@@ -154,8 +154,12 @@
     text-align: center;
   }
   [data-k="frame-phone"] [data-k="place-label"] {
+    display: -webkit-box;
     max-width: 100%;
-    white-space: nowrap;
+    overflow-wrap: anywhere;
+    hyphens: auto;
+    -webkit-box-orient: vertical;
+    -webkit-line-clamp: 2;
   }
   [data-k="frame-phone"] [data-k="icon"] {
     width: 1.4rem;

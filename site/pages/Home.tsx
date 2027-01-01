@@ -1,3 +1,4 @@
+import { lazy, Suspense } from "react";
 import { Button } from "kitaloo/button";
 import { IconPaint } from "kitaloo/icon";
 import { PageHead } from "kitaloo/page-head";
@@ -6,11 +7,13 @@ import { looks } from "kitaloo/looks";
 import { countOf } from "../parts";
 import { Code } from "../show/Code";
 import { LookFrame } from "../show/LookFrame";
-import { Runner } from "../show/Runner";
 import { WAYS } from "../show/snippets";
-import { Workshop } from "../show/Workshop";
 import { setEditing, setLook, useSite } from "../store";
 import { useSay } from "../words";
+
+// Both bring half the kit along; the head of the page need not wait for that.
+const Runner = lazy(() => import("../show/Runner").then((one) => ({ default: one.Runner })));
+const Workshop = lazy(() => import("../show/Workshop").then((one) => ({ default: one.Workshop })));
 
 export function Home() {
   const say = useSay();
@@ -45,7 +48,9 @@ export function Home() {
         />
       </div>
       <section>
-        <Runner />
+        <Suspense fallback={<div className="runner" style={{ height: "39rem" }} />}>
+          <Runner />
+        </Suspense>
         <div className="caption">
           <h2>{say("home.sprue")}</h2>
           <p>{say("home.sprue.lead")}</p>
@@ -59,7 +64,9 @@ export function Home() {
           </p>
         </div>
         <LookFrame theme={theme} mode={mode} height={820}>
-          <Workshop />
+          <Suspense>
+            <Workshop />
+          </Suspense>
         </LookFrame>
       </section>
       <section>

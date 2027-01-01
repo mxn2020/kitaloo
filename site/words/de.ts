@@ -3,7 +3,7 @@ import type { SiteWords } from "./en";
 export const de: SiteWords = {
   "nav.home": "Start",
   "nav.parts": "Bauteile",
-  "nav.looks": "Gestalten",
+  "nav.looks": "Stile",
   "nav.guide": "Anleitung",
   "nav.github": "Quelltext",
   "tool.look": "Aussehen ändern",
@@ -20,10 +20,10 @@ export const de: SiteWords = {
   "home.sprue": "Jedes Bauteil lässt sich einzeln herauslösen",
   "home.sprue.lead":
     "Laden Sie eines, dann wird nur dieses geladen. Auf dem Schild steht, was es gepackt und ohne React wiegt.",
-  "home.screen": "Dieselbe Seite in der Gestalt, die Sie gewählt haben",
+  "home.screen": "Dieselbe Seite in dem Stil, den Sie gewählt haben",
   "home.screen.lead":
     "Eine Fahrradwerkstatt aus dem Baukasten. Sie funktioniert: sortieren, suchen, Zeilen auswählen.",
-  "home.screen.all": "In allen acht Gestalten ansehen",
+  "home.screen.all": "In allen acht Stilen ansehen",
   "home.ways": "Vier Wege zum eigenen Aussehen",
   "home.ways.lead":
     "Von einem Wert bis zu jeder einzelnen Linie. Die meisten brauchen den ersten und ein wenig vom zweiten.",
@@ -56,7 +56,7 @@ export const de: SiteWords = {
   "level.sections.lead": "Größere Stücke einer Seite.",
   "level.screens.lead": "Fertig mit allen Zuständen; Ihre App füllt einen Adapter aus.",
   "part.code": "Code",
-  "part.looks": "In allen acht Gestalten",
+  "part.looks": "In allen acht Stilen",
   "part.values": "Werte dieses Bauteils",
   "part.values.lead": "Tippen Sie einen Wert ein, und das Beispiel oben ändert sich sofort.",
   "part.values.none": "Es benutzt nur die Werte der Gestaltungsdatei.",
@@ -73,9 +73,9 @@ export const de: SiteWords = {
   "part.uses": "Darin steckt",
   "part.weight": "{js} kB Skript, {css} kB Stil",
   "part.also": "Es nimmt auch alle Attribute von <{tag}>.",
-  "looks.title": "Eine Seite, acht Gestalten",
+  "looks.title": "Eine Seite, acht Stile",
   "looks.lead":
-    "Achtmal derselbe Code. Keine Gestalt hat eine eigene Zeile CSS: nur Werte und die Wahl, wie jedes Bauteil gezeichnet wird.",
+    "Achtmal derselbe Code. Kein Stil hat eine eigene Zeile CSS: nur Werte und die Wahl, wie jedes Bauteil gezeichnet wird.",
   "looks.take": "Für diese Seite benutzen",
   "looks.here": "So sehen Sie gerade alles",
   "looks.open": "Seite öffnen",

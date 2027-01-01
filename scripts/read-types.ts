@@ -33,20 +33,24 @@ const config = ts.parseJsonConfigFileContent(
 );
 const program = ts.createProgram(config.fileNames, config.options);
 const checker = program.getTypeChecker();
-const FORMAT =
-  ts.TypeFormatFlags.NoTruncation | ts.TypeFormatFlags.InTypeAlias;
+const FORMAT = ts.TypeFormatFlags.NoTruncation | ts.TypeFormatFlags.InTypeAlias;
 
 const textOf = (symbol: ts.Symbol) =>
-  ts.displayPartsToString(symbol.getDocumentationComment(checker)).replace(/\s*\n\s*/g, " ").trim();
+  ts
+    .displayPartsToString(symbol.getDocumentationComment(checker))
+    .replace(/\s*\n\s*/g, " ")
+    .trim();
 const ours = (symbol: ts.Symbol) =>
-  symbol.declarations?.some((one) => !one.getSourceFile().fileName.includes("node_modules")) ?? false;
+  symbol.declarations?.some((one) => !one.getSourceFile().fileName.includes("node_modules")) ??
+  false;
 
 function defaultsOf(node: ts.FunctionDeclaration): Map<string, string> {
   const out = new Map<string, string>();
   const take = (pattern: ts.BindingName | undefined) => {
     if (!pattern || !ts.isObjectBindingPattern(pattern)) return;
     for (const one of pattern.elements)
-      if (one.initializer) out.set((one.propertyName ?? one.name).getText(), one.initializer.getText());
+      if (one.initializer)
+        out.set((one.propertyName ?? one.name).getText(), one.initializer.getText());
   };
   take(node.parameters[0]?.name);
   // Long components open their props in the first lines of the body.
@@ -89,7 +93,15 @@ function propsOf(node: ts.FunctionDeclaration): { props: PropDoc[]; alsoTakes?: 
   return { props, ...(native ? { alsoTakes: elementOf(source) } : {}) };
 }
 const elementOf = (name = "") =>
-  /Link/.test(name) ? "a" : /Card/.test(name) ? "section" : /Area/.test(name) ? "textarea" : /Button/.test(name) ? "button" : "input";
+  /Link/.test(name)
+    ? "a"
+    : /Card/.test(name)
+      ? "section"
+      : /Area/.test(name)
+        ? "textarea"
+        : /Button/.test(name)
+          ? "button"
+          : "input";
 
 export function read(unit: Unit): { parts: PartDoc[]; functions: FunctionDoc[]; types: string[] } {
   const parts: PartDoc[] = [];
@@ -127,7 +139,11 @@ export function read(unit: Unit): { parts: PartDoc[]; functions: FunctionDoc[]; 
         });
       else if (ts.isFunctionDeclaration(node) || ts.isVariableDeclaration(node)) {
         const type = checker.getTypeOfSymbolAtLocation(one, node);
-        functions.push({ ...shared, short: tags.map((tag) => ts.displayPartsToString(tag.text)), signature: checker.typeToString(type, node, FORMAT) });
+        functions.push({
+          ...shared,
+          short: tags.map((tag) => ts.displayPartsToString(tag.text)),
+          signature: checker.typeToString(type, node, FORMAT),
+        });
       } else types.push(one.name);
     }
   }

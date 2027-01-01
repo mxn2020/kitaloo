@@ -26,8 +26,8 @@
     gap: 6px;
   }
   [data-k="colour-swatch"] {
-    width: max(1.75rem, calc(var(--k-touch) * 0.82));
-    height: max(1.75rem, calc(var(--k-touch) * 0.82));
+    width: max(1.75rem, var(--k-touch));
+    height: max(1.75rem, var(--k-touch));
     padding: 0;
     border: 1px solid var(--k-edge);
     border-radius: min(var(--k-colour-swatch-corner, var(--k-corner)), 50%);

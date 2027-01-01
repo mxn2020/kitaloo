@@ -76,7 +76,7 @@
     align-items: center;
     gap: 0.5em;
     max-width: 100%;
-    min-height: max(1.9em, calc(var(--k-touch) * 0.8));
+    min-height: max(1.9em, var(--k-touch));
     padding: 0.15em 0.7em;
     border: 1px solid transparent;
     border-radius: min(var(--k-filter-chip-corner, var(--k-corner)), 2em);
