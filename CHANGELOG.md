@@ -8,7 +8,7 @@ New
 
 - `kitaloo/question`: `await confirm({ title, lead, doLabel, isDanger, onDo })` and `await ask({ title, label, doLabel, start, check, onDo })`. Put one `<Questions />` in the app. 7 kB, in the browser's own `<dialog>`; the focus starts on "Cancel" and returns to where it was
 - Installing without npm: each release has the built package as one file
-- `SignIn`: `here` says who is signed in and offers to go on or to change; `startAfresh` may answer `"leaving"`; throw `CodeStays` when the code was right and has to stay
+- `SignIn`: `start="code"` asks only for the address first, with the password as the second way; `here` says who is signed in and offers to go on or to change; `startAfresh` may answer `"leaving"`; throw `CodeStays` when the code was right and has to stay
 - `Account`: `isProven` asks for the code before the window for a new address, a password or deleting opens; `needsOldPassword: false`, `removePassword`, `deleteNote`
 
 Better
