@@ -43,8 +43,8 @@
 }
 .mark-k {
   fill: var(--k-accent);
-  stroke: color-mix(in srgb, var(--k-ink) 55%, transparent);
-  stroke-width: 0.8;
+  stroke: currentColor;
+  stroke-width: 1;
 }
 .stack,
 .home {

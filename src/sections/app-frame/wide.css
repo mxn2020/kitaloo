@@ -63,8 +63,11 @@
       padding-inline: 6px;
     }
     [data-k="frame"][data-look="rail"] > [data-k="frame-bar"] > [data-k="frame-brand"] {
+      flex-direction: column;
       justify-content: center;
+      gap: 2px;
       font-size: var(--k-text-small);
+      text-align: center;
     }
     [data-k="frame"][data-look="rail"] > [data-k="frame-bar"] > [data-k="frame-places"] {
       align-self: stretch;
