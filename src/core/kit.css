@@ -1,0 +1,27 @@
+@layer kitaloo.parts {
+  [data-k="kit"] {
+    color-scheme: inherit;
+    background: var(--k-kit-ground, var(--k-ground));
+    color: var(--k-ink);
+    font-family: var(--k-font);
+    font-size: var(--k-text);
+    font-weight: var(--k-weight);
+    line-height: var(--k-line-height);
+    -webkit-text-size-adjust: 100%;
+    -webkit-tap-highlight-color: transparent;
+  }
+  [data-k="kit"][data-mode="light"] {
+    color-scheme: light;
+  }
+  [data-k="kit"][data-mode="dark"] {
+    color-scheme: dark;
+  }
+  [data-k="kit"][data-mode="system"] {
+    color-scheme: light dark;
+  }
+  /* Above everything of its own place, and never in the way when empty. */
+  [data-k="kit-portal"] {
+    position: relative;
+    z-index: var(--k-kit-portal-level, 50);
+  }
+}

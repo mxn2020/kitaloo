@@ -1,0 +1,52 @@
+@layer kitaloo.parts {
+  [data-k="badge"] {
+    --_tint: var(--k-fill-more);
+    --_ink: var(--k-ink);
+    --_solid: var(--k-ink);
+    --_on: var(--k-paper);
+    display: inline-flex;
+    align-items: center;
+    gap: 0.3em;
+    max-width: 100%;
+    padding: 0.15em 0.6em;
+    border: 1px solid transparent;
+    border-radius: min(var(--k-badge-corner, var(--k-corner-small)), 2em);
+    background: var(--_tint);
+    color: var(--_ink);
+    font-size: var(--k-badge-text, var(--k-text-small));
+    font-weight: var(--k-weight-strong);
+    line-height: 1.4;
+  }
+  [data-k="badge"][data-kind="accent"] {
+    --_tint: var(--k-tint);
+    --_ink: var(--k-on-tint);
+    --_solid: var(--k-accent);
+    --_on: var(--k-on-accent);
+  }
+  [data-k="badge"][data-kind="good"] {
+    --_tint: var(--k-good-tint);
+    --_ink: var(--k-good-ink);
+    --_solid: var(--k-good);
+    --_on: var(--k-on-good);
+  }
+  [data-k="badge"][data-kind="warn"] {
+    --_tint: var(--k-warn-tint);
+    --_ink: var(--k-warn-ink);
+    --_solid: var(--k-warn);
+    --_on: var(--k-on-warn);
+  }
+  [data-k="badge"][data-kind="bad"] {
+    --_tint: var(--k-bad-tint);
+    --_ink: var(--k-bad-ink);
+    --_solid: var(--k-bad);
+    --_on: var(--k-on-bad);
+  }
+  [data-k="badge"][data-look="solid"] {
+    background: var(--_solid);
+    color: var(--_on);
+  }
+  [data-k="badge"][data-look="line"] {
+    border-color: currentColor;
+    background: none;
+  }
+}

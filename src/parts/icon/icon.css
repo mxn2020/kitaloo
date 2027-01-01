@@ -1,0 +1,15 @@
+@layer kitaloo.parts {
+  [data-k="icon"] {
+    flex: none;
+    fill: none;
+    stroke: currentColor;
+    stroke-width: var(--k-icon-stroke);
+    stroke-linecap: var(--k-icon-ends);
+    stroke-linejoin: var(--k-icon-joins);
+    vertical-align: -0.25em;
+  }
+  /* Arrows point the other way where reading goes right to left. */
+  [data-k="icon"][data-turns]:dir(rtl) {
+    transform: scaleX(-1);
+  }
+}

@@ -1,0 +1,114 @@
+@layer kitaloo.parts {
+  [data-k="tabs"] {
+    min-width: 0;
+  }
+  [data-k="tabs-list"] {
+    position: relative;
+    display: flex;
+    gap: var(--k-tabs-gap, var(--k-gap-l));
+    overflow-x: auto;
+    overscroll-behavior-x: contain;
+    scrollbar-width: none;
+    border-bottom: max(1px, var(--k-border)) solid var(--k-line);
+  }
+  [data-k="tab"] {
+    display: inline-flex;
+    flex: none;
+    align-items: center;
+    gap: 0.45em;
+    min-height: max(var(--k-control), var(--k-touch));
+    padding: 0 2px;
+    border: 0;
+    background: none;
+    color: var(--k-soft);
+    font: inherit;
+    font-weight: var(--k-weight-strong);
+    white-space: nowrap;
+    cursor: pointer;
+    touch-action: manipulation;
+  }
+  [data-k="tab"]:focus-visible {
+    outline-offset: -3px;
+  }
+  [data-k="tab"]:is(:hover, [data-active]) {
+    color: var(--k-ink);
+  }
+  [data-k="tab"][data-disabled] {
+    opacity: 0.5;
+    cursor: not-allowed;
+  }
+  [data-k="tabs-mark"] {
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    width: var(--active-tab-width);
+    height: var(--k-tabs-mark-height, 3px);
+    background: var(--k-tabs-mark, var(--k-accent-edge));
+    transform: translateX(var(--active-tab-left));
+    transition:
+      transform var(--k-slow) var(--k-curve),
+      width var(--k-slow) var(--k-curve);
+  }
+  [data-k="tab-count"] {
+    min-width: 1.6em;
+    padding: 0 0.4em;
+    border-radius: var(--k-corner);
+    background: var(--k-fill-more);
+    color: var(--k-ink);
+    font-size: var(--k-text-tiny);
+    font-variant-numeric: var(--k-numbers, tabular-nums);
+    line-height: 1.6;
+    text-align: center;
+  }
+  [data-k="tab-panel"] {
+    padding-block: var(--k-tab-panel-pad, var(--k-gap-l));
+    outline-offset: 4px;
+  }
+  [data-k="tab-panel"][hidden] {
+    display: none;
+  }
+
+  [data-k="tabs"][data-look="box"] > [data-k="tabs-list"] {
+    width: fit-content;
+    max-width: 100%;
+    gap: 2px;
+    padding: 4px;
+    border: 0;
+    border-radius: min(var(--k-tabs-corner, var(--k-corner)), 2.5rem);
+    background: var(--k-tabs-ground, var(--k-fill-more));
+  }
+  [data-k="tabs"][data-look="box"] > [data-k="tabs-list"] > [data-k="tab"] {
+    padding-inline: var(--k-control-pad);
+    border-radius: min(var(--k-tabs-corner, var(--k-corner)), 2.5rem);
+  }
+  [data-k="tabs"][data-look="box"] > [data-k="tabs-list"] > [data-k="tab"][data-active] {
+    background: var(--k-tab-on-ground, var(--k-accent));
+    color: var(--k-tab-on-ink, var(--k-on-accent));
+  }
+
+  /* The chosen tab and the sheet below are one piece of paper. */
+  [data-k="tabs"][data-look="folder"] > [data-k="tabs-list"] {
+    --_corner: min(var(--k-tabs-corner, var(--k-corner-box)), 16px);
+    gap: 3px;
+    border: 0;
+  }
+  [data-k="tabs"][data-look="folder"] > [data-k="tabs-list"] > [data-k="tab"] {
+    padding-inline: calc(var(--k-control-pad) * 1.1);
+    border: max(1px, var(--k-border)) solid var(--k-line);
+    border-bottom: 0;
+    border-radius: var(--_corner) var(--_corner) 0 0;
+    background: color-mix(in srgb, var(--k-paper) 45%, transparent);
+    color: var(--k-ink);
+  }
+  [data-k="tabs"][data-look="folder"] > [data-k="tabs-list"] > [data-k="tab"][data-active] {
+    background: var(--k-paper);
+    box-shadow: 0 3px 0 var(--k-accent-edge) inset;
+  }
+  [data-k="tabs"][data-look="folder"] > [data-k="tab-panel"] {
+    padding: var(--k-gap-l);
+    border: max(1px, var(--k-border)) solid var(--k-line);
+    border-radius: var(--k-corner-box);
+    border-start-start-radius: 0;
+    background: var(--k-paper);
+  }
+}

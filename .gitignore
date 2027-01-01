@@ -5,3 +5,8 @@ dist
 .dev.vars
 .DS_Store
 ._*
+public/parts
+public/parts.json
+public/llms.txt
+public/llms-full.txt
+site/made

@@ -1,0 +1,77 @@
+@layer kitaloo.parts {
+  [data-k="card"] {
+    --_pad: var(--k-card-pad, var(--k-gap-l));
+    container-type: inline-size;
+    box-sizing: border-box;
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+    min-width: 0;
+    border-radius: var(--k-card-corner, var(--k-corner-box));
+  }
+  [data-k="card"][data-look="box"] {
+    border: var(--k-border) var(--k-border-style) var(--k-card-rim, var(--k-line));
+    background: var(--k-card-ground, var(--k-paper));
+    box-shadow: var(--k-card-shadow, var(--k-shadow-card));
+  }
+  [data-k="card"][data-look="fill"] {
+    background: var(--k-card-ground, var(--k-fill));
+  }
+  [data-k="card"][data-look="bare"] {
+    --_pad: 0px;
+    border-top: max(1px, var(--k-border)) solid var(--k-card-rim, var(--k-ink));
+    border-radius: 0;
+  }
+  [data-k="card-head"] {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: var(--k-gap-s) var(--k-gap);
+    padding: max(var(--k-gap), var(--_pad)) var(--_pad) 0;
+  }
+  [data-k="card-head"] > div:first-child {
+    flex: 1 1 11rem;
+    min-width: 0;
+  }
+  [data-k="card-title"] {
+    margin: 0;
+    font-family: var(--k-font-head);
+    font-size: var(--k-card-title-text, var(--k-h3));
+    font-weight: var(--k-head-weight);
+    font-stretch: var(--k-head-width);
+    letter-spacing: var(--k-head-track);
+    line-height: 1.2;
+    overflow-wrap: anywhere;
+    hyphens: auto;
+    text-wrap: balance;
+  }
+  [data-k="card-lead"] {
+    margin: 0.35em 0 0;
+    color: var(--k-soft);
+    text-wrap: pretty;
+  }
+  [data-k="card-body"] {
+    flex: 1;
+    min-width: 0;
+    padding: max(var(--k-gap), var(--_pad)) var(--_pad);
+  }
+  [data-k="card-head"] + [data-k="card-body"] {
+    padding-top: var(--k-gap);
+  }
+  [data-k="card"][data-tight] > [data-k="card-body"] {
+    overflow: hidden;
+    padding-inline: 0;
+    padding-bottom: 0;
+    border-end-start-radius: inherit;
+    border-end-end-radius: inherit;
+  }
+  [data-k="card-foot"] {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: var(--k-gap-s);
+    padding: var(--k-gap) var(--_pad);
+    border-top: max(1px, var(--k-border)) var(--k-border-style) var(--k-line);
+  }
+}

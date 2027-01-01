@@ -1,0 +1,33 @@
+@layer kitaloo.parts {
+  [data-k="scroll-area"] {
+    position: relative;
+    min-width: 0;
+  }
+  [data-k="scroll-view"] {
+    height: 100%;
+    overscroll-behavior: contain;
+  }
+  [data-k="scroll-view"][data-has-overflow-y]:not([data-overflow-y-end]) {
+    mask-image: linear-gradient(to top, transparent, #000 1.75rem);
+  }
+  [data-k="scroll-bar"] {
+    display: flex;
+    justify-content: center;
+    width: 9px;
+    padding: 2px;
+    opacity: 0;
+    transition: opacity var(--k-fast) var(--k-curve);
+  }
+  [data-k="scroll-bar"][data-orientation="horizontal"] {
+    width: auto;
+    height: 9px;
+  }
+  [data-k="scroll-bar"]:is([data-hovering], [data-scrolling]) {
+    opacity: 1;
+  }
+  [data-k="scroll-thumb"] {
+    width: 100%;
+    border-radius: 9px;
+    background: var(--k-scroll-thumb, var(--k-edge));
+  }
+}

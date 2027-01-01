@@ -1,0 +1,11 @@
+@layer kitaloo.parts {
+  [data-k="button"][data-only-icon] {
+    flex: none;
+    width: max(var(--k-icon-button-size, var(--_height)), var(--k-touch));
+    padding: 0;
+    border-radius: var(--k-icon-button-corner, var(--k-button-corner, var(--k-corner)));
+  }
+  [data-k="button"][data-only-icon][data-look="text"] {
+    border-color: transparent;
+  }
+}

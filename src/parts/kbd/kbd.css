@@ -1,0 +1,26 @@
+@layer kitaloo.parts {
+  [data-k="kbd"] {
+    display: inline-flex;
+    gap: 2px;
+    color: var(--k-kbd-ink, var(--k-soft));
+    font-family: inherit;
+    font-size: var(--k-text-tiny);
+    white-space: nowrap;
+  }
+  [data-k="kbd"] > span {
+    min-width: 1.6em;
+    padding: 0.1em 0.35em;
+    border: 1px solid var(--k-line);
+    border-bottom-width: 2px;
+    border-radius: min(var(--k-kbd-corner, var(--k-corner-small)), 6px);
+    background: var(--k-kbd-ground, var(--k-paper));
+    line-height: 1.35;
+    text-align: center;
+  }
+  /* A finger has no keys. */
+  @media (hover: none) and (pointer: coarse) {
+    [data-k="kbd"] {
+      display: var(--k-kbd-touch, none);
+    }
+  }
+}

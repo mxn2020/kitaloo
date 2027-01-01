@@ -1,0 +1,66 @@
+@layer kitaloo.sets {
+  [data-k="sortable"] {
+    display: grid;
+    gap: var(--k-sortable-gap, var(--k-gap-s));
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+  [data-k="sortable-item"] {
+    position: relative;
+    display: flex;
+    align-items: center;
+    min-width: 0;
+    min-height: max(calc(var(--k-control) * 1.1), var(--k-touch));
+    border: max(1px, var(--k-border)) var(--k-border-style) var(--k-sortable-rim, var(--k-line));
+    border-radius: min(var(--k-sortable-corner, var(--k-corner)), 24px);
+    background: var(--k-sortable-ground, var(--k-paper));
+  }
+  [data-k="sortable-item"][data-moving] {
+    transition: transform var(--k-fast) var(--k-curve);
+  }
+  [data-k="sortable-item"][data-lifted] {
+    z-index: 2;
+    border-color: var(--k-accent-ink);
+    border-style: solid;
+    box-shadow: var(--k-shadow-high);
+  }
+  [data-k="sortable-item"][data-held] {
+    transition: none;
+  }
+  [data-k="sortable-grip"] {
+    display: grid;
+    flex: none;
+    place-items: center;
+    align-self: stretch;
+    width: max(calc(var(--k-control) * 0.9), var(--k-touch));
+    padding: 0;
+    border: 0;
+    min-height: var(--k-touch);
+    border-radius: inherit;
+    background: none;
+    color: var(--k-soft);
+    cursor: grab;
+    touch-action: none;
+  }
+  [data-k="sortable-grip"]:hover {
+    color: var(--k-ink);
+  }
+  [data-k="sortable-item"][data-held] [data-k="sortable-grip"] {
+    cursor: grabbing;
+  }
+  [data-k="sortable-body"] {
+    flex: 1;
+    min-width: 0;
+    padding-block: var(--k-gap-s);
+    padding-inline-end: var(--k-gap);
+    overflow-wrap: anywhere;
+  }
+  [data-k="sortable-news"] {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+  }
+}

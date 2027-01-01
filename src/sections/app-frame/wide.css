@@ -1,0 +1,154 @@
+/* The four drawings of the frame where there is room. */
+@layer kitaloo.sets {
+  @container k-frame (min-width: 54rem) {
+    [data-k="frame-main"] {
+      padding-block-start: calc(var(--k-gap-xl) * 0.9);
+    }
+    [data-k="frame-phone"] {
+      display: none;
+    }
+    [data-k="frame-places"] {
+      display: flex;
+      gap: 2px;
+      min-width: 0;
+    }
+
+    [data-k="frame"]:is([data-look="side"], [data-look="rail"]) {
+      flex-direction: row;
+    }
+    [data-k="frame"]:is([data-look="side"], [data-look="rail"]) > [data-k="frame-bar"] {
+      position: sticky;
+      inset-block-start: 0;
+      flex: none;
+      flex-direction: column;
+      align-items: stretch;
+      width: var(--k-app-frame-side, 15.5rem);
+      height: var(--_height);
+      overflow-y: auto;
+      padding: var(--k-gap-l) var(--k-gap);
+      border-bottom: 0;
+      border-inline-end: var(--k-border) var(--k-border-style) var(--k-line);
+      background: var(--k-app-frame-side-ground, transparent);
+      color: var(--k-app-frame-side-ink, inherit);
+    }
+    [data-k="frame"]:is([data-look="side"], [data-look="rail"])
+      > [data-k="frame-bar"]
+      > [data-k="frame-places"] {
+      flex: 1;
+      flex-direction: column;
+    }
+    [data-k="frame"]:is([data-look="side"], [data-look="rail"])
+      > [data-k="frame-bar"]
+      > [data-k="frame-places"]
+      > [data-last]:not([data-last] ~ *) {
+      margin-top: auto;
+    }
+    [data-k="frame"][data-look="side"] > [data-k="frame-bar"] > [data-k="frame-brand"] {
+      padding-inline: calc(var(--k-unit) * 3);
+    }
+    [data-k="frame"][data-look="side"] > [data-k="frame-bar"] > [data-k="frame-aside"] {
+      display: block;
+      padding: calc(var(--k-unit) * 3);
+    }
+    [data-k="frame"]:is([data-look="side"], [data-look="rail"])
+      > [data-k="frame-bar"]
+      > [data-k="frame-tools"] {
+      margin: 0;
+    }
+
+    /* rail: an icon and a small word */
+    [data-k="frame"][data-look="rail"] > [data-k="frame-bar"] {
+      align-items: center;
+      width: var(--k-app-frame-rail, 5.25rem);
+      padding-inline: 6px;
+    }
+    [data-k="frame"][data-look="rail"] > [data-k="frame-bar"] > [data-k="frame-brand"] {
+      flex-direction: column;
+      justify-content: center;
+      gap: 2px;
+      font-size: var(--k-text-small);
+      text-align: center;
+    }
+    [data-k="frame"][data-look="rail"] > [data-k="frame-bar"] > [data-k="frame-places"] {
+      align-self: stretch;
+      gap: 4px;
+    }
+    [data-k="frame"][data-look="rail"]
+      > [data-k="frame-bar"]
+      > [data-k="frame-places"]
+      > [data-k="place"] {
+      flex-direction: column;
+      justify-content: center;
+      gap: 3px;
+      min-height: 3.5rem;
+      padding: 4px 2px;
+      font-size: 0.7rem;
+      line-height: 1.15;
+      text-align: center;
+    }
+    [data-k="frame"][data-look="rail"]
+      > [data-k="frame-bar"]
+      > [data-k="frame-places"]
+      [data-k="place-label"] {
+      max-width: 100%;
+      overflow-wrap: anywhere;
+      hyphens: auto;
+    }
+    [data-k="frame"][data-look="rail"]
+      > [data-k="frame-bar"]
+      > [data-k="frame-places"]
+      [data-k="icon"] {
+      width: 1.35rem;
+      height: 1.35rem;
+    }
+    [data-k="frame"][data-look="rail"]
+      > [data-k="frame-bar"]
+      > [data-k="frame-places"]
+      [data-k="place-count"] {
+      position: absolute;
+      inset-block-start: 4px;
+      inset-inline-start: calc(50% + 6px);
+      margin: 0;
+      box-shadow: 0 0 0 1px var(--k-on-accent);
+    }
+    [data-k="frame"][data-look="rail"] > [data-k="frame-bar"] > [data-k="frame-tools"] {
+      flex-direction: column;
+    }
+
+    /* top: everything in one bar */
+    [data-k="frame"][data-look="top"] > [data-k="frame-bar"] {
+      gap: var(--k-gap-l);
+      background: var(--k-app-frame-side-ground, transparent);
+      color: var(--k-app-frame-side-ink, inherit);
+    }
+    [data-k="frame"][data-look="top"] > [data-k="frame-bar"] > [data-k="frame-places"] {
+      overflow-x: auto;
+      scrollbar-width: none;
+      white-space: nowrap;
+    }
+
+    /* page: a title page; the places stand in a row under the name */
+    [data-k="frame"][data-look="page"] {
+      --k-app-frame-width: var(--k-app-frame-column, 58rem);
+    }
+    [data-k="frame"][data-look="page"] > [data-k="frame-bar"] {
+      position: relative;
+      flex-direction: column;
+      gap: var(--k-gap-s);
+      padding-block: var(--k-gap-l) var(--k-gap);
+      border-bottom: 0;
+    }
+    [data-k="frame"][data-look="page"] > [data-k="frame-bar"] > [data-k="frame-brand"] {
+      font-size: var(--k-h3);
+    }
+    [data-k="frame"][data-look="page"] > [data-k="frame-bar"] > [data-k="frame-places"] {
+      flex-wrap: wrap;
+      justify-content: center;
+    }
+    [data-k="frame"][data-look="page"] > [data-k="frame-bar"] > [data-k="frame-tools"] {
+      position: absolute;
+      inset-block-start: var(--k-gap-l);
+      inset-inline-end: clamp(1rem, 4cqi, 2.75rem);
+    }
+  }
+}

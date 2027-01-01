@@ -1,0 +1,34 @@
+@layer kitaloo.parts {
+  [data-k="field-box"][data-number] {
+    gap: 0;
+    padding-inline: 0;
+    overflow: hidden;
+  }
+  [data-k="field-box"][data-number] [data-k="field-input"] {
+    text-align: center;
+    font-variant-numeric: var(--k-numbers, tabular-nums);
+  }
+  [data-k="number-step"] {
+    display: grid;
+    flex: none;
+    place-items: center;
+    align-self: stretch;
+    width: max(var(--k-number-step-width, var(--k-control)), var(--k-touch));
+    padding: 0;
+    border: 0;
+    background: none;
+    color: var(--k-soft);
+    font: inherit;
+    cursor: pointer;
+    touch-action: manipulation;
+    user-select: none;
+  }
+  [data-k="number-step"]:hover:not([data-disabled]) {
+    background: var(--k-fill-more);
+    color: var(--k-ink);
+  }
+  [data-k="number-step"][data-disabled] {
+    opacity: 0.4;
+    cursor: default;
+  }
+}

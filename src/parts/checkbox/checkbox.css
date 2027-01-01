@@ -1,0 +1,10 @@
+@layer kitaloo.parts {
+  [data-k="checkbox-mark"] {
+    display: grid;
+    width: 100%;
+    height: 100%;
+  }
+  [data-k="checkbox-mark"] [data-k="icon"] {
+    stroke-width: 3;
+  }
+}

@@ -1,0 +1,104 @@
+@layer kitaloo.sets {
+  [data-k="filter-bar"] {
+    container-type: inline-size;
+    box-sizing: border-box;
+    width: 100%;
+    display: grid;
+    gap: var(--k-gap);
+    min-width: 0;
+  }
+  [data-k="filter-views"] {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: calc(var(--k-unit) * 1);
+  }
+  [data-k="filter-view"] {
+    min-height: max(var(--k-control-small), var(--k-touch));
+    padding: 0 calc(var(--k-control-pad) * 0.8);
+    border: 0;
+    border-radius: var(--k-filter-view-corner, var(--k-corner));
+    background: none;
+    color: var(--k-soft);
+    font: inherit;
+    font-weight: var(--k-weight-strong);
+    cursor: pointer;
+  }
+  [data-k="filter-view"]:hover {
+    color: var(--k-ink);
+  }
+  [data-k="filter-view"][aria-pressed="true"] {
+    background: var(--k-filter-view-on-ground, var(--k-ink));
+    color: var(--k-filter-view-on-ink, var(--k-paper));
+  }
+  [data-k="filter-row"] {
+    display: flex;
+    align-items: flex-end;
+    gap: var(--k-gap-s);
+  }
+  [data-k="filter-row"] > [data-k="field"] {
+    flex: 1 1 8rem;
+  }
+  [data-k="filter-controls"] {
+    display: none;
+    flex: 0 1 auto;
+    align-items: flex-end;
+    gap: var(--k-gap-s);
+  }
+  /* In the row the labels would cost a second line; the controls say what they are themselves. */
+  [data-k="filter-controls"] > [data-k="field"] {
+    min-width: 9rem;
+  }
+  [data-k="filter-actions"] {
+    display: flex;
+    flex: none;
+    white-space: nowrap;
+    gap: var(--k-gap-s);
+  }
+  [data-k="filter-sheet"] {
+    display: grid;
+    gap: var(--k-gap-l);
+  }
+  [data-k="filter-name"] {
+    display: grid;
+    gap: var(--k-gap);
+    min-width: 15rem;
+  }
+  [data-k="filter-chips"] {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: var(--k-gap-s);
+    font-size: var(--k-text-small);
+  }
+  [data-k="filter-chip"] {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5em;
+    max-width: 100%;
+    min-height: max(1.9em, var(--k-touch));
+    padding: 0.15em 0.7em;
+    border: 1px solid transparent;
+    border-radius: min(var(--k-filter-chip-corner, var(--k-corner)), 2em);
+    background: var(--k-filter-chip-ground, var(--k-tint));
+    color: var(--k-on-tint);
+    font: inherit;
+    text-align: start;
+    cursor: pointer;
+  }
+  [data-k="filter-chip"] > span {
+    min-width: 0;
+    overflow-wrap: anywhere;
+  }
+  [data-k="filter-chip"]:hover {
+    border-color: currentColor;
+  }
+  @container (min-width: 46rem) {
+    [data-k="filter-controls"] {
+      display: flex;
+    }
+    [data-filter-open] {
+      display: none;
+    }
+  }
+}

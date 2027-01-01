@@ -1,0 +1,33 @@
+@layer kitaloo.parts {
+  [data-k="field-box"]:has([data-area]) {
+    position: relative;
+    border-radius: var(--k-text-area-corner, min(var(--k-field-corner, var(--k-corner)), 20px));
+  }
+  [data-k="field-input"][data-area] {
+    display: block;
+    min-height: calc(var(--_rows) * 1.45em);
+    max-height: calc(var(--_most) * 1.45em);
+    padding: 0;
+    line-height: 1.45;
+    resize: none;
+    field-sizing: content;
+  }
+  [data-k="field-box"]:has([data-k="text-area-count"]) {
+    padding-block-end: calc(var(--k-unit) * 2 + 1.1rem);
+  }
+  [data-k="text-area-count"] {
+    position: absolute;
+    inset-block-end: calc(var(--k-unit) * 1);
+    inset-inline-end: calc(var(--k-unit) * 2);
+    padding: 0 0.35em;
+    border-radius: var(--k-corner-small);
+    background: var(--k-fill);
+    color: var(--k-soft);
+    font-size: var(--k-text-tiny);
+    font-variant-numeric: var(--k-numbers, tabular-nums);
+  }
+  [data-k="text-area-count"][data-over] {
+    background: var(--k-bad-tint);
+    color: var(--k-bad-ink);
+  }
+}

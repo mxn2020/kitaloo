@@ -1,0 +1,93 @@
+@layer kitaloo.sets {
+  [data-k="wizard"] {
+    container-type: inline-size;
+    box-sizing: border-box;
+    width: 100%;
+    display: grid;
+    gap: var(--k-gap-l);
+    min-width: 0;
+    margin: 0;
+  }
+  [data-k="wizard-steps"] {
+    display: flex;
+    gap: var(--k-gap-s);
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+  [data-k="wizard-step"] {
+    flex: 1;
+    min-width: 0;
+    border-top: var(--k-wizard-rule, 4px) solid var(--k-fill-more);
+  }
+  [data-k="wizard-step"]:is([data-state="here"], [data-state="done"]) {
+    border-top-color: var(--k-accent-edge);
+  }
+  [data-k="wizard-step"] > button {
+    display: flex;
+    align-items: baseline;
+    gap: 0.5em;
+    width: 100%;
+    min-height: var(--k-touch);
+    padding: var(--k-gap-s) 0;
+    border: 0;
+    background: none;
+    color: var(--k-soft);
+    font: inherit;
+    font-size: var(--k-text-small);
+    text-align: start;
+    cursor: pointer;
+  }
+  [data-k="wizard-step"] > button:disabled {
+    cursor: default;
+  }
+  [data-k="wizard-step"][data-state="here"] > button {
+    color: var(--k-ink);
+    font-weight: var(--k-weight-strong);
+  }
+  [data-k="wizard-short"] {
+    display: none;
+    min-width: 0;
+    overflow-wrap: anywhere;
+  }
+  [data-k="wizard-count"] {
+    margin: 0 0 var(--k-unit);
+    color: var(--k-soft);
+    font-size: var(--k-text-small);
+  }
+  [data-k="wizard-title"] {
+    margin: 0;
+    outline: 0;
+    font-family: var(--k-font-head);
+    font-size: var(--k-h2);
+    font-weight: var(--k-head-weight);
+    font-stretch: var(--k-head-width);
+    letter-spacing: var(--k-head-track);
+    line-height: 1.12;
+    overflow-wrap: anywhere;
+    hyphens: auto;
+    text-wrap: balance;
+  }
+  [data-k="wizard-lead"] {
+    max-width: 38rem;
+    margin: 0.5em 0 0;
+    color: var(--k-soft);
+    text-wrap: pretty;
+  }
+  [data-k="wizard-body"] {
+    margin-top: var(--k-gap-l);
+  }
+  [data-k="wizard-foot"] {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--k-gap-s);
+  }
+  @container (min-width: 36rem) {
+    [data-k="wizard-short"] {
+      display: block;
+    }
+    [data-k="wizard-count"] {
+      display: none;
+    }
+  }
+}

@@ -1,0 +1,43 @@
+@layer kitaloo.parts {
+  [data-k="code-input"] {
+    display: flex;
+    gap: var(--k-code-input-gap, calc(var(--k-unit) * 1.5));
+    /* Digits run left to right in every language. */
+    direction: ltr;
+  }
+  [data-k="code-digit"] {
+    flex: 1 1 0;
+    min-width: 0;
+    width: 100%;
+    max-width: var(--k-code-digit-width, 3.25rem);
+    height: var(--k-code-digit-height, 3.5rem);
+    padding: 0;
+    border: max(var(--k-border), 1px) solid var(--k-edge);
+    border-radius: min(var(--k-code-digit-corner, var(--k-corner)), 16px);
+    background: var(--k-paper);
+    color: var(--k-ink);
+    font: inherit;
+    font-size: max(1.375rem, var(--k-text-big));
+    font-weight: var(--k-weight-strong);
+    font-variant-numeric: var(--k-numbers, tabular-nums);
+    text-align: center;
+  }
+  [data-k="code-digit"][data-look="line"] {
+    border-width: 0 0 2px;
+    border-radius: 0;
+    background: none;
+  }
+  [data-k="code-digit"][data-look="fill"] {
+    border-color: transparent;
+    border-bottom-color: var(--k-edge);
+    background: color-mix(in srgb, var(--k-ink) 6%, var(--k-paper));
+  }
+  [data-k="code-digit"]:focus {
+    border-color: var(--k-accent-ink);
+    outline: var(--k-focus-width, 2px) solid var(--k-accent-ink);
+    outline-offset: -1px;
+  }
+  [data-k="field"][data-invalid] [data-k="code-digit"] {
+    border-color: var(--k-bad-ink);
+  }
+}

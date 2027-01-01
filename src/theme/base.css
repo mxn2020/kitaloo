@@ -1,0 +1,103 @@
+/* Made by scripts/make-base.ts from src/theme/looks/sprue.ts. Do not edit by hand. */
+@layer kitaloo.base, kitaloo.parts, kitaloo.sets;
+@layer kitaloo.base {
+  :where(:root, :host) {
+    --k-ground: light-dark(#e6eaec, #20272b);
+    --k-paper: light-dark(#ffffff, #2b3439);
+    --k-fill: light-dark(#d9dddf, #3c454a);
+    --k-fill-more: light-dark(#cbd0d3, #474f54);
+    --k-ink: light-dark(#17212b, #edf1f2);
+    --k-soft: light-dark(#525960, #bcc2c4);
+    --k-line: light-dark(#d1d3d5, #525a5e);
+    --k-edge: light-dark(#767b80, #8c9395);
+    --k-accent: light-dark(#f4b61a, #f0b429);
+    --k-accent-more: light-dark(#ffc856, #ffc54a);
+    --k-on-accent: #1f1401;
+    --k-accent-ink: light-dark(#725300, #f7ba33);
+    --k-accent-edge: light-dark(#917322, #f0b429);
+    --k-tint: light-dark(#fef6e1, #565035);
+    --k-on-tint: light-dark(#17212b, #edf1f2);
+    --k-good: light-dark(#1b7a4b, #5fce94);
+    --k-good-ink: light-dark(#006539, #69d89d);
+    --k-good-tint: light-dark(#e1eee8, #36564d);
+    --k-on-good: light-dark(#ffffff, #041b0f);
+    --k-warn: light-dark(#a35b00, #f2b04b);
+    --k-warn-ink: light-dark(#834800, #f9b652);
+    --k-warn-tint: light-dark(#f3eade, #574f3d);
+    --k-on-warn: light-dark(#ffffff, #201301);
+    --k-bad: light-dark(#b9261c, #ff8a7a);
+    --k-bad-more: light-dark(#a70b06, #ffa598);
+    --k-bad-ink: light-dark(#ae1810, #ffaa9d);
+    --k-bad-tint: light-dark(#f6e3e1, #5a4747);
+    --k-on-bad: light-dark(#ffffff, #250e0b);
+    --k-veil: light-dark(#14161873, #000203b3);
+    --k-shade: light-dark(#141618, #000203);
+    --k-font: system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+    --k-font-head: system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+    --k-font-mono: ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+    --k-text: 1rem;
+    --k-text-small: 0.9rem;
+    --k-text-tiny: 0.8rem;
+    --k-text-big: 1.15rem;
+    --k-h1: clamp(2.0779rem, 1.4546rem + 2.63cqi, 2.9316rem);
+    --k-h2: clamp(1.5969rem, 1.1179rem + 1.55cqi, 1.9904rem);
+    --k-h3: 1.3808rem;
+    --k-h4: 1.1378rem;
+    --k-weight: 400;
+    --k-weight-strong: 600;
+    --k-head-weight: 800;
+    --k-head-track: -0.03em;
+    --k-head-width: 100%;
+    --k-line-height: 1.5;
+    --k-corner: 5px;
+    --k-corner-small: 3px;
+    --k-corner-box: 8px;
+    --k-border: 1px;
+    --k-border-style: solid;
+    --k-icon-stroke: 2;
+    --k-icon-ends: round;
+    --k-icon-joins: round;
+    --k-unit: 4px;
+    --k-gap-xs: 4px;
+    --k-gap-s: 8px;
+    --k-gap: 12px;
+    --k-gap-l: 20px;
+    --k-gap-xl: 36px;
+    --k-control: 2.5rem;
+    --k-control-small: 1.95rem;
+    --k-control-big: 3.05rem;
+    --k-control-pad: 12.8px;
+    --k-shadow-control: 0 1px 2px color-mix(in srgb, var(--k-shade) 10%, transparent);
+    --k-shadow-card: 0 1px 2px color-mix(in srgb, var(--k-shade) 10%, transparent), 0 6px 16px -6px color-mix(in srgb, var(--k-shade) 18%, transparent);
+    --k-shadow-high: 0 2px 6px color-mix(in srgb, var(--k-shade) 12%, transparent), 0 18px 48px -12px color-mix(in srgb, var(--k-shade) 34%, transparent);
+    --k-press: 0px;
+    --k-fast: 120ms;
+    --k-slow: 260ms;
+    --k-curve: cubic-bezier(0.2, 0.7, 0.2, 1);
+    --k-numbers: normal;
+    --k-touch: 0px;
+  }
+  @media (pointer: coarse) {
+    :where(:root, :host) {
+      --k-touch: 44px;
+    }
+  }
+  [data-k],
+  [data-k]::before,
+  [data-k]::after {
+    box-sizing: border-box;
+  }
+  [data-k]:focus-visible {
+    outline: var(--k-focus-width, 2px) solid var(--k-accent-ink);
+    outline-offset: var(--k-focus-gap, 2px);
+  }
+  @media (prefers-reduced-motion: reduce) {
+    [data-k],
+    [data-k]::before,
+    [data-k]::after {
+      transition-duration: 1ms !important;
+      animation-duration: 1ms !important;
+      animation-iteration-count: 1 !important;
+    }
+  }
+}

@@ -1,0 +1,97 @@
+@layer kitaloo.sets {
+  [data-k="account"] {
+    container-type: inline-size;
+    box-sizing: border-box;
+    width: 100%;
+    display: grid;
+    gap: var(--k-gap-l);
+    max-width: var(--k-account-width, 58rem);
+  }
+  [data-k="account-row"] {
+    display: grid;
+    gap: var(--k-gap);
+    padding-block: var(--k-account-row-pad, var(--k-gap-l));
+    border-top: max(1px, var(--k-border)) var(--k-border-style) var(--k-line);
+  }
+  [data-k="account-about"] {
+    min-width: 0;
+  }
+  [data-k="account-about"] h2 {
+    margin: 0;
+    font: inherit;
+    font-weight: var(--k-weight-strong);
+    overflow-wrap: anywhere;
+    hyphens: auto;
+  }
+  [data-k="account-about"] p {
+    max-width: 30rem;
+    margin: 0.25em 0 0;
+    color: var(--k-soft);
+    font-size: var(--k-text-small);
+    text-wrap: pretty;
+  }
+  [data-k="account-thing"] {
+    display: grid;
+    align-content: start;
+    justify-items: start;
+    gap: var(--k-gap);
+    min-width: 0;
+  }
+  [data-k="account-value"] {
+    margin: 0;
+    overflow-wrap: anywhere;
+  }
+  [data-k="account-line"] {
+    display: flex;
+    align-items: flex-start;
+    gap: var(--k-gap-s);
+    width: 100%;
+    margin: 0;
+  }
+  [data-k="account-line"] > [data-k="field"] {
+    flex: 1;
+  }
+  [data-k="account-form"] {
+    display: grid;
+    gap: var(--k-gap-l);
+    margin: 0;
+  }
+  [data-k="account-devices"] {
+    display: grid;
+    width: 100%;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+  [data-k="account-devices"] > li {
+    display: flex;
+    align-items: center;
+    gap: var(--k-gap);
+    padding-block: var(--k-gap-s);
+  }
+  [data-k="account-devices"] > li + li {
+    border-top: 1px solid var(--k-line);
+  }
+  [data-k="account-devices"] span {
+    flex: 1;
+    min-width: 0;
+  }
+  [data-k="account-devices"] span:is([data-k]) {
+    flex: none;
+  }
+  [data-k="account-devices"] strong {
+    display: block;
+    font-weight: var(--k-weight-strong);
+    overflow-wrap: anywhere;
+  }
+  [data-k="account-devices"] small {
+    color: var(--k-soft);
+    font-size: var(--k-text-small);
+  }
+  @container (min-width: 44rem) {
+    [data-k="account-row"] {
+      grid-template-columns: minmax(0, 2fr) minmax(0, 3fr);
+      gap: var(--k-gap-xl);
+    }
+  }
+}

@@ -1,0 +1,139 @@
+import { type Colours, coloursOf } from "./colours";
+import type { Theme, Vars } from "./types";
+
+const SYSTEM = 'system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif';
+const MONO = 'ui-monospace, "SF Mono", Menlo, Consolas, monospace';
+const CURVES = {
+  calm: "cubic-bezier(0.2, 0.7, 0.2, 1)",
+  spring: "cubic-bezier(0.34, 1.56, 0.64, 1)",
+  straight: "linear",
+} as const;
+
+const dashed = (name: string) => name.replace(/[A-Z]/g, (one) => `-${one.toLowerCase()}`);
+const px = (value: number) => `${Math.round(value * 100) / 100}px`;
+const rem = (value: number) => `${Math.round((value / 16) * 10000) / 10000}rem`;
+
+function colourVars(light: Colours, dark: Colours): Vars {
+  const out: Vars = {};
+  for (const key of Object.keys(light) as (keyof Colours)[])
+    out[`--k-${dashed(key)}`] =
+      light[key] === dark[key] ? light[key] : `light-dark(${light[key]}, ${dark[key]})`;
+  return out;
+}
+
+function typeVars({ type = {} }: Theme): Vars {
+  const size = type.size ?? 16;
+  const scale = type.scale ?? 1.2;
+  const body = type.body ?? SYSTEM;
+  /** Headings shrink with the room they are in, not with the screen. */
+  const fluid = (step: number) => {
+    const most = size * scale ** step;
+    const least = Math.max(size * 1.05, size * scale ** (step * 0.68));
+    return most - least < 2
+      ? rem(most)
+      : `clamp(${rem(least)}, ${rem(least * 0.7)} + ${Math.round(((most - least * 0.7) / 9) * 100) / 100}cqi, ${rem(most)})`;
+  };
+  return {
+    "--k-font": body,
+    "--k-font-head": type.head ?? body,
+    "--k-font-mono": type.mono ?? MONO,
+    "--k-text": rem(size),
+    "--k-text-small": rem(Math.max(13, size * 0.9)),
+    "--k-text-tiny": rem(Math.max(12, size * 0.8)),
+    "--k-text-big": rem(size * 1.15),
+    "--k-h1": fluid(5),
+    "--k-h2": fluid(3.2),
+    "--k-h3": rem(size * scale ** 1.5),
+    "--k-h4": rem(size * scale ** 0.6),
+    "--k-weight": String(type.weight ?? 400),
+    "--k-weight-strong": String(type.strong ?? 600),
+    "--k-head-weight": String(type.headWeight ?? 700),
+    "--k-head-track": `${type.headTrack ?? -0.015}em`,
+    "--k-head-width": `${type.headWidth ?? 100}%`,
+    "--k-line-height": String(type.line ?? 1.5),
+  };
+}
+
+function shapeVars({ shape = {}, space = {} }: Theme): Vars {
+  const corner = shape.corner ?? 6;
+  const box = shape.cornerBox ?? Math.min(24, corner * 1.5);
+  const unit = space.unit ?? 4;
+  const control = space.control ?? 40;
+  return {
+    "--k-corner": px(corner),
+    "--k-corner-small": px(Math.min(corner, Math.max(corner * 0.6, corner > 0 ? 2 : 0))),
+    "--k-corner-box": px(box),
+    "--k-border": px(shape.border ?? 1),
+    "--k-border-style": shape.borderStyle ?? "solid",
+    "--k-icon-stroke": String(shape.icon ?? 1.75),
+    "--k-icon-ends": shape.iconEnds ?? "round",
+    "--k-icon-joins": shape.iconEnds === "square" ? "miter" : "round",
+    "--k-unit": px(unit),
+    "--k-gap-xs": px(unit),
+    "--k-gap-s": px(unit * 2),
+    "--k-gap": px(unit * 3),
+    "--k-gap-l": px(unit * 5),
+    "--k-gap-xl": px(unit * 9),
+    "--k-control": rem(control),
+    "--k-control-small": rem(Math.max(24, control * 0.78)),
+    "--k-control-big": rem(control * 1.22),
+    "--k-control-pad": px(Math.max(unit * 2.5, control * 0.32)),
+  };
+}
+
+function depthVars({ depth = "soft", shape = {} }: Theme): Vars {
+  const shade = "var(--k-shade)";
+  const soft = (part: number) => `color-mix(in srgb, ${shade} ${part}%, transparent)`;
+  const width = Math.max(1, shape.border ?? 1);
+  const all = {
+    flat: ["none", "none", `0 0 0 ${px(width)} var(--k-line)`, "0px"],
+    soft: [
+      `0 1px 2px ${soft(10)}`,
+      `0 1px 2px ${soft(10)}, 0 6px 16px -6px ${soft(18)}`,
+      `0 2px 6px ${soft(12)}, 0 18px 48px -12px ${soft(34)}`,
+      "0px",
+    ],
+    hard: ["2px 2px 0 var(--k-edge)", "4px 4px 0 var(--k-edge)", "7px 7px 0 var(--k-edge)", "2px"],
+    plate: [
+      "0 3px 0 var(--k-edge)",
+      "0 5px 0 var(--k-line)",
+      `0 7px 0 var(--k-line), 0 24px 40px -12px ${soft(40)}`,
+      "3px",
+    ],
+  } as const;
+  const [control, card, high, press] = all[depth];
+  return {
+    "--k-shadow-control": control,
+    "--k-shadow-card": card,
+    "--k-shadow-high": high,
+    "--k-press": press,
+  };
+}
+
+function motionVars({ motion = {} }: Theme): Vars {
+  const speed = motion.speed ?? 1;
+  const time = (ms: number) => (speed <= 0 ? "0ms" : `${Math.round(ms / speed)}ms`);
+  return {
+    "--k-fast": time(120),
+    "--k-slow": time(260),
+    "--k-curve": CURVES[motion.curve ?? "calm"],
+  };
+}
+
+/** Works out every CSS variable of a theme, for light and dark at once. */
+export function makeVars(theme: Theme): Vars {
+  return {
+    ...colourVars(coloursOf(theme, false), coloursOf(theme, true)),
+    ...typeVars(theme),
+    ...shapeVars(theme),
+    ...depthVars(theme),
+    ...motionVars(theme),
+    ...theme.vars,
+  };
+}
+
+/** The theme as a CSS file, for pages without React or for `<head>`, so that nothing flashes. */
+export function themeCss(theme: Theme, selector = ":root"): string {
+  const lines = Object.entries(makeVars(theme)).map(([name, value]) => `  ${name}: ${value};`);
+  return `${selector} {\n  color-scheme: light dark;\n${lines.join("\n")}\n}\n`;
+}

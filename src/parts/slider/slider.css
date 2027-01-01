@@ -1,0 +1,49 @@
+@layer kitaloo.parts {
+  [data-k="field"]:has(> [data-k="slider"]) {
+    position: relative;
+    min-width: min(100%, 12rem);
+  }
+  [data-k="slider-value"] {
+    position: absolute;
+    inset-block-start: 0;
+    inset-inline-end: 0;
+    color: var(--k-soft);
+    font-size: var(--k-text-small);
+    font-variant-numeric: var(--k-numbers, tabular-nums);
+    line-height: 1.35;
+  }
+  [data-k="slider-control"] {
+    display: flex;
+    align-items: center;
+    height: max(1.75rem, var(--k-touch));
+    cursor: pointer;
+    touch-action: pan-y;
+    user-select: none;
+  }
+  [data-k="slider-track"] {
+    position: relative;
+    width: 100%;
+    height: var(--k-slider-height, 6px);
+    border-radius: var(--k-slider-corner, var(--k-corner));
+    background: var(--k-slider-track, color-mix(in srgb, var(--k-ink) 22%, var(--k-paper)));
+  }
+  [data-k="slider-fill"] {
+    border-radius: inherit;
+    background: var(--k-slider-fill, var(--k-accent-edge));
+  }
+  [data-k="slider-thumb"] {
+    width: var(--k-slider-thumb, 1.375rem);
+    height: var(--k-slider-thumb, 1.375rem);
+    border: 2px solid var(--k-accent-edge);
+    border-radius: min(var(--k-slider-thumb-corner, calc(var(--k-corner) * 2)), 50%);
+    background: var(--k-accent);
+    box-shadow: 0 0 0 2px var(--k-paper);
+  }
+  [data-k="slider-thumb"]:has(:focus-visible) {
+    outline: var(--k-focus-width, 2px) solid var(--k-accent-ink);
+    outline-offset: 3px;
+  }
+  [data-k="slider"][data-disabled] {
+    opacity: 0.5;
+  }
+}

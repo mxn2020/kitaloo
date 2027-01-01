@@ -1,0 +1,37 @@
+@layer kitaloo.parts {
+  [data-k="radio-group"] {
+    display: grid;
+    gap: 0;
+  }
+  [data-k="radio-group"][data-kind="cards"] {
+    grid-template-columns: repeat(
+      auto-fit,
+      minmax(min(100%, var(--k-radio-card-width, 13rem)), 1fr)
+    );
+    gap: var(--k-gap-s);
+  }
+  [data-k="radio"] {
+    border-radius: 50%;
+  }
+  [data-k="radio-mark"] {
+    width: 45%;
+    height: 45%;
+    border-radius: 50%;
+    background: currentColor;
+  }
+  [data-k="choice"][data-card] {
+    padding: var(--k-gap);
+    border: var(--k-border) var(--k-border-style) var(--k-edge);
+    border-radius: min(var(--k-radio-card-corner, var(--k-corner-box)), 22px);
+    background: var(--k-paper);
+  }
+  [data-k="choice"][data-card]:hover {
+    border-color: var(--k-ink);
+  }
+  [data-k="choice"][data-card]:has([data-checked]) {
+    border-color: var(--k-accent-ink);
+    border-style: solid;
+    background: var(--k-tint);
+    box-shadow: 0 0 0 1px var(--k-accent-ink) inset;
+  }
+}

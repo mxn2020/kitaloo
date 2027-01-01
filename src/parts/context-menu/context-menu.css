@@ -1,0 +1,6 @@
+@layer kitaloo.parts {
+  [data-k="context-area"] {
+    width: var(--k-context-area-width, 100%);
+    -webkit-touch-callout: none;
+  }
+}

@@ -1,0 +1,81 @@
+@layer kitaloo.sets {
+  [data-k="sign-in"] {
+    container-type: inline-size;
+    box-sizing: border-box;
+    width: 100%;
+    display: grid;
+    min-height: var(--k-sign-in-height, 100dvh);
+  }
+  [data-k="sign-in-sides"] {
+    display: grid;
+    align-items: center;
+  }
+  [data-k="sign-in-main"] {
+    display: grid;
+    gap: var(--k-gap-l);
+    width: min(100%, var(--k-sign-in-width, 27rem));
+    margin-inline: auto;
+    padding: var(--k-gap-xl) var(--k-gap-l);
+  }
+  [data-k="sign-in-main"] p {
+    margin: 0;
+    text-wrap: pretty;
+  }
+  [data-k="sign-in-brand"] {
+    font-family: var(--k-font-head);
+    font-size: var(--k-text-big);
+    font-weight: var(--k-head-weight);
+    font-stretch: var(--k-head-width);
+  }
+  [data-k="sign-in-title"] {
+    margin: 0;
+    font-family: var(--k-font-head);
+    font-size: var(--k-h2);
+    font-weight: var(--k-head-weight);
+    font-stretch: var(--k-head-width);
+    letter-spacing: var(--k-head-track);
+    line-height: 1.08;
+    overflow-wrap: break-word;
+    hyphens: auto;
+  }
+  [data-k="sign-in-lead"] {
+    color: var(--k-soft);
+  }
+  [data-k="sign-in-form"],
+  [data-k="code-step"] {
+    display: grid;
+    gap: var(--k-gap-l);
+    min-width: 0;
+    margin: 0;
+  }
+  [data-k="sign-in-ways"] {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--k-gap-s);
+  }
+  /* Quiet buttons have no box, so their words stand on the same edge as everything else. */
+  [data-k="sign-in-ways"] > [data-look]:not([data-look="text"]) {
+    margin-inline-start: calc(var(--k-control-pad) * -1);
+  }
+  [data-k="sign-in-legal"] {
+    color: var(--k-soft);
+    font-size: var(--k-text-small);
+  }
+  [data-k="sign-in-beside"] {
+    display: none;
+  }
+  @container (min-width: 56rem) {
+    [data-k="sign-in-sides"]:has(> [data-k="sign-in-beside"]) {
+      grid-template-columns: minmax(24rem, 5fr) 7fr;
+    }
+    [data-k="sign-in-beside"] {
+      display: grid;
+      align-self: stretch;
+      align-content: center;
+      min-width: 0;
+      overflow: hidden;
+      background: var(--k-sign-in-beside-ground, var(--k-accent));
+      color: var(--k-sign-in-beside-ink, var(--k-on-accent));
+    }
+  }
+}

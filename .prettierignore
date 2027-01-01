@@ -1,0 +1,8 @@
+dist
+node_modules
+package-lock.json
+public/parts
+public/llms*.txt
+.wrangler
+site/made
+src/theme/base.css

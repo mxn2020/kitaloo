@@ -1,0 +1,43 @@
+@layer kitaloo.parts {
+  [data-k="progress"] {
+    display: grid;
+    grid-template-columns: 1fr auto;
+    gap: calc(var(--k-unit) * 1.5) var(--k-gap);
+    font-size: var(--k-text-small);
+  }
+  [data-k="progress-label"] {
+    min-width: 0;
+    font-weight: var(--k-weight-strong);
+    overflow-wrap: anywhere;
+  }
+  [data-k="progress-value"] {
+    color: var(--k-soft);
+    font-variant-numeric: var(--k-numbers, tabular-nums);
+  }
+  [data-k="progress-track"] {
+    grid-column: 1 / -1;
+    height: var(--k-progress-height, 8px);
+    overflow: hidden;
+    border-radius: var(--k-progress-corner, var(--k-corner));
+    background: var(--k-progress-ground, color-mix(in srgb, var(--k-ink) 16%, var(--k-paper)));
+  }
+  [data-k="progress-fill"] {
+    height: 100%;
+    border-radius: inherit;
+    background: var(--k-progress-colour, var(--k-accent));
+    box-shadow: 0 0 0 1px var(--k-accent-edge) inset;
+    transition: width var(--k-slow) var(--k-curve);
+  }
+  [data-k="progress-fill"][data-indeterminate] {
+    width: 35%;
+    animation: k-run 1.4s ease-in-out infinite alternate;
+  }
+  @keyframes k-run {
+    from {
+      margin-inline-start: 0;
+    }
+    to {
+      margin-inline-start: 65%;
+    }
+  }
+}
