@@ -14,7 +14,7 @@
     "node": ">=22"
   },
   "scripts": {
-    "dev": "vite --port 5350 --strictPort",
+    "dev": "npm run make && vite --port 5350 --strictPort",
     "make": "tsx scripts/make-entries.ts && tsx scripts/make-base.ts && tsx scripts/make-docs.ts",
     "build": "npm run make && tsc --noEmit && vite build",
     "build:lib": "npm run make && tsx scripts/build-lib.ts",

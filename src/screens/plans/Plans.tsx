@@ -18,6 +18,8 @@ import { PageHead } from "../../sections/page-head/PageHead";
 import { enSections } from "../../words/en/sections";
 import { useWords } from "../../words/useWords";
 
+export type { Period, Plan, PlanRow } from "../../sections/plan-cards/PlanCards";
+
 /** What somebody has now. */
 export interface Subscription {
   planId: string;

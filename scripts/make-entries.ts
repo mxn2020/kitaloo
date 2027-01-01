@@ -25,7 +25,7 @@ write("entry/kit.ts", `import "../theme/base.css";\nimport "../core/kit.css";\n$
 write("bare/kit.ts", kit);
 write(
   "entry/theme.ts",
-  `export * from "../theme/types";\nexport * from "../theme/make";\nexport * from "../theme/colour";\nexport * from "../theme/colours";\n`,
+  `export * from "../theme/types";\nexport * from "../theme/make";\nexport * from "../theme/colour";\nexport * from "../theme/colours";\nexport * from "../theme/read";\n`,
 );
 write("entry/looks.ts", `export * from "../theme/looks/index";\n`);
 for (const one of ["en", "de", "nl"])

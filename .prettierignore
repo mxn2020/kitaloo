@@ -4,3 +4,4 @@ package-lock.json
 public/parts
 public/llms*.txt
 .wrangler
+site/made
