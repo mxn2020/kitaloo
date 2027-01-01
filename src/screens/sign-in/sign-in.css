@@ -54,7 +54,7 @@
     gap: var(--k-gap-s);
   }
   /* Quiet buttons have no box, so their words stand on the same edge as everything else. */
-  [data-k="sign-in-ways"] > [data-look]:not([data-look="text"]) {
+  [data-k="sign-in-ways"] > [data-kind="quiet"]:not([data-look="text"]) {
     margin-inline-start: calc(var(--k-control-pad) * -1);
   }
   [data-k="sign-in-legal"] {
