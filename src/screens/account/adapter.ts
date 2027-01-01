@@ -26,13 +26,21 @@ export interface AccountAdapter {
   /** First a code to the NEW address, then the change. */
   mailCode?: (mail: string) => Promise<unknown>;
   changeMail?: (mail: string, code: string) => Promise<unknown>;
-  /** `old` is null where there was none. */
+  /** `old` is null where there was none, and when it is not asked for. */
   savePassword?: (next: string, old: string | null) => Promise<unknown>;
+  /** false: a fresh code stands in for the old password, so nobody who forgot it is stuck. Default true. */
+  needsOldPassword?: boolean;
+  removePassword?: () => Promise<unknown>;
   endDevice?: (id: string) => Promise<unknown>;
   endOthers?: () => Promise<unknown>;
   exportData?: () => Promise<unknown>;
   signOut: () => Promise<unknown>;
   deleteAccount?: () => Promise<unknown>;
+  /**
+   * Asked before the window for a step that hurts opens (new address, password, deleting): throw `ProveAgain` there, and
+   * the code comes first. Without it the code comes when the step itself is refused.
+   */
+  isProven?: () => Promise<unknown>;
   /** For `ProveAgain`: mails a code to the known address, and takes it. */
   sendProof?: () => Promise<unknown>;
   prove?: (code: string) => Promise<unknown>;

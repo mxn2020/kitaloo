@@ -1,0 +1,58 @@
+@layer kitaloo.parts {
+  /* The browser's own <dialog>: it lies above everything, so it needs no level and no place of its own. */
+  [data-question] {
+    inset-block-end: auto;
+    inset-inline-end: auto;
+    margin: 0;
+    padding: 0;
+    transition:
+      opacity var(--k-slow) var(--k-curve),
+      transform var(--k-slow) var(--k-curve);
+  }
+  [data-question]:not([open]) {
+    display: none;
+  }
+  [data-question]::backdrop {
+    background: var(--k-veil-colour, var(--k-veil));
+  }
+  [data-k="question-form"] {
+    display: flex;
+    flex-direction: column;
+    min-height: 0;
+    margin: 0;
+  }
+  [data-question] [data-k="dialog-lead"]:last-child {
+    margin-block-end: 0;
+  }
+  [data-question] [data-k="dialog-lead"] {
+    white-space: pre-line;
+  }
+  [data-question] [data-k="field"] + [data-k="dialog-fault"] {
+    margin-block-start: var(--k-gap);
+  }
+  @starting-style {
+    [data-question][open] {
+      opacity: 0;
+      transform: translateY(12px);
+    }
+  }
+  @media (max-width: 34rem) {
+    [data-question] {
+      inset-block: auto 0;
+      inset-inline: 0;
+      max-width: none;
+    }
+    @starting-style {
+      [data-question][open] {
+        opacity: 1;
+        transform: translateY(100%);
+      }
+    }
+  }
+  /* The page behind stays where it is; on a computer this would make it jump by the width of the scroll bar. */
+  @media (pointer: coarse) {
+    :root:has([data-question][open]) {
+      overflow: hidden;
+    }
+  }
+}

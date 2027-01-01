@@ -91,4 +91,19 @@
   [data-popup-note]:empty {
     display: none;
   }
+  /* Sheets in the browser's top layer; where they lie is worked out in lay.ts. */
+  [data-popup][popover] {
+    position: fixed;
+    inset: auto;
+    margin: 0;
+    box-sizing: border-box;
+    text-align: start;
+    cursor: default;
+  }
+  @starting-style {
+    [data-popup][popover]:popover-open {
+      opacity: 0;
+      transform: translateY(-4px) scale(0.985);
+    }
+  }
 }

@@ -3,6 +3,7 @@ import { Button } from "../../parts/button/Button";
 import { CodeInput } from "../../parts/code-input/CodeInput";
 import { enAccount } from "../../words/en/account";
 import { useWords } from "../../words/useWords";
+import { CodeStays } from "./adapter";
 import { useWait, useWork } from "./useWork";
 
 export interface CodeStepProps {
@@ -20,15 +21,27 @@ export function CodeStep({ mail, onAgain, onCode, onOther, length = 6, children 
   const say = useWords(enAccount);
   const [code, setCode] = useState("");
   const [news, setNews] = useState("");
+  const [isKept, setIsKept] = useState(false);
   const [left, wait] = useWait();
   const { isBusy, fault, setFault, run } = useWork(say("in.failed"));
   const enter = async (typed: string) => {
-    if (!(await run(() => onCode(typed)))) setCode("");
+    let stays = false;
+    const isDone = await run(async () => {
+      try {
+        await onCode(typed);
+      } catch (error) {
+        stays = error instanceof CodeStays;
+        throw error;
+      }
+    });
+    setIsKept(stays);
+    if (!isDone && !stays) setCode("");
   };
   const again = async () => {
     setNews("");
     if (!(await run(onAgain))) return;
     setCode("");
+    setIsKept(false);
     wait(30);
     setNews(say("code.sent"));
   };
@@ -45,11 +58,17 @@ export function CodeStep({ mail, onAgain, onCode, onOther, length = 6, children 
         hint={news || say("code.spam")}
         onChange={(text) => {
           setCode(text);
+          setIsKept(false);
           if (fault && text) setFault(undefined);
         }}
         onDone={(text) => void enter(text)}
       />
       {children}
+      {isKept && (
+        <Button kind="main" isWide isBusy={isBusy} onClick={() => void enter(code)}>
+          {say("account.again")}
+        </Button>
+      )}
       <div data-k="sign-in-ways">
         <Button size="small" disabled={left > 0} isBusy={isBusy} onClick={() => void again()}>
           {left > 0 ? say("code.wait", { n: left }) : say("code.again")}

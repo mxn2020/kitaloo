@@ -1,10 +1,8 @@
 import { type ReactNode, useState } from "react";
 import { useKit } from "../../core/context";
-import { Banner } from "../../parts/banner/Banner";
 import { Button } from "../../parts/button/Button";
 import { Dialog } from "../../parts/dialog/Dialog";
 import { IconPhone, IconScreen } from "../../parts/icon/icons";
-import { PasswordField } from "../../parts/password-field/PasswordField";
 import { TextField } from "../../parts/text-field/TextField";
 import { toast } from "../../parts/toast/Toast";
 import { enAccount } from "../../words/en/account";
@@ -19,6 +17,8 @@ export interface PartProps {
   data: AccountData;
   /** Runs a step; when a fresh proof is needed it asks for the code first. */
   run: (step: () => Promise<unknown>) => Promise<unknown>;
+  /** Opens a window for a step that hurts, after a code when one is needed. */
+  begin: (open: () => void) => Promise<void>;
   change: (more: Partial<AccountData>) => void;
 }
 /** One row of the page: what it is at the side, the thing itself beside it. */
@@ -76,7 +76,7 @@ export function NameRow({ adapter, data, change }: PartProps) {
   );
 }
 
-export function MailRow({ adapter, data, run: prove, change }: PartProps) {
+export function MailRow({ adapter, data, run: prove, begin, change }: PartProps) {
   const say = useWords(enAccount);
   const [step, setStep] = useState<"" | "mail" | "code">("");
   const [mail, setMail] = useState("");
@@ -92,12 +92,16 @@ export function MailRow({ adapter, data, run: prove, change }: PartProps) {
     <Row title={say("account.mail")}>
       <p data-k="account-value">{data.mail}</p>
       {adapter.changeMail && adapter.mailCode && (
+        <Button onClick={() => void begin(() => setStep("mail"))}>
+          {say("account.mail.change")}
+        </Button>
+      )}
+      {adapter.changeMail && adapter.mailCode && (
         <Dialog
           title={say("account.mail.change")}
           lead={step !== "code" && say("account.mail.lead")}
           isOpen={step !== ""}
-          onOpenChange={(open) => setStep(open ? "mail" : "")}
-          trigger={<Button>{say("account.mail.change")}</Button>}
+          onOpenChange={(open) => !open && setStep("")}
         >
           {step === "code" ? (
             <CodeStep
@@ -136,81 +140,6 @@ export function MailRow({ adapter, data, run: prove, change }: PartProps) {
           )}
         </Dialog>
       )}
-    </Row>
-  );
-}
-
-export function PasswordRow({
-  adapter,
-  data,
-  run: prove,
-  change,
-  least,
-}: PartProps & { least: number }) {
-  const say = useWords(enAccount);
-  const [isOpen, setIsOpen] = useState(false);
-  const [old, setOld] = useState("");
-  const [next, setNext] = useState("");
-  const [wrong, setWrong] = useState<string>();
-  const { isBusy, fault, run } = useWork(say("account.failed"));
-  const label = say(data.hasPassword ? "account.password.change" : "account.password.set");
-  const save = async () => {
-    if (next.length < least) return setWrong(say("in.password.short", { n: least }));
-    setWrong(undefined);
-    const isDone = await run(async () =>
-      prove(async () => adapter.savePassword?.(next, data.hasPassword ? old : null)),
-    );
-    if (!isDone) return;
-    change({ hasPassword: true });
-    setIsOpen(false);
-    setOld("");
-    setNext("");
-    toast(say("account.password.done"), { kind: "good" });
-  };
-  return (
-    <Row
-      title={say("account.password")}
-      lead={say(data.hasPassword ? "account.password.has" : "account.password.none")}
-    >
-      <Dialog
-        title={label}
-        isOpen={isOpen}
-        onOpenChange={setIsOpen}
-        trigger={<Button>{label}</Button>}
-      >
-        <form
-          data-k="account-form"
-          onSubmit={(event) => {
-            event.preventDefault();
-            void save();
-          }}
-        >
-          {/* Password managers need to know whose password it is. */}
-          <input
-            type="text"
-            name="username"
-            autoComplete="username"
-            value={data.mail}
-            readOnly
-            hidden
-          />
-          {data.hasPassword && (
-            <PasswordField label={say("account.password.old")} value={old} onChange={setOld} />
-          )}
-          <PasswordField
-            label={say("account.password.new")}
-            isNew
-            ownWords={[data.name, data.mail.split("@")[0] ?? ""]}
-            value={next}
-            onChange={setNext}
-            error={wrong}
-          />
-          {fault && <Banner kind="bad">{fault}</Banner>}
-          <Button type="submit" kind="main" isBusy={isBusy}>
-            {say("save")}
-          </Button>
-        </form>
-      </Dialog>
     </Row>
   );
 }

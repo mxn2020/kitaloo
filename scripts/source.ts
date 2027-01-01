@@ -10,7 +10,17 @@ export type Level = (typeof LEVELS)[number];
 /** Folders that only help other parts; nobody imports them from outside. */
 const HELPERS = new Set(["popup", "choice", "veil"]);
 /** Files that stay inside their folder. */
-const INSIDE = new Set(["Cell.tsx", "parts.tsx", "DeleteRow.tsx", "useWork.ts"]);
+const INSIDE = new Set([
+  "Cell.tsx",
+  "parts.tsx",
+  "DeleteRow.tsx",
+  "PasswordRow.tsx",
+  "useWork.ts",
+  "window.ts",
+  "frame.ts",
+  "QuestionField.tsx",
+  "MenuSheet.tsx",
+]);
 
 export interface Unit {
   /** As it is imported: "text-field". */

@@ -91,10 +91,19 @@ for (const one of entries) {
   const name = `${kind === "bare" ? "./bare/" : "./"}${rest.join("/")}`;
   exports[name] = { types: `./types/${one}.d.ts`, default: `./${one}.js` };
 }
-const { name, version, description, license, dependencies, peerDependencies } = own;
+const {
+  name,
+  version,
+  description,
+  license,
+  homepage,
+  repository,
+  dependencies,
+  peerDependencies,
+} = own;
 writeFileSync(
   join(out, "package.json"),
-  `${JSON.stringify({ name, version, description, license, type: "module", sideEffects: ["**/*.css", "entry/**"], exports, dependencies, peerDependencies }, null, 2)}\n`,
+  `${JSON.stringify({ name, version, description, license, homepage, repository, type: "module", sideEffects: ["**/*.css", "entry/**"], exports, dependencies, peerDependencies }, null, 2)}\n`,
 );
 for (const one of ["LICENSE", "README.md", "CHANGELOG.md"])
   if (existsSync(join(root, one))) cpSync(join(root, one), join(out, one));

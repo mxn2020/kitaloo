@@ -1,5 +1,5 @@
 import { Dialog as Base } from "@base-ui/react/dialog";
-import type { ReactElement, ReactNode } from "react";
+import { type ReactElement, type ReactNode, useRef } from "react";
 import { bit, Bit, type Pieces } from "../../core/Bit";
 import { usePortal } from "../../core/context";
 import { enParts } from "../../words/en/parts";
@@ -47,6 +47,7 @@ export function Dialog({
 }: DialogProps) {
   const say = useWords(enParts);
   const portal = usePortal();
+  const body = useRef<HTMLDivElement>(null);
   return (
     <Base.Root
       open={isOpen}
@@ -56,7 +57,14 @@ export function Dialog({
       {trigger && <Base.Trigger render={trigger} />}
       <Base.Portal container={portal}>
         <Base.Backdrop {...bit(VEIL, pieces?.veil)} />
-        <Base.Popup {...bit("dialog", pieces?.popup)} data-size={size}>
+        <Base.Popup
+          {...bit("dialog", pieces?.popup)}
+          data-size={size}
+          // To the first field, if there is one; with a finger not, or the keys would cover the window at once.
+          initialFocus={(by) =>
+            (by !== "touch" && body.current?.querySelector<HTMLElement>(FIELDS)) || true
+          }
+        >
           <header data-k="dialog-head">
             <Base.Title {...bit("dialog-title", pieces?.title)}>{title}</Base.Title>
             <Base.Close
@@ -67,7 +75,7 @@ export function Dialog({
               }
             />
           </header>
-          <Bit k="dialog-body" piece={pieces?.body}>
+          <Bit k="dialog-body" ref={body} piece={pieces?.body}>
             {lead && <Base.Description data-k="dialog-lead">{lead}</Base.Description>}
             {children}
           </Bit>
@@ -81,3 +89,4 @@ export function Dialog({
     </Base.Root>
   );
 }
+const FIELDS = "input:not([hidden], [type=hidden], :disabled), textarea, [role=combobox]";

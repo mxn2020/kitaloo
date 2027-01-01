@@ -11,7 +11,7 @@ import { arrive, looksLikeMail, type OtherWay, type SignedIn, type SignInAdapter
 import { CodeStep } from "./CodeStep";
 import { useWork } from "./useWork";
 
-type Step = "in" | "digits" | "up" | "forgot" | "fresh";
+type Step = "here" | "in" | "digits" | "up" | "forgot" | "fresh";
 export interface SignInProps {
   /** What the app does; what is missing is not offered. */
   adapter: SignInAdapter;
@@ -27,6 +27,8 @@ export interface SignInProps {
   /** The address, when it is known already (an invitation). */
   mail?: string;
   start?: "in" | "up";
+  /** Somebody is signed in here already: the screen says who, and offers to go on or to sign in as somebody else. */
+  here?: { mail: string; onGoOn: () => void } | undefined;
   /** Characters a password needs. Default 10. */
   least?: number;
   codeLength?: number;
@@ -63,7 +65,9 @@ export function SignIn(props: SignInProps) {
   const say = useWords(enAccount);
   const canCode = Boolean(adapter.sendCode && adapter.enterCode);
   const canPassword = Boolean(adapter.signIn);
-  const [step, setStep] = useState<Step>(props.start === "up" && adapter.signUp ? "up" : "in");
+  const [step, setStep] = useState<Step>(
+    props.here ? "here" : props.start === "up" && adapter.signUp ? "up" : "in",
+  );
   const [mail, setMail] = useState(props.mail ?? "");
   const [password, setPassword] = useState("");
   const [name, setName] = useState("");
@@ -104,6 +108,7 @@ export function SignIn(props: SignInProps) {
     return isFine(1) && enter(() => adapter.signIn?.(address, password));
   };
   const titles = {
+    here: "here.title",
     in: "in.title",
     digits: "code.title",
     up: "up.title",
@@ -209,6 +214,17 @@ export function SignIn(props: SignInProps) {
       </div>
     </form>
   );
+  const known = props.here && (
+    <div data-k="sign-in-form">
+      <p>{say("here.lead", { mail: props.here.mail })}</p>
+      <Button kind="main" isWide onClick={props.here.onGoOn}>
+        {say("here.go")}
+      </Button>
+      <Button isWide onClick={() => go("in")}>
+        {say("here.change")}
+      </Button>
+    </div>
+  );
   const arriveWith = async (code: string) => {
     const who =
       step === "fresh"
@@ -239,7 +255,7 @@ export function SignIn(props: SignInProps) {
           </Bit>
           {lead && (step === "in" || step === "up") && <p data-k="sign-in-lead">{lead}</p>}
           {step === "fresh" && passwordField}
-          {step === "digits" || step === "fresh" ? digits : form}
+          {step === "here" ? known : step === "digits" || step === "fresh" ? digits : form}
           {legal && <div data-k="sign-in-legal">{legal}</div>}
         </Bit>
         {beside && (

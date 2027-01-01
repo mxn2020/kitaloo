@@ -2,7 +2,8 @@ import { type SignedIn, SignIn } from "kitaloo/sign-in";
 import { toast } from "kitaloo/toast";
 
 const wait = <T,>(value: T) => new Promise<T>((done) => setTimeout(() => done(value), 600));
-const me: SignedIn = { id: "example" };
+/** Each address is a person of its own: sign in with two of them, and the page starts afresh in between. */
+const who = (mail: string): SignedIn => ({ id: mail.trim().toLowerCase() });
 
 export default function Example() {
   return (
@@ -11,20 +12,23 @@ export default function Example() {
       lead="Your repairs, your customers and the calendar of every bench."
       legal="By signing in you agree to our terms."
       adapter={{
-        signIn: async (_mail, password) => {
+        signIn: async (mail, password) => {
           await wait(null);
           if (password === "wrong") throw new Error("Address and password do not belong together.");
-          return me;
+          return who(mail);
         },
         sendCode: () => wait(null),
-        enterCode: async (_mail, code) => {
+        enterCode: async (mail, code) => {
           await wait(null);
           if (code === "000000") throw new Error("This code is not right. Look again.");
-          return me;
+          return who(mail);
         },
-        signUp: () => wait(me),
-        newPassword: () => wait(me),
-        startAfresh: () => location.reload(),
+        signUp: (mail) => wait(who(mail)),
+        newPassword: (mail) => wait(who(mail)),
+        startAfresh: () => {
+          // In an app: location.assign("/"); return "leaving";
+          toast("Another person: everything of the last one is gone");
+        },
         onDone: () => void toast("You are in", { kind: "good" }),
       }}
     />

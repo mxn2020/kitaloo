@@ -50,6 +50,7 @@ export const enParts = {
   "copy.do": "Copy",
   "copy.done": "Copied",
   "copy.failed": "Copying is not allowed here. Select the text and copy it by hand.",
+  "question.empty": "Write something first",
   "toast.area": "Messages",
   "toast.undo": "Undo",
   "signal.good": "Done",
