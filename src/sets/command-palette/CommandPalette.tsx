@@ -10,6 +10,7 @@ import { Kbd } from "../../parts/kbd/Kbd";
 import { OPTION } from "../../parts/popup/popup";
 import { enSets } from "../../words/en/sets";
 import { useWords } from "../../words/useWords";
+import { VEIL } from "../../parts/veil/veil";
 
 export interface Command {
   id: string;
@@ -148,7 +149,7 @@ export function CommandPalette(props: CommandPaletteProps) {
   return (
     <Base.Root open={isOpen} onOpenChange={(open) => setIsOpen(open)}>
       <Base.Portal container={portal}>
-        <Base.Backdrop data-k="veil" />
+        <Base.Backdrop data-k={VEIL} />
         <Base.Popup {...bit("palette", pieces?.popup)} aria-label={say("palette.title")}>
           <label data-k="palette-search">
             <IconSearch />

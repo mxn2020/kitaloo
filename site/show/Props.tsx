@@ -1,5 +1,6 @@
 import { Badge } from "kitaloo/badge";
 import type { PartDetails } from "../parts";
+import { Rich } from "./Rich";
 import { useSay } from "../words";
 
 /** Props, functions and pieces, read from the part's JSON. The sentences come from the source and are English. */
@@ -26,7 +27,11 @@ export function Props({ details }: { details: PartDetails }) {
                       {prop.type}
                       {prop.default && <> = {prop.default}</>}
                     </code>
-                    {prop.what && <p>{prop.what}</p>}
+                    {prop.what && (
+                      <p>
+                        <Rich text={prop.what} />
+                      </p>
+                    )}
                   </dd>
                 </div>
               ))}
@@ -45,7 +50,11 @@ export function Props({ details }: { details: PartDetails }) {
                 </dt>
                 <dd>
                   <code>{one.signature}</code>
-                  {one.what && <p>{one.what}</p>}
+                  {one.what && (
+                    <p>
+                      <Rich text={one.what} />
+                    </p>
+                  )}
                 </dd>
               </div>
             ))}

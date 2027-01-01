@@ -12,6 +12,7 @@ import "../parts/checkbox/checkbox.css";
 import "../parts/popover/popover.css";
 import "../parts/text-field/text-field.css";
 import "../parts/select/select.css";
+import "../parts/veil/veil.css";
 import "../parts/sheet/sheet.css";
 import "../parts/switch/switch.css";
 import "../parts/combobox/combobox.css";

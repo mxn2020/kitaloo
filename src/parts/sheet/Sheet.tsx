@@ -6,6 +6,7 @@ import { enParts } from "../../words/en/parts";
 import { useWords } from "../../words/useWords";
 import { IconButton } from "../icon-button/IconButton";
 import { IconClose } from "../icon/icons";
+import { VEIL } from "../veil/veil";
 
 export interface SheetProps {
   trigger?: ReactElement<Record<string, unknown>>;
@@ -52,7 +53,7 @@ export function Sheet(props: SheetProps) {
     >
       {trigger && <Base.Trigger render={trigger} />}
       <Base.Portal container={portal}>
-        {!isBeside && <Base.Backdrop {...bit("veil", pieces?.veil)} />}
+        {!isBeside && <Base.Backdrop {...bit(VEIL, pieces?.veil)} />}
         <Base.Viewport data-k="sheet-view" data-beside={isBeside || undefined}>
           <Base.Popup {...bit("sheet", pieces?.popup)} data-side={side} data-swipe={swipe}>
             {side === "bottom" && <span data-k="sheet-handle" aria-hidden="true" />}

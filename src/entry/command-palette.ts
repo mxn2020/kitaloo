@@ -5,5 +5,6 @@ import "../parts/icon/icon.css";
 import "../parts/popup/popup.css";
 import "../parts/combobox/combobox.css";
 import "../parts/kbd/kbd.css";
+import "../parts/veil/veil.css";
 import "../sets/command-palette/command-palette.css";
 export * from "../sets/command-palette/CommandPalette";

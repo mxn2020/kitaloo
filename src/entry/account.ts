@@ -4,6 +4,7 @@ import "../parts/spinner/spinner.css";
 import "../parts/button/button.css";
 import "../parts/icon-button/icon-button.css";
 import "../parts/icon/icon.css";
+import "../parts/veil/veil.css";
 import "../parts/dialog/dialog.css";
 import "../parts/empty-state/empty-state.css";
 import "../parts/skeleton/skeleton.css";

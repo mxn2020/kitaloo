@@ -5,6 +5,9 @@
     width: 100%;
     min-width: 0;
   }
+  [data-k="page-head"] > [data-k="breadcrumb"] {
+    margin-block-end: var(--k-gap-s);
+  }
   [data-k="page-head-row"] {
     display: flex;
     flex-wrap: wrap;

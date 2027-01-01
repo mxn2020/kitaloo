@@ -5,6 +5,7 @@ import "../parts/button/button.css";
 import "../parts/icon-button/icon-button.css";
 import "../parts/icon/icon.css";
 import "../parts/banner/banner.css";
+import "../parts/veil/veil.css";
 import "../parts/dialog/dialog.css";
 import "../parts/field/field.css";
 import "../parts/text-field/text-field.css";

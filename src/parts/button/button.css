@@ -68,7 +68,9 @@
   }
   [data-k="button"][data-kind="quiet"] {
     --_ground: transparent;
-    --_ground-over: var(--k-fill-more);
+    --_ground-over: color-mix(in srgb, currentColor 13%, transparent);
+    /* On a coloured bar it is written in the bar's colour. */
+    --_ink: var(--k-button-quiet-ink, currentColor);
   }
   /* line: only the rim; the main one is filled once the hand is on it. */
   [data-k="button"][data-look="line"]:not([data-kind="quiet"]) {

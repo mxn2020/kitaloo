@@ -6,6 +6,7 @@ import { enParts } from "../../words/en/parts";
 import { useWords } from "../../words/useWords";
 import { IconButton } from "../icon-button/IconButton";
 import { IconClose } from "../icon/icons";
+import { VEIL } from "../veil/veil";
 
 export interface DialogProps {
   /** A button that opens it. Without one the app opens it with `isOpen`. */
@@ -54,7 +55,7 @@ export function Dialog({
     >
       {trigger && <Base.Trigger render={trigger} />}
       <Base.Portal container={portal}>
-        <Base.Backdrop {...bit("veil", pieces?.veil)} />
+        <Base.Backdrop {...bit(VEIL, pieces?.veil)} />
         <Base.Popup {...bit("dialog", pieces?.popup)} data-size={size}>
           <header data-k="dialog-head">
             <Base.Title {...bit("dialog-title", pieces?.title)}>{title}</Base.Title>

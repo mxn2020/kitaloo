@@ -6,6 +6,7 @@ import { trouble } from "../../core/save";
 import { enParts } from "../../words/en/parts";
 import { useWords } from "../../words/useWords";
 import { Button } from "../button/Button";
+import { VEIL } from "../veil/veil";
 
 export interface ConfirmProps {
   trigger?: ReactElement<Record<string, unknown>>;
@@ -54,7 +55,7 @@ export function Confirm(props: ConfirmProps) {
     <Base.Root open={isOpen ?? own} onOpenChange={change}>
       {trigger && <Base.Trigger render={trigger} />}
       <Base.Portal container={portal}>
-        <Base.Backdrop data-k="veil" />
+        <Base.Backdrop data-k={VEIL} />
         <Base.Popup {...bit("dialog", pieces?.popup)} data-size="small">
           <header data-k="dialog-head">
             <Base.Title data-k="dialog-title">{title}</Base.Title>

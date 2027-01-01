@@ -1,13 +1,4 @@
 @layer kitaloo.parts {
-  [data-k="veil"] {
-    position: fixed;
-    inset: 0;
-    background: var(--k-veil-colour, var(--k-veil));
-    transition: opacity var(--k-slow) var(--k-curve);
-  }
-  [data-k="veil"]:is([data-starting-style], [data-ending-style]) {
-    opacity: 0;
-  }
   [data-k="dialog"] {
     position: fixed;
     inset-block-start: 50%;

@@ -19,7 +19,7 @@
     "build": "npm run make && tsc --noEmit && vite build",
     "build:lib": "npm run make && tsx scripts/build-lib.ts",
     "typecheck": "tsc --noEmit",
-    "check": "npm run make && tsx scripts/check-rules.ts && tsx scripts/check-contrast.ts && tsx scripts/check-sizes.ts",
+    "check": "npm run make && tsx scripts/check-rules.ts && tsx scripts/check-css.ts && tsx scripts/check-contrast.ts && tsx scripts/check-sizes.ts",
     "format": "prettier --write .",
     "preview": "wrangler dev --port 5351"
   },

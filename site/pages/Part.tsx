@@ -11,6 +11,7 @@ import { TextField } from "kitaloo/text-field";
 import { examples, fetchDetails, type PartDetails, partList } from "../parts";
 import { Code } from "../show/Code";
 import { LookFrame } from "../show/LookFrame";
+import { Rich } from "../show/Rich";
 import { Props } from "../show/Props";
 import { Seen } from "../show/Seen";
 import { useSite } from "../store";
@@ -72,7 +73,11 @@ export default function Part({ name }: { name: string }) {
           />
         }
         title={info.title}
-        lead={<span lang="en">{info.what}</span>}
+        lead={
+          <span lang="en">
+            <Rich text={info.what} />
+          </span>
+        }
       />
       <div
         className="stage"
