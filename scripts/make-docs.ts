@@ -89,7 +89,6 @@ async function describe(unit: Unit): Promise<UnitDoc> {
     names: unique([
       ...[...code.matchAll(/(?:\bk=|data-k=|\bk: )"([\w-]+)"/g)].map((one) => one[1] ?? ""),
       ...[...code.matchAll(/\bbit\("([\w-]+)"/g)].map((one) => one[1] ?? ""),
-      ...(code.includes("VEIL") ? ["veil"] : []),
     ]),
     states: unique(
       [...css.matchAll(/\[((?:data|aria)-[\w-]+)(?:=[^\]]*)?\]/g)].map((one) => one[1] ?? ""),

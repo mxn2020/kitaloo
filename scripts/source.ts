@@ -8,7 +8,7 @@ export const src = join(root, "src");
 export const LEVELS = ["parts", "sets", "sections", "screens"] as const;
 export type Level = (typeof LEVELS)[number];
 /** Folders that only help other parts; nobody imports them from outside. */
-const HELPERS = new Set(["popup", "choice", "veil"]);
+const HELPERS = new Set(["popup", "choice"]);
 /** Files that stay inside their folder. */
 const INSIDE = new Set([
   "Cell.tsx",
@@ -16,7 +16,8 @@ const INSIDE = new Set([
   "DeleteRow.tsx",
   "PasswordRow.tsx",
   "useWork.ts",
-  "window.ts",
+  "Window.tsx",
+  "useTrigger.ts",
   "frame.ts",
   "QuestionField.tsx",
   "MenuSheet.tsx",

@@ -1,13 +1,11 @@
-import { type FormEvent, useLayoutEffect, useRef, useState, useSyncExternalStore } from "react";
-import { createPortal } from "react-dom";
-import { bit, type Pieces } from "../../core/Bit";
-import { usePortal } from "../../core/context";
+import { type FormEvent, useRef, useState, useSyncExternalStore } from "react";
+import type { Pieces } from "../../core/Bit";
 import { useFirst } from "../../core/place";
 import { trouble } from "../../core/save";
 import { enParts } from "../../words/en/parts";
 import { useWords } from "../../words/useWords";
 import { Button } from "../button/Button";
-import { WINDOW } from "../dialog/window";
+import { Window } from "../dialog/Window";
 import { nowAsked, place, type Waiting, watchLine } from "./questions";
 import { QuestionField } from "./QuestionField";
 
@@ -22,20 +20,21 @@ export interface QuestionsProps {
  * <Questions />
  */
 export function Questions({ pieces }: QuestionsProps) {
-  const portal = usePortal();
   const isFirst = useFirst(place);
   const one = useSyncExternalStore(watchLine, nowAsked, () => undefined);
-  const keys = useRef({ n: 0, one });
-  if (!isFirst || !one) return null;
-  // Two questions in a row are two windows.
-  if (keys.current.one !== one) keys.current = { n: keys.current.n + 1, one };
-  return createPortal(
-    <Question key={keys.current.n} {...one} piece={pieces?.popup} />,
-    portal ?? document.body,
-  );
+  const shown = useRef({ n: 0, one });
+  // Two questions in a row are two windows, and one that goes away still shows its words.
+  if (one && shown.current.one !== one) shown.current = { n: shown.current.n + 1, one };
+  const { n, one: last } = shown.current;
+  if (!isFirst || !last) return null;
+  return <Question key={n} {...last} isOpen={one === last} piece={pieces?.popup} />;
 }
 
-function Question({ kind, options, answer, piece }: Waiting & { piece: Pieces<"x">["x"] }) {
+interface QuestionProps extends Waiting {
+  isOpen: boolean;
+  piece: Pieces<"popup">["popup"];
+}
+function Question({ kind, options, answer, isOpen, piece }: QuestionProps) {
   const { title, lead, doLabel, cancelLabel, isDanger, start = "", isOptional, check } = options;
   const say = useWords(enParts);
   const box = useRef<HTMLDialogElement>(null);
@@ -44,21 +43,6 @@ function Question({ kind, options, answer, piece }: Waiting & { piece: Pieces<"x
   const [fault, setFault] = useState<string>();
   const [wrong, setWrong] = useState<string>();
   const isAsk = kind === "ask";
-  useLayoutEffect(() => {
-    const dialog = box.current;
-    if (!dialog) return;
-    const before = document.activeElement;
-    dialog.showModal();
-    const first = dialog.querySelector<HTMLElement>("[data-first]");
-    first?.focus();
-    if (first instanceof HTMLInputElement || first instanceof HTMLTextAreaElement) first.select();
-    return () => {
-      dialog.close();
-      // Some browsers only return the focus when it still lies in the window.
-      if (before instanceof HTMLElement && before.isConnected)
-        before.focus({ preventScroll: true });
-    };
-  }, []);
   const leave = () => {
     if (!isBusy) answer(null);
   };
@@ -81,32 +65,23 @@ function Question({ kind, options, answer, piece }: Waiting & { piece: Pieces<"x
     answer(typed);
   };
   return (
-    <dialog
-      {...bit(WINDOW, piece)}
-      ref={box}
+    <Window
+      k="dialog"
+      piece={piece}
+      {...{ isOpen, box }}
+      onLeave={leave}
+      // What was written is not thrown away by a press beside the window.
+      isSticky={isAsk && words !== start}
+      first={(at) => {
+        const to = at.querySelector<HTMLElement>("[data-first]");
+        if (to instanceof HTMLInputElement || to instanceof HTMLTextAreaElement) to.select();
+        return to;
+      }}
       role={isAsk ? undefined : "alertdialog"}
       aria-labelledby="k-question-title"
       aria-describedby={lead ? "k-question-lead" : undefined}
       data-size="small"
       data-question={kind}
-      onCancel={(event) => {
-        event.preventDefault();
-        leave();
-      }}
-      // Browsers may close it without asking, for instance at the second Escape in a row.
-      onClose={() => (isBusy ? box.current?.showModal() : answer(null))}
-      onKeyDown={(event) => {
-        // A window below must not take the same Escape for itself.
-        if (event.key === "Escape") event.nativeEvent.stopImmediatePropagation();
-        event.stopPropagation();
-      }}
-      onPointerDown={(event) => {
-        event.stopPropagation();
-        if (event.target !== box.current || (isAsk && words !== start)) return;
-        const { left, right, top, bottom } = box.current.getBoundingClientRect();
-        const { clientX: x, clientY: y } = event;
-        if (x < left || x > right || y < top || y > bottom) leave();
-      }}
     >
       <form noValidate data-k="question-form" onSubmit={(event) => void go(event)}>
         <header data-k="dialog-head">
@@ -146,6 +121,6 @@ function Question({ kind, options, answer, piece }: Waiting & { piece: Pieces<"x
           </Button>
         </div>
       </form>
-    </dialog>
+    </Window>
   );
 }

@@ -1,12 +1,11 @@
-import { AlertDialog as Base } from "@base-ui/react/alert-dialog";
-import { type ReactElement, type ReactNode, useState } from "react";
-import { bit, type Pieces } from "../../core/Bit";
-import { usePortal } from "../../core/context";
+import { type ReactElement, type ReactNode, useId, useState } from "react";
+import type { Pieces } from "../../core/Bit";
 import { trouble } from "../../core/save";
 import { enParts } from "../../words/en/parts";
 import { useWords } from "../../words/useWords";
 import { Button } from "../button/Button";
-import { VEIL } from "../veil/veil";
+import { useTrigger } from "./useTrigger";
+import { Window } from "./Window";
 
 export interface ConfirmProps {
   trigger?: ReactElement<Record<string, unknown>>;
@@ -30,52 +29,64 @@ export interface ConfirmProps {
  * <Confirm trigger={<Button kind="danger">Delete</Button>} title="Delete 3 invoices?" doLabel="Delete invoices" onDo={remove} isDanger />
  */
 export function Confirm(props: ConfirmProps) {
-  const { trigger, isOpen, onOpenChange, title, lead, doLabel, onDo, isDanger, pieces } = props;
+  const { title, lead, doLabel, onDo, isDanger, pieces } = props;
   const say = useWords(enParts);
-  const portal = usePortal();
-  const [own, setOwn] = useState(false);
+  const id = useId();
+  const { isOpen, change, button, opener } = useTrigger(props);
   const [isBusy, setIsBusy] = useState(false);
   const [fault, setFault] = useState<string>();
-  const change = (open: boolean) => {
+  const leave = () => {
     if (isBusy) return;
+    change(false);
     setFault(undefined);
-    setOwn(open);
-    onOpenChange?.(open);
   };
   const run = async () => {
     setIsBusy(true);
     const wrong = await trouble(onDo, say("signal.bad"));
     setIsBusy(false);
     setFault(wrong);
-    if (wrong) return;
-    setOwn(false);
-    onOpenChange?.(false);
+    if (!wrong) change(false);
   };
   return (
-    <Base.Root open={isOpen ?? own} onOpenChange={change}>
-      {trigger && <Base.Trigger render={trigger} />}
-      <Base.Portal container={portal}>
-        <Base.Backdrop data-k={VEIL} />
-        <Base.Popup {...bit("dialog", pieces?.popup)} data-size="small">
-          <header data-k="dialog-head">
-            <Base.Title data-k="dialog-title">{title}</Base.Title>
-          </header>
-          <div data-k="dialog-body">
-            {lead && <Base.Description data-k="dialog-lead">{lead}</Base.Description>}
-            {fault && (
-              <p data-k="dialog-fault" role="alert">
-                {fault}
-              </p>
-            )}
-          </div>
-          <div data-k="dialog-actions">
-            <Base.Close render={<Button disabled={isBusy}>{say("cancel")}</Button>} />
-            <Button kind={isDanger ? "danger" : "main"} isBusy={isBusy} onClick={() => void run()}>
-              {doLabel}
-            </Button>
-          </div>
-        </Base.Popup>
-      </Base.Portal>
-    </Base.Root>
+    <>
+      {button}
+      <Window
+        k="dialog"
+        piece={pieces?.popup}
+        {...{ isOpen, opener }}
+        onLeave={leave}
+        first={(box) => box.querySelector<HTMLElement>("[data-first]")}
+        role="alertdialog"
+        aria-labelledby={id}
+        aria-describedby={lead ? `${id}-lead` : undefined}
+        data-size="small"
+      >
+        <header data-k="dialog-head">
+          <h2 data-k="dialog-title" id={id}>
+            {title}
+          </h2>
+        </header>
+        <div data-k="dialog-body">
+          {lead && (
+            <div data-k="dialog-lead" id={`${id}-lead`}>
+              {lead}
+            </div>
+          )}
+          {fault && (
+            <p data-k="dialog-fault" role="alert">
+              {fault}
+            </p>
+          )}
+        </div>
+        <div data-k="dialog-actions">
+          <Button data-first="" disabled={isBusy} onClick={leave}>
+            {say("cancel")}
+          </Button>
+          <Button kind={isDanger ? "danger" : "main"} isBusy={isBusy} onClick={() => void run()}>
+            {doLabel}
+          </Button>
+        </div>
+      </Window>
+    </>
   );
 }

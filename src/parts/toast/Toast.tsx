@@ -3,6 +3,7 @@ import type { ReactNode } from "react";
 import { bit, type Pieces } from "../../core/Bit";
 import { usePortal } from "../../core/context";
 import { makePlace, useFirst } from "../../core/place";
+import { useTopWindow } from "../../core/windows";
 import { enParts } from "../../words/en/parts";
 import { useWords } from "../../words/useWords";
 import { IconButton } from "../icon-button/IconButton";
@@ -62,11 +63,12 @@ const place = makePlace();
  * <Toaster />
  */
 export function Toaster({ most = 3, pieces }: ToasterProps) {
+  const top = useTopWindow();
   const portal = usePortal();
   if (!useFirst(place)) return null;
   return (
     <Base.Provider toastManager={manager} limit={most}>
-      <Base.Portal container={portal}>
+      <Base.Portal container={top ?? portal}>
         <List pieces={pieces} />
       </Base.Portal>
     </Base.Provider>

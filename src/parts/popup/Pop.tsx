@@ -33,7 +33,10 @@ export function Pop(props: PopProps) {
       if (!(event.target instanceof Node && sheet.contains(event.target))) put();
     };
     const press = (event: PointerEvent) => {
-      const on = event.target as Node;
+      const on = event.target as Element;
+      // A window or a message that lies over the sheet is not "elsewhere".
+      const over = on.closest("[data-window], [data-k=toaster]");
+      if (over && !over.contains(sheet)) return;
       if (!sheet.contains(on) && !(anchor instanceof Element && anchor.contains(on)))
         leave.current();
     };

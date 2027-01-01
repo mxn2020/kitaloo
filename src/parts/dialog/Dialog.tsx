@@ -1,12 +1,11 @@
-import { Dialog as Base } from "@base-ui/react/dialog";
-import { type ReactElement, type ReactNode, useRef } from "react";
-import { bit, Bit, type Pieces } from "../../core/Bit";
-import { usePortal } from "../../core/context";
+import { type ReactElement, type ReactNode, useId } from "react";
+import { Bit, type Pieces } from "../../core/Bit";
 import { enParts } from "../../words/en/parts";
 import { useWords } from "../../words/useWords";
 import { IconButton } from "../icon-button/IconButton";
 import { IconClose } from "../icon/icons";
-import { VEIL } from "../veil/veil";
+import { useTrigger } from "./useTrigger";
+import { firstField, Window } from "./Window";
 
 export interface DialogProps {
   /** A button that opens it. Without one the app opens it with `isOpen`. */
@@ -22,7 +21,7 @@ export interface DialogProps {
   size?: "small" | "normal" | "big";
   /** Pressing outside does not close it: for work that would be lost. */
   isSticky?: boolean;
-  pieces?: Pieces<"popup" | "veil" | "title" | "body" | "actions">;
+  pieces?: Pieces<"popup" | "title" | "body" | "actions">;
 }
 /**
  * A window for one decision or one short task. Focus stays inside and returns to where it was; on phones it lies at the
@@ -33,60 +32,46 @@ export interface DialogProps {
  *   <TextField label="Name" />
  * </Dialog>
  */
-export function Dialog({
-  trigger,
-  isOpen,
-  onOpenChange,
-  title,
-  lead,
-  children,
-  actions,
-  size = "normal",
-  isSticky,
-  pieces,
-}: DialogProps) {
+export function Dialog(props: DialogProps) {
+  const { title, lead, children, actions, size = "normal", isSticky, pieces } = props;
   const say = useWords(enParts);
-  const portal = usePortal();
-  const body = useRef<HTMLDivElement>(null);
+  const id = useId();
+  const { isOpen, change, button, opener } = useTrigger(props);
   return (
-    <Base.Root
-      open={isOpen}
-      onOpenChange={(open) => onOpenChange?.(open)}
-      disablePointerDismissal={isSticky}
-    >
-      {trigger && <Base.Trigger render={trigger} />}
-      <Base.Portal container={portal}>
-        <Base.Backdrop {...bit(VEIL, pieces?.veil)} />
-        <Base.Popup
-          {...bit("dialog", pieces?.popup)}
-          data-size={size}
-          // To the first field, if there is one; with a finger not, or the keys would cover the window at once.
-          initialFocus={(by) =>
-            (by !== "touch" && body.current?.querySelector<HTMLElement>(FIELDS)) || true
-          }
-        >
-          <header data-k="dialog-head">
-            <Base.Title {...bit("dialog-title", pieces?.title)}>{title}</Base.Title>
-            <Base.Close
-              render={
-                <IconButton label={say("close")} look="solid">
-                  <IconClose />
-                </IconButton>
-              }
-            />
-          </header>
-          <Bit k="dialog-body" ref={body} piece={pieces?.body}>
-            {lead && <Base.Description data-k="dialog-lead">{lead}</Base.Description>}
-            {children}
+    <>
+      {button}
+      <Window
+        k="dialog"
+        piece={pieces?.popup}
+        {...{ isOpen, isSticky, opener }}
+        onLeave={() => change(false)}
+        first={firstField}
+        aria-labelledby={id}
+        aria-describedby={lead ? `${id}-lead` : undefined}
+        data-size={size}
+      >
+        <header data-k="dialog-head">
+          <Bit as="h2" k="dialog-title" id={id} piece={pieces?.title}>
+            {title}
           </Bit>
-          {actions && (
-            <Bit k="dialog-actions" piece={pieces?.actions}>
-              {actions}
-            </Bit>
+          <IconButton label={say("close")} look="solid" onClick={() => change(false)}>
+            <IconClose />
+          </IconButton>
+        </header>
+        <Bit k="dialog-body" piece={pieces?.body}>
+          {lead && (
+            <div data-k="dialog-lead" id={`${id}-lead`}>
+              {lead}
+            </div>
           )}
-        </Base.Popup>
-      </Base.Portal>
-    </Base.Root>
+          {children}
+        </Bit>
+        {actions && (
+          <Bit k="dialog-actions" piece={pieces?.actions}>
+            {actions}
+          </Bit>
+        )}
+      </Window>
+    </>
   );
 }
-const FIELDS = "input:not([hidden], [type=hidden], :disabled), textarea, [role=combobox]";
