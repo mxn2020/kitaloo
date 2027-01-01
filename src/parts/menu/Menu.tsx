@@ -1,9 +1,14 @@
-import { Menu as Base } from "@base-ui/react/menu";
-import type { ReactElement } from "react";
-import { bit, type Pieces } from "../../core/Bit";
-import { usePortal } from "../../core/context";
-import { PLACE, POPUP } from "../popup/popup";
-import { type MenuItem, MenuItems, type MenuPiece } from "./items";
+import {
+  cloneElement,
+  type KeyboardEvent,
+  type MouseEvent,
+  type ReactElement,
+  useState,
+} from "react";
+import type { Pieces } from "../../core/Bit";
+import { useOpener } from "../popup/useOpener";
+import type { MenuItem, MenuPiece } from "./items";
+import { MenuSheet } from "./MenuSheet";
 
 export interface MenuProps {
   /** The button that opens it. */
@@ -25,17 +30,50 @@ export interface MenuProps {
  * ]} />
  */
 export function Menu({ trigger, items, side = "bottom", align = "start", pieces }: MenuProps) {
-  const portal = usePortal();
+  const opener = useOpener();
+  const [isLast, setIsLast] = useState(false);
+  const { anchor, press } = opener;
+  const own = trigger.props.onClick as ((event: MouseEvent<HTMLElement>) => void) | undefined;
+  /** The focus goes back first, so that a window opened by a row gives it back to the button too. */
+  const end = (then?: () => void) => {
+    anchor?.focus({ preventScroll: true });
+    opener.close();
+    then?.();
+  };
   return (
-    <Base.Root>
-      <Base.Trigger render={trigger} />
-      <Base.Portal container={portal}>
-        <Base.Positioner {...PLACE} side={side} align={align}>
-          <Base.Popup {...bit("menu", pieces?.popup)} {...POPUP}>
-            <MenuItems items={items} pieces={pieces} />
-          </Base.Popup>
-        </Base.Positioner>
-      </Base.Portal>
-    </Base.Root>
+    <>
+      {cloneElement(trigger, {
+        ...press,
+        onPointerDown: (event: Parameters<typeof press.onPointerDown>[0]) => {
+          setIsLast(false);
+          press.onPointerDown(event);
+        },
+        onClick: (event: MouseEvent<HTMLElement>) => {
+          own?.(event);
+          press.onClick(event);
+        },
+        onKeyDown: (event: KeyboardEvent<HTMLElement>) => {
+          const isUp = event.key === "ArrowUp";
+          setIsLast(isUp);
+          if (!isUp && event.key !== "ArrowDown") return;
+          event.preventDefault();
+          opener.open(event.currentTarget, true);
+        },
+        "aria-haspopup": "menu",
+        "aria-expanded": anchor !== null,
+        "data-popup-open": anchor ? "" : undefined,
+      })}
+      {anchor && (
+        <MenuSheet
+          {...{ items, anchor, side, align, pieces }}
+          first={opener.byKeys ? (isLast ? "last" : "first") : "none"}
+          label={anchor.getAttribute("aria-label") ?? anchor.textContent ?? ""}
+          isHeld={opener.isHeld}
+          onBack={end}
+          onEnd={end}
+          onLeave={opener.close}
+        />
+      )}
+    </>
   );
 }

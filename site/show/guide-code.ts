@@ -1,4 +1,5 @@
 export const GUIDE_CODE: Readonly<Record<string, string>> = {
+  install: `npm install https://github.com/mxn2020/kitaloo/releases/download/v0.2.0/kitaloo-0.2.0.tgz`,
   start: `import { Kit } from "kitaloo/kit";
 import { Button } from "kitaloo/button";
 import { toast, Toaster } from "kitaloo/toast";
@@ -62,13 +63,29 @@ themeCss(harbour);`,
   <TextField label="Name" {...form.bind("name")} />
   <TextField label="Mail" type="email" {...form.bind("mail")} />
 </Form>`,
+  question: `import { ask, confirm, Questions } from "kitaloo/question";
+
+// Once in the app, inside the Kit:
+<Questions />
+
+// Anywhere:
+const isSure = await confirm({
+  title: "Delete 3 invoices?",
+  lead: "They are gone for good.",
+  doLabel: "Delete invoices",
+  isDanger: true,
+});
+const name = await ask({ title: "Rename", label: "Name", doLabel: "Save" });`,
   adapter: `<SignIn
   brand="Harbour"
   adapter={{
     signIn: (mail, password) => api.signIn(mail, password),
     sendCode: (mail) => api.sendCode(mail),
     enterCode: (mail, code) => api.enterCode(mail, code),
-    startAfresh: () => location.assign("/"),
+    startAfresh: () => {
+      location.assign("/");
+      return "leaving";
+    },
     onDone: (me) => navigate("/repairs"),
   }}
 />`,

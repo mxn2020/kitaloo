@@ -1,5 +1,9 @@
 import { useEffect, useRef, useState } from "react";
 
+/** The person closed a window on purpose: nothing went wrong, so nothing is said. */
+export class Left extends Error {
+  override name = "Left";
+}
 /** One thing at a time, with what went wrong. */
 export function useWork(otherwise: string) {
   const [isBusy, setIsBusy] = useState(false);
@@ -14,7 +18,8 @@ export function useWork(otherwise: string) {
       await work();
       return true;
     } catch (error) {
-      setFault(error instanceof Error && error.message ? error.message : otherwise);
+      if (!(error instanceof Left))
+        setFault(error instanceof Error && error.message ? error.message : otherwise);
       return false;
     } finally {
       busy.current = false;

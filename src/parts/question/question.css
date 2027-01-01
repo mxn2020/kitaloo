@@ -1,0 +1,17 @@
+@layer kitaloo.parts {
+  [data-k="question-form"] {
+    display: flex;
+    flex-direction: column;
+    min-height: 0;
+    margin: 0;
+  }
+  [data-question] [data-k="dialog-lead"]:last-child {
+    margin-block-end: 0;
+  }
+  [data-question] [data-k="dialog-lead"] {
+    white-space: pre-line;
+  }
+  [data-question] [data-k="field"] + [data-k="dialog-fault"] {
+    margin-block-start: var(--k-gap);
+  }
+}

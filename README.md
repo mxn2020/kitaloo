@@ -2,22 +2,22 @@
 
 React 19 parts, sets and whole screens with one theme engine. Change a few values and everything follows, in light and dark.
 
-- **67 units**: 50 parts, 9 sets (form, filter bar, table, command palette, composer, sortable list, wizard, diff, approval card), 5 sections and 3 screens (sign-in, account, plans)
+- **68 units**: 51 parts, 9 sets (form, filter bar, table, command palette, composer, sortable list, wizard, diff, approval card), 5 sections and 3 screens (sign-in, account, plans)
 - **Eight looks** that share no layout, and an engine that makes yours from two colours
 - **Readable always**: the engine moves every colour until writing on it has 4.5:1, normal text 7:1
 - **Plain CSS** in cascade layers; no Tailwind, no runtime styling
 - Keyboard and screen reader behaviour from [Base UI](https://base-ui.com) (MIT)
 - English, German and Dutch; right to left works
 
-Not on npm yet. This is the first wave; names may still change.
+Not on npm yet, and names may still change until 1.0; [CHANGELOG.md](CHANGELOG.md) says what to do each time.
 
 ## Use it
 
 ```sh
-git clone https://github.com/mxn2020/kitaloo && cd kitaloo
-npm install && npm run make && npm run build:lib
-cd ../your-app && npm install ../kitaloo/dist/lib
+npm install https://github.com/mxn2020/kitaloo/releases/download/v0.2.0/kitaloo-0.2.0.tgz
 ```
+
+The file holds the built package; nothing is built on your side. Your lock file keeps its checksum.
 
 ```tsx
 import { Kit } from "kitaloo/kit";
@@ -29,6 +29,15 @@ import { Button } from "kitaloo/button";
 ```
 
 Each unit is its own import and brings its own CSS. There is no import for everything.
+
+Ask before something is lost, in your own look and not in the browser's:
+
+```tsx
+import { confirm, Questions } from "kitaloo/question"; // <Questions /> once in the app
+
+if (await confirm({ title: "Delete 3 invoices?", doLabel: "Delete invoices", isDanger: true }))
+  remove();
+```
 
 ## Four ways to change the look
 
@@ -56,6 +65,7 @@ npm run dev         # the website on port 5350
 npm run check       # rules, contrast, sizes, docs
 npm run build       # the website into dist/site
 npm run build:lib   # the package into dist/lib
+npm run pack:lib    # the same as one file, dist/kitaloo-<version>.tgz, for a release
 ```
 
 `src/entry`, `src/bare`, `src/theme/base.css` and `public/parts` are written by scripts from the source. A new part is a folder in `src/parts` with `Name.tsx`, `name.css` and `Name.example.tsx`; its comment becomes its documentation.

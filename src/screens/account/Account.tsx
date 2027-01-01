@@ -1,7 +1,6 @@
 import { type ReactNode, useCallback, useEffect, useState } from "react";
 import { Bit, type Pieces } from "../../core/Bit";
 import { useLatest } from "../../core/context";
-import { trouble } from "../../core/save";
 import { Button } from "../../parts/button/Button";
 import { Dialog } from "../../parts/dialog/Dialog";
 import { EmptyState } from "../../parts/empty-state/EmptyState";
@@ -11,9 +10,11 @@ import { PageHead } from "../../sections/page-head/PageHead";
 import { enAccount } from "../../words/en/account";
 import { useWords } from "../../words/useWords";
 import { CodeStep } from "../sign-in/CodeStep";
+import { Left } from "../sign-in/useWork";
 import { type AccountAdapter, type AccountData, ProveAgain } from "./adapter";
 import { DeleteRow } from "./DeleteRow";
-import { DevicesRow, MailRow, NameRow, PasswordRow, type PartProps, Row } from "./parts";
+import { PasswordRow } from "./PasswordRow";
+import { DevicesRow, MailRow, NameRow, type PartProps, Row } from "./parts";
 
 export interface AccountProps {
   adapter: AccountAdapter;
@@ -21,6 +22,8 @@ export interface AccountProps {
   children?: ReactNode;
   /** Characters a password needs. Default 10. */
   least?: number;
+  /** Beside "Delete account": what else ends with it, for instance a running subscription. */
+  deleteNote?: ReactNode;
   className?: string;
   pieces?: Pieces<"root">;
 }
@@ -37,7 +40,8 @@ interface Waiting {
  * @example
  * <Account adapter={{ load: api.account, saveName: api.saveName, signOut: api.signOut, deleteAccount: api.deleteAccount }} />
  */
-export function Account({ adapter, children, least = 10, className, pieces }: AccountProps) {
+export function Account(props: AccountProps) {
+  const { adapter, children, least = 10, deleteNote, className, pieces } = props;
   const say = useWords(enAccount);
   const [data, setData] = useState<AccountData | null>(null);
   const [fault, setFault] = useState<string>();
@@ -46,9 +50,11 @@ export function Account({ adapter, children, least = 10, className, pieces }: Ac
   const load = useCallback(async () => {
     setFault(undefined);
     const now = latest.current;
-    setFault(
-      await trouble(async () => void setData(await now.adapter.load()), now.say("account.load")),
-    );
+    try {
+      setData(await now.adapter.load());
+    } catch (error) {
+      setFault(sentence(error, now.say("account.load")));
+    }
   }, [latest]);
   useEffect(() => {
     void load();
@@ -65,8 +71,13 @@ export function Account({ adapter, children, least = 10, className, pieces }: Ac
   };
   /** The same for buttons without a place of their own for faults. */
   const quietly = async (step: () => Promise<unknown>) => {
-    const wrong = await trouble(async () => void (await prove(step)), say("account.failed"));
-    if (wrong) toast(wrong, { kind: "bad" });
+    try {
+      await prove(step);
+      return true;
+    } catch (error) {
+      if (!(error instanceof Left)) toast(sentence(error, say("account.failed")), { kind: "bad" });
+      return false;
+    }
   };
   if (!data)
     return (
@@ -86,6 +97,9 @@ export function Account({ adapter, children, least = 10, className, pieces }: Ac
     adapter,
     data,
     run: prove,
+    begin: async (open) => {
+      if (await quietly(async () => adapter.isProven?.())) open();
+    },
     change: (more) => setData({ ...data, ...more }),
   };
   return (
@@ -109,7 +123,7 @@ export function Account({ adapter, children, least = 10, className, pieces }: Ac
             </Button>
           </Row>
         )}
-        {adapter.deleteAccount && <DeleteRow {...shared} />}
+        {adapter.deleteAccount && <DeleteRow {...shared} note={deleteNote} />}
       </div>
       <Dialog
         size="small"
@@ -117,7 +131,7 @@ export function Account({ adapter, children, least = 10, className, pieces }: Ac
         isOpen={proof !== null}
         onOpenChange={(open) => {
           if (open) return;
-          proof?.fail(new Error(say("account.failed")));
+          proof?.fail(new Left());
           setProof(null);
         }}
       >
@@ -136,4 +150,6 @@ export function Account({ adapter, children, least = 10, className, pieces }: Ac
     </Bit>
   );
 }
+const sentence = (error: unknown, otherwise: string) =>
+  error instanceof Error && error.message ? error.message : otherwise;
 export { Row as AccountRow };

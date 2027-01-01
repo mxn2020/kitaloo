@@ -54,6 +54,7 @@ export const deParts: Same<typeof enParts> = {
   "copy.done": "Kopiert",
   "copy.failed":
     "Kopieren ist hier nicht erlaubt. Markieren Sie den Text und kopieren Sie ihn selbst.",
+  "question.empty": "Schreiben Sie erst etwas",
   "toast.area": "Meldungen",
   "toast.undo": "Rückgängig",
   "signal.good": "Erledigt",

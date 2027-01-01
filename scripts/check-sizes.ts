@@ -2,7 +2,7 @@
 import { sizeOf } from "./sizes";
 import { units } from "./source";
 
-const MOST = { parts: 68, sets: 103, sections: 48, screens: 67 } as const;
+const MOST = { parts: 57, sets: 84, sections: 48, screens: 68 } as const;
 let faults = 0;
 let sum = 0;
 for (const unit of units) {

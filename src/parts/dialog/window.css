@@ -1,0 +1,50 @@
+@layer kitaloo.parts {
+  /* What all windows share; nothing here counts more than the rules of the one that uses it. */
+  :where([data-window]) {
+    position: fixed;
+    flex-direction: column;
+    max-width: none;
+    max-height: none;
+    margin: 0;
+    padding: 0;
+    overflow: hidden;
+    overscroll-behavior: contain;
+    transition:
+      opacity var(--k-slow) var(--k-curve),
+      transform var(--k-slow) var(--k-window-curve, var(--k-curve)),
+      overlay var(--k-slow) allow-discrete,
+      display var(--k-slow) allow-discrete;
+  }
+  :where([data-window][open]) {
+    display: flex;
+  }
+  :where([data-window]:not([open])) {
+    pointer-events: none;
+  }
+  :where([data-window="beside"]) {
+    z-index: 50;
+  }
+  [data-window]::backdrop {
+    background: var(--k-veil-colour, var(--k-veil));
+    opacity: 0;
+    transition:
+      opacity var(--k-slow) var(--k-curve),
+      overlay var(--k-slow) allow-discrete,
+      display var(--k-slow) allow-discrete;
+  }
+  [data-window][open]::backdrop {
+    opacity: 1;
+  }
+  @starting-style {
+    [data-window][open]::backdrop {
+      opacity: 0;
+    }
+  }
+  [data-window][data-swiping] {
+    transition: none;
+    user-select: none;
+  }
+  [data-k="window-portal"] {
+    display: contents;
+  }
+}

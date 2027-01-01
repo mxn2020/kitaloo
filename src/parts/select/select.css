@@ -10,4 +10,12 @@
   [data-k="select-value"][data-placeholder] {
     color: var(--k-soft);
   }
+  [data-k="select-plain"] {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    margin: 0;
+    opacity: 0;
+    pointer-events: none;
+  }
 }

@@ -33,6 +33,8 @@ const config = ts.parseJsonConfigFileContent(
 );
 const program = ts.createProgram(config.fileNames, config.options);
 const checker = program.getTypeChecker();
+/** Types written out by TypeScript can hold `import("/folder/of/this/computer/…").`; nobody outside needs that. */
+const clean = (text: string) => text.replace(/import\("[^"]*"\)\./g, "");
 const FORMAT = ts.TypeFormatFlags.NoTruncation | ts.TypeFormatFlags.InTypeAlias;
 
 const textOf = (symbol: ts.Symbol) =>
@@ -69,7 +71,7 @@ function typeOf(symbol: ts.Symbol, at: ts.Node): string {
     if (!text.includes('["')) return text;
   }
   const type = checker.getNonNullableType(checker.getTypeOfSymbolAtLocation(symbol, at));
-  return checker.typeToString(type, at, FORMAT);
+  return clean(checker.typeToString(type, at, FORMAT));
 }
 function propsOf(node: ts.FunctionDeclaration): { props: PropDoc[]; alsoTakes?: string } {
   const parameter = node.parameters[0];
@@ -142,7 +144,7 @@ export function read(unit: Unit): { parts: PartDoc[]; functions: FunctionDoc[]; 
         functions.push({
           ...shared,
           short: tags.map((tag) => ts.displayPartsToString(tag.text)),
-          signature: checker.typeToString(type, node, FORMAT),
+          signature: clean(checker.typeToString(type, node, FORMAT)),
         });
       } else types.push(one.name);
     }

@@ -1,7 +1,9 @@
 import { Toast as Base } from "@base-ui/react/toast";
-import { type ReactNode, useEffect, useId, useSyncExternalStore } from "react";
+import type { ReactNode } from "react";
 import { bit, type Pieces } from "../../core/Bit";
 import { usePortal } from "../../core/context";
+import { makePlace, useFirst } from "../../core/place";
+import { useTopWindow } from "../../core/windows";
 import { enParts } from "../../words/en/parts";
 import { useWords } from "../../words/useWords";
 import { IconButton } from "../icon-button/IconButton";
@@ -52,19 +54,8 @@ export interface ToasterProps {
   most?: number;
   pieces?: Pieces<"area" | "toast">;
 }
-/** Who stands in the page. Messages must not show twice when a page brings a second `Toaster`. */
-let standing: readonly string[] = [];
-const watchers = new Set<() => void>();
-function stand(next: readonly string[]): void {
-  standing = next;
-  for (const tell of watchers) tell();
-}
-const watch = (tell: () => void) => {
-  watchers.add(tell);
-  return () => {
-    watchers.delete(tell);
-  };
-};
+/** Messages must not show twice when a page brings a second `Toaster`. */
+const place = makePlace();
 /**
  * The place where short messages appear; once in the app, near the end. Of several, the first one shows them.
  *
@@ -72,21 +63,12 @@ const watch = (tell: () => void) => {
  * <Toaster />
  */
 export function Toaster({ most = 3, pieces }: ToasterProps) {
+  const top = useTopWindow();
   const portal = usePortal();
-  const id = useId();
-  const first = useSyncExternalStore(
-    watch,
-    () => standing[0],
-    () => undefined,
-  );
-  useEffect(() => {
-    stand([...standing, id]);
-    return () => stand(standing.filter((one) => one !== id));
-  }, [id]);
-  if (first !== id) return null;
+  if (!useFirst(place)) return null;
   return (
     <Base.Provider toastManager={manager} limit={most}>
-      <Base.Portal container={portal}>
+      <Base.Portal container={top ?? portal}>
         <List pieces={pieces} />
       </Base.Portal>
     </Base.Provider>

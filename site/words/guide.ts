@@ -14,6 +14,11 @@ export const GUIDE: Readonly<
     lead: "From nothing to a page in your own look, in the order you will need it.",
     steps: [
       {
+        id: "install",
+        title: "Install it",
+        text: "One file with the built package, attached to each release. Nothing is built on your side, and your lock file keeps its checksum.",
+      },
+      {
         id: "start",
         title: "Put it in",
         text: "Wrap your app in one Kit. Then take parts one by one; each brings its own CSS along, and nothing else is loaded. Without a Kit they work too, in the built-in look.",
@@ -39,6 +44,11 @@ export const GUIDE: Readonly<
         text: "useForm keeps values, mistakes and a draft; bind hands all of it to a field. Mistakes show when somebody leaves a field, not while typing, and the first wrong one gets the focus.",
       },
       {
+        id: "question",
+        title: "Ask first",
+        text: "confirm and ask wait for an answer like the windows of the browser, but look like your app. The focus starts on the safe button, Escape means no, and with onDo the window stays until the work is done.",
+      },
+      {
         id: "adapter",
         title: "Screens and your server",
         text: "Sign-in, account and plans hold every state and call functions you write. They know nothing about your server. startAfresh is required: when another person signs in, whatever the page still holds of the last one has to go.",
@@ -59,6 +69,11 @@ export const GUIDE: Readonly<
     title: "Anleitung",
     lead: "Vom leeren Ordner zur Seite im eigenen Aussehen, in der Reihenfolge, in der Sie es brauchen.",
     steps: [
+      {
+        id: "install",
+        title: "Installieren",
+        text: "Eine Datei mit dem fertigen Paket, bei jeder Veröffentlichung dabei. Bei Ihnen wird nichts gebaut, und Ihre Lock-Datei behält die Prüfsumme.",
+      },
       {
         id: "start",
         title: "Einbauen",
@@ -85,6 +100,11 @@ export const GUIDE: Readonly<
         text: "useForm hält Werte, Fehler und einen Entwurf; bind reicht alles an ein Feld weiter. Fehler erscheinen beim Verlassen eines Feldes, nicht beim Tippen, und das erste falsche Feld bekommt den Fokus.",
       },
       {
+        id: "question",
+        title: "Erst fragen",
+        text: "confirm und ask warten auf eine Antwort wie die Fenster des Browsers, sehen aber aus wie Ihre App. Der Fokus liegt zuerst auf dem sicheren Knopf, Escape heißt nein, und mit onDo bleibt das Fenster, bis die Arbeit getan ist.",
+      },
+      {
         id: "adapter",
         title: "Seiten und Ihr Server",
         text: "Anmeldung, Konto und Tarife kennen alle Zustände und rufen Funktionen auf, die Sie schreiben. Von Ihrem Server wissen sie nichts. startAfresh ist Pflicht: Meldet sich eine andere Person an, muss alles verschwinden, was die Seite noch von der vorigen weiß.",
@@ -105,6 +125,11 @@ export const GUIDE: Readonly<
     title: "Uitleg",
     lead: "Van niets naar een pagina met je eigen uiterlijk, in de volgorde waarin je het nodig hebt.",
     steps: [
+      {
+        id: "install",
+        title: "Installeren",
+        text: "Eén bestand met het gebouwde pakket, bij elke uitgave. Bij jou hoeft niets gebouwd te worden, en je lockbestand bewaart de controlesom.",
+      },
       {
         id: "start",
         title: "Inbouwen",
@@ -129,6 +154,11 @@ export const GUIDE: Readonly<
         id: "form",
         title: "Formulieren",
         text: "useForm bewaart waarden, fouten en een concept; bind geeft alles door aan een veld. Fouten verschijnen als iemand een veld verlaat, niet tijdens het typen, en het eerste foute veld krijgt de focus.",
+      },
+      {
+        id: "question",
+        title: "Eerst vragen",
+        text: "confirm en ask wachten op een antwoord zoals de vensters van de browser, maar zien eruit als je app. De focus begint op de veilige knop, Escape betekent nee, en met onDo blijft het venster tot het werk klaar is.",
       },
       {
         id: "adapter",

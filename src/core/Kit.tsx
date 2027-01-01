@@ -1,3 +1,4 @@
+import { DirectionProvider } from "@base-ui/react/direction-provider";
 import { type CSSProperties, type ReactNode, useMemo, useState } from "react";
 import { makeVars } from "../theme/make";
 import type { Mode, PartLooks, Theme } from "../theme/types";
@@ -51,7 +52,7 @@ export function Kit({
     }),
     [theme, looks, words, language, portal, around],
   );
-  return (
+  const kit = (
     <div
       data-k="kit"
       data-mode={mode}
@@ -64,4 +65,6 @@ export function Kit({
       <div data-k="kit-portal" ref={setPortal} />
     </div>
   );
+  // Arrows and marks of parts that work out places need to know it too.
+  return direction ? <DirectionProvider direction={direction}>{kit}</DirectionProvider> : kit;
 }

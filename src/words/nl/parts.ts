@@ -52,6 +52,7 @@ export const nlParts: Same<typeof enParts> = {
   "copy.do": "Kopiëren",
   "copy.done": "Gekopieerd",
   "copy.failed": "Kopiëren mag hier niet. Selecteer de tekst en kopieer die zelf.",
+  "question.empty": "Schrijf eerst iets",
   "toast.area": "Meldingen",
   "toast.undo": "Ongedaan maken",
   "signal.good": "Klaar",

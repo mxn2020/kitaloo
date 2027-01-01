@@ -1,14 +1,11 @@
 @layer kitaloo.sets {
   [data-k="palette"] {
-    position: fixed;
-    inset-block-start: max(1rem, 12dvh);
-    inset-inline: 0;
-    display: flex;
-    flex-direction: column;
+    inset: max(1rem, 12dvh) 0 auto;
+    height: fit-content;
     width: min(var(--k-palette-width, 38rem), 100vw - 1.5rem);
     max-height: min(30rem, 70dvh);
     margin-inline: auto;
-    overflow: hidden;
+    overflow: clip;
     border: var(--k-border) solid var(--k-palette-rim, var(--k-edge));
     border-radius: min(var(--k-palette-corner, var(--k-corner-box)), 24px);
     background: var(--k-palette-ground, var(--k-paper));
@@ -17,13 +14,16 @@
     font-family: var(--k-font);
     font-size: var(--k-text);
     outline: 0;
-    transition:
-      opacity var(--k-fast) var(--k-curve),
-      transform var(--k-fast) var(--k-curve);
   }
-  [data-k="palette"]:is([data-starting-style], [data-ending-style]) {
+  [data-k="palette"]:not([open]) {
     opacity: 0;
     transform: translateY(-8px);
+  }
+  @starting-style {
+    [data-k="palette"][open] {
+      opacity: 0;
+      transform: translateY(-8px);
+    }
   }
   [data-k="palette-search"] {
     display: flex;

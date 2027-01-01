@@ -11,7 +11,7 @@ import { arrive, looksLikeMail, type OtherWay, type SignedIn, type SignInAdapter
 import { CodeStep } from "./CodeStep";
 import { useWork } from "./useWork";
 
-type Step = "in" | "digits" | "up" | "forgot" | "fresh";
+type Step = "here" | "mail" | "in" | "digits" | "up" | "forgot" | "fresh";
 export interface SignInProps {
   /** What the app does; what is missing is not offered. */
   adapter: SignInAdapter;
@@ -26,7 +26,10 @@ export interface SignInProps {
   legal?: ReactNode;
   /** The address, when it is known already (an invitation). */
   mail?: string;
-  start?: "in" | "up";
+  /** `code`: first only the address, for apps where a code by mail is the usual way and makes the account too. */
+  start?: "in" | "up" | "code";
+  /** Somebody is signed in here already: the screen says who, and offers to go on or to sign in as somebody else. */
+  here?: { mail: string; onGoOn: () => void } | undefined;
   /** Characters a password needs. Default 10. */
   least?: number;
   codeLength?: number;
@@ -63,7 +66,10 @@ export function SignIn(props: SignInProps) {
   const say = useWords(enAccount);
   const canCode = Boolean(adapter.sendCode && adapter.enterCode);
   const canPassword = Boolean(adapter.signIn);
-  const [step, setStep] = useState<Step>(props.start === "up" && adapter.signUp ? "up" : "in");
+  const first: Step = props.start === "code" && canCode && canPassword ? "mail" : "in";
+  const [step, setStep] = useState<Step>(
+    props.here ? "here" : props.start === "up" && adapter.signUp ? "up" : first,
+  );
   const [mail, setMail] = useState(props.mail ?? "");
   const [password, setPassword] = useState("");
   const [name, setName] = useState("");
@@ -100,10 +106,12 @@ export function SignIn(props: SignInProps) {
     if (step === "up")
       return isFine(least) && enter(() => adapter.signUp?.(address, password, name.trim()));
     if (step === "forgot") return mailCode("fresh");
-    if (!canPassword) return mailCode("digits");
+    if (!canPassword || step === "mail") return mailCode("digits");
     return isFine(1) && enter(() => adapter.signIn?.(address, password));
   };
   const titles = {
+    here: "here.title",
+    mail: "in.title",
     in: "in.title",
     digits: "code.title",
     up: "up.title",
@@ -115,7 +123,7 @@ export function SignIn(props: SignInProps) {
       ? "up.do"
       : step === "forgot"
         ? "forgot.do"
-        : canPassword
+        : canPassword && step === "in"
           ? "in.do"
           : "in.code.only";
   const isNew = step === "up" || step === "fresh";
@@ -166,7 +174,7 @@ export function SignIn(props: SignInProps) {
           setWrong({ ...wrong, mail: undefined });
         }}
       />
-      {step !== "forgot" && (canPassword || step === "up") && passwordField}
+      {step !== "forgot" && step !== "mail" && (canPassword || step === "up") && passwordField}
       {fault && <Banner kind="bad">{fault}</Banner>}
       <Button type="submit" kind="main" isWide isBusy={isBusy}>
         {say(doing)}
@@ -179,7 +187,7 @@ export function SignIn(props: SignInProps) {
           </Button>
         </>
       )}
-      {step === "in" &&
+      {(step === "in" || step === "mail") &&
         others.map((one) => (
           <Button
             key={one.id}
@@ -196,18 +204,29 @@ export function SignIn(props: SignInProps) {
             {say("in.forgot")}
           </Button>
         )}
-        {step === "in" && adapter.signUp && (
+        {step === first && adapter.signUp && (
           <Button size="small" kind="quiet" onClick={() => go("up")}>
             {say("in.new")}
           </Button>
         )}
-        {step !== "in" && (
+        {step !== "in" && canPassword && (
           <Button size="small" kind="quiet" onClick={() => go("in")}>
             {say(step === "up" ? "in.have" : "in.byPassword")}
           </Button>
         )}
       </div>
     </form>
+  );
+  const known = props.here && (
+    <div data-k="sign-in-form">
+      <p>{say("here.lead", { mail: props.here.mail })}</p>
+      <Button kind="main" isWide onClick={props.here.onGoOn}>
+        {say("here.go")}
+      </Button>
+      <Button isWide onClick={() => go(first)}>
+        {say("here.change")}
+      </Button>
+    </div>
   );
   const arriveWith = async (code: string) => {
     const who =
@@ -221,7 +240,7 @@ export function SignIn(props: SignInProps) {
       mail={address}
       {...(codeLength ? { length: codeLength } : {})}
       onAgain={async () => adapter.sendCode?.(address)}
-      onOther={() => go(step === "fresh" ? "forgot" : "in")}
+      onOther={() => go(step === "fresh" ? "forgot" : first)}
       onCode={async (code) => {
         if (step === "fresh" && !isFine(least))
           throw new Error(say("in.password.short", { n: least }));
@@ -237,9 +256,9 @@ export function SignIn(props: SignInProps) {
           <Bit as="h1" k="sign-in-title" piece={pieces?.title}>
             {say(titles[step])}
           </Bit>
-          {lead && (step === "in" || step === "up") && <p data-k="sign-in-lead">{lead}</p>}
+          {lead && (step === first || step === "up") && <p data-k="sign-in-lead">{lead}</p>}
           {step === "fresh" && passwordField}
-          {step === "digits" || step === "fresh" ? digits : form}
+          {step === "here" ? known : step === "digits" || step === "fresh" ? digits : form}
           {legal && <div data-k="sign-in-legal">{legal}</div>}
         </Bit>
         {beside && (

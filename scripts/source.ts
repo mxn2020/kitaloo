@@ -8,9 +8,20 @@ export const src = join(root, "src");
 export const LEVELS = ["parts", "sets", "sections", "screens"] as const;
 export type Level = (typeof LEVELS)[number];
 /** Folders that only help other parts; nobody imports them from outside. */
-const HELPERS = new Set(["popup", "choice", "veil"]);
+const HELPERS = new Set(["popup", "choice"]);
 /** Files that stay inside their folder. */
-const INSIDE = new Set(["Cell.tsx", "parts.tsx", "DeleteRow.tsx", "useWork.ts"]);
+const INSIDE = new Set([
+  "Cell.tsx",
+  "parts.tsx",
+  "DeleteRow.tsx",
+  "PasswordRow.tsx",
+  "useWork.ts",
+  "Window.tsx",
+  "useTrigger.ts",
+  "frame.ts",
+  "QuestionField.tsx",
+  "MenuSheet.tsx",
+]);
 
 export interface Unit {
   /** As it is imported: "text-field". */

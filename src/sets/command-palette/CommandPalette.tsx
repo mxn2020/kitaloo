@@ -1,16 +1,15 @@
-import { Dialog as Base } from "@base-ui/react/dialog";
 import { type KeyboardEvent, type ReactNode, useEffect, useId, useRef, useState } from "react";
-import { bit, Bit, type Pieces } from "../../core/Bit";
-import { useLatest, usePortal } from "../../core/context";
+import { Bit, type Pieces } from "../../core/Bit";
+import { useLatest } from "../../core/context";
 import { keep, recall } from "../../core/save";
 import { useValue } from "../../core/useValue";
+import { Window } from "../../parts/dialog/Window";
 import { fits } from "../../parts/combobox/Combobox";
 import { IconSearch } from "../../parts/icon/icons";
 import { Kbd } from "../../parts/kbd/Kbd";
 import { OPTION } from "../../parts/popup/popup";
 import { enSets } from "../../words/en/sets";
 import { useWords } from "../../words/useWords";
-import { VEIL } from "../../parts/veil/veil";
 
 export interface Command {
   id: string;
@@ -72,7 +71,6 @@ export function CommandPalette(props: CommandPaletteProps) {
     pieces,
   } = props;
   const say = useWords(enSets);
-  const portal = usePortal();
   const id = useId();
   const list = useRef<HTMLDivElement>(null);
   const [isOpen, setIsOpen] = useValue(props.isOpen, false, onOpenChange);
@@ -147,68 +145,69 @@ export function CommandPalette(props: CommandPaletteProps) {
     }
   };
   return (
-    <Base.Root open={isOpen} onOpenChange={(open) => setIsOpen(open)}>
-      <Base.Portal container={portal}>
-        <Base.Backdrop data-k={VEIL} />
-        <Base.Popup {...bit("palette", pieces?.popup)} aria-label={say("palette.title")}>
-          <label data-k="palette-search">
-            <IconSearch />
+    <Window
+      k="palette"
+      piece={pieces?.popup}
+      isOpen={isOpen}
+      onLeave={() => setIsOpen(false)}
+      first={(box) => box.querySelector("input")}
+      aria-label={say("palette.title")}
+    >
+      <label data-k="palette-search">
+        <IconSearch />
+        <Bit
+          as="input"
+          k="palette-input"
+          piece={pieces?.input}
+          role="combobox"
+          aria-expanded="true"
+          aria-controls={id}
+          aria-activedescendant={rows.length ? `${id}-${at}` : undefined}
+          aria-label={say("palette.title")}
+          placeholder={placeholder ?? say("palette.title")}
+          autoComplete="off"
+          spellCheck={false}
+          value={words}
+          onKeyDown={press}
+          onChange={(event) => {
+            setWords(event.target.value);
+            setAt(0);
+            onType?.(event.target.value);
+          }}
+        />
+        <Kbd keys="esc" />
+      </label>
+      <div
+        data-k="palette-list"
+        role="listbox"
+        id={id}
+        ref={list}
+        aria-label={say("palette.title")}
+      >
+        {rows.map(({ one, group }, i) => (
+          <div key={`${group}${one.id}`} role="presentation">
+            {group && group !== rows[i - 1]?.group && <div data-popup-title="">{group}</div>}
             <Bit
-              as="input"
-              k="palette-input"
-              piece={pieces?.input}
-              autoFocus
-              role="combobox"
-              aria-expanded="true"
-              aria-controls={id}
-              aria-activedescendant={rows.length ? `${id}-${at}` : undefined}
-              aria-label={say("palette.title")}
-              placeholder={placeholder ?? say("palette.title")}
-              autoComplete="off"
-              spellCheck={false}
-              value={words}
-              onKeyDown={press}
-              onChange={(event) => {
-                setWords(event.target.value);
-                setAt(0);
-                onType?.(event.target.value);
-              }}
-            />
-            <Kbd keys="esc" />
-          </label>
-          <div
-            data-k="palette-list"
-            role="listbox"
-            id={id}
-            ref={list}
-            aria-label={say("palette.title")}
-          >
-            {rows.map(({ one, group }, i) => (
-              <div key={`${group}${one.id}`} role="presentation">
-                {group && group !== rows[i - 1]?.group && <div data-popup-title="">{group}</div>}
-                <Bit
-                  k="palette-item"
-                  piece={pieces?.item}
-                  {...OPTION}
-                  id={`${id}-${i}`}
-                  role="option"
-                  aria-selected={i === at}
-                  data-at={i}
-                  data-highlighted={i === at || undefined}
-                  onPointerMove={() => i !== at && setAt(i)}
-                  onClick={() => choose(one)}
-                >
-                  {one.icon}
-                  <span data-option-text="">{one.label}</span>
-                  {one.keys && <Kbd keys={one.keys} />}
-                </Bit>
-              </div>
-            ))}
-            {!rows.length && <p data-popup-note="">{say("palette.none", { words })}</p>}
+              k="palette-item"
+              piece={pieces?.item}
+              {...OPTION}
+              id={`${id}-${i}`}
+              role="option"
+              aria-selected={i === at}
+              data-at={i}
+              data-highlighted={i === at || undefined}
+              onPointerMove={() => i !== at && setAt(i)}
+              onClick={() => choose(one)}
+            >
+              {one.icon}
+              <span data-option-text="">{one.label}</span>
+              {one.keys && <Kbd keys={one.keys} />}
+            </Bit>
           </div>
-        </Base.Popup>
-      </Base.Portal>
-    </Base.Root>
+        ))}
+        {!rows.length && <p data-popup-note="">{say("palette.none", { words })}</p>}
+      </div>
+    </Window>
   );
 }
 const begins = (one: Command, words: string) =>

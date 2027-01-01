@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { type ReactNode, useState } from "react";
 import { Banner } from "../../parts/banner/Banner";
 import { Button } from "../../parts/button/Button";
 import { Dialog } from "../../parts/dialog/Dialog";
@@ -8,8 +8,9 @@ import { useWords } from "../../words/useWords";
 import { useWork } from "../sign-in/useWork";
 import { type PartProps, Row } from "./parts";
 
-/** The end: a word to type, so that no slip of the hand does it, and nothing that talks people out of it. */
-export function DeleteRow({ adapter, run: prove }: PartProps) {
+/** The end: a code first when one is needed, then a word to type, so that no slip of the hand does it, and nothing that talks people out of it. */
+export function DeleteRow(props: PartProps & { note: ReactNode }) {
+  const { adapter, run: prove, begin, note } = props;
   const say = useWords(enAccount);
   const [isOpen, setIsOpen] = useState(false);
   const [typed, setTyped] = useState("");
@@ -18,6 +19,10 @@ export function DeleteRow({ adapter, run: prove }: PartProps) {
   const isRight = typed.trim().toLocaleLowerCase() === word.toLocaleLowerCase();
   return (
     <Row title={say("account.delete")} lead={say("account.delete.lead")}>
+      {note && <Banner kind="warn">{note}</Banner>}
+      <Button kind="danger" onClick={() => void begin(() => setIsOpen(true))}>
+        {say("account.delete")}
+      </Button>
       <Dialog
         title={say("account.delete")}
         lead={say("account.delete.lead")}
@@ -27,7 +32,6 @@ export function DeleteRow({ adapter, run: prove }: PartProps) {
           setIsOpen(open);
           setTyped("");
         }}
-        trigger={<Button kind="danger">{say("account.delete")}</Button>}
       >
         <form
           data-k="account-form"

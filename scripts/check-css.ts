@@ -23,7 +23,6 @@ for (const unit of units) {
       (one) => one[1] ?? "",
     ),
   );
-  if (/\bVEIL\b/.test(code)) names.add("veil");
   for (const name of names) {
     const files = drawn.get(name);
     if (!files || [...files].some((file) => loaded.has(file))) continue;

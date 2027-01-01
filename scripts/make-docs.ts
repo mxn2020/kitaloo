@@ -89,7 +89,6 @@ async function describe(unit: Unit): Promise<UnitDoc> {
     names: unique([
       ...[...code.matchAll(/(?:\bk=|data-k=|\bk: )"([\w-]+)"/g)].map((one) => one[1] ?? ""),
       ...[...code.matchAll(/\bbit\("([\w-]+)"/g)].map((one) => one[1] ?? ""),
-      ...(code.includes("VEIL") ? ["veil"] : []),
     ]),
     states: unique(
       [...css.matchAll(/\[((?:data|aria)-[\w-]+)(?:=[^\]]*)?\]/g)].map((one) => one[1] ?? ""),
@@ -106,7 +105,11 @@ for (const unit of units) docs.push(await describe(unit));
 const out = join(root, "public");
 rmSync(join(out, "parts"), { recursive: true, force: true });
 mkdirSync(join(out, "parts"), { recursive: true });
-const write = (name: string, text: string) => writeFileSync(join(out, name), text);
+const write = (name: string, text: string) => {
+  if (/\/(Users|Volumes|home)\//.test(text) || text.includes(root))
+    throw new Error(`${name} names a folder of this computer`);
+  writeFileSync(join(out, name), text);
+};
 const json = (value: unknown) => `${JSON.stringify(value, null, 2)}\n`;
 for (const one of docs) write(`parts/${one.name}.json`, json(one));
 const index = docs.map(({ name, title, level, what, size, example }) => ({
@@ -125,9 +128,14 @@ writeFileSync(join(root, "site/made/parts.json"), json(index));
 const LEVEL = { parts: "Parts", sets: "Sets", sections: "Sections", screens: "Screens" } as const;
 const first = (text: string) => /^.*?[.:](?=\s|$)/.exec(text)?.[0].replace(/:$/, ".") ?? text;
 const intro = readFileSync(join(src, "theme/types.ts"), "utf8");
+const { version } = JSON.parse(readFileSync(join(root, "package.json"), "utf8")) as {
+  version: string;
+};
 const head = `# Kitaloo
 
 > React 19 parts, sets and whole screens with one theme engine. Plain CSS, no Tailwind, accessible behaviour from Base UI. MIT.
+
+Install: \`npm install https://github.com/mxn2020/kitaloo/releases/download/v${version}/kitaloo-${version}.tgz\`
 
 Rules that hold for everything:
 - Import each unit by itself: \`import { Button } from "kitaloo/button"\`. CSS comes along. \`kitaloo/bare/button\` is the same behaviour without any CSS.
@@ -135,7 +143,7 @@ Rules that hold for everything:
 - Booleans begin with is, has or can: \`isBusy\`, \`isDisabled\`, \`canChange\`.
 - Look: 1. \`<Kit theme={theme}>\`, 2. CSS variables of one part (\`--k-button-corner\`), 3. \`pieces={{ label: "my-class" }}\` or \`{ label: { render: <Mine /> } }\`, 4. \`kitaloo/bare/…\`. CSS of the kit lies in @layer kitaloo, so any rule of yours outside a layer wins.
 - Words: \`<Kit words={de} language="de">\` with \`import { de } from "kitaloo/words/de"\`; also nl; English is built in.
-- \`toast()\` needs one \`<Toaster />\` in the app. Put a \`<PageCatcher>\` around every page.
+- \`toast()\` needs one \`<Toaster />\` in the app; \`await confirm({ title, lead, doLabel, isDanger })\` and \`await ask({ title, label, doLabel })\` from "kitaloo/question" need one \`<Questions />\`. Never use the browser's confirm, prompt or alert. Put a \`<PageCatcher>\` around every page.
 - One JSON for each unit with props, pieces, variables and a full example: /parts/<name>.json. All of them: /parts.json
 `;
 write(

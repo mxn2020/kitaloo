@@ -5,6 +5,10 @@ import { Account, type AccountAdapter, ProveAgain } from "kitaloo/account";
 function makeAdapter(): AccountAdapter {
   const wait = () => new Promise((done) => setTimeout(done, 500));
   let isProven = false;
+  const check = async () => {
+    await wait();
+    if (!isProven) throw new ProveAgain();
+  };
   return {
     load: async () => {
       await wait();
@@ -27,10 +31,10 @@ function makeAdapter(): AccountAdapter {
     endOthers: wait,
     exportData: wait,
     signOut: wait,
-    deleteAccount: async () => {
-      if (!isProven) throw new ProveAgain();
-      await wait();
-    },
+    needsOldPassword: false,
+    removePassword: wait,
+    deleteAccount: check,
+    isProven: check,
     sendProof: wait,
     prove: async () => {
       await wait();
