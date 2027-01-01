@@ -48,7 +48,15 @@ const START: readonly Repair[] = [
   { id: "2044", who: "Major Taylor", bike: "folding", state: "done", day: at(8), cents: 3500 },
   { id: "2045", who: "Alfonsina Strada", bike: "race", state: "waits", day: at(12), cents: 18900 },
   { id: "2046", who: "Pierre Michaux", bike: "kid", state: "done", day: at(8), cents: 2750 },
-  { id: "2039", who: "Marshall Bikes", bike: "cargo", state: "done", day: at(1), cents: 7800, isPast: true },
+  {
+    id: "2039",
+    who: "Marshall Bikes",
+    bike: "cargo",
+    state: "done",
+    day: at(1),
+    cents: 7800,
+    isPast: true,
+  },
 ];
 /** One screen of a bicycle workshop. It has no CSS of its own: what it looks like is the theme alone. */
 export function Workshop() {
@@ -85,10 +93,13 @@ export function Workshop() {
   const inTab = (one: Repair, which: string) =>
     which === "past" ? one.isPast : !one.isPast && (which === "ready") === (one.state === "done");
   const rows = repairs.filter(
-    (one) => inTab(one, tab) && `${one.who} ${w[one.bike]}`.toLowerCase().includes(words.toLowerCase()),
+    (one) =>
+      inTab(one, tab) && `${one.who} ${w[one.bike]}`.toLowerCase().includes(words.toLowerCase()),
   );
   const hand = (chosen: readonly Repair[]) => {
-    setRepairs(repairs.map((one) => (chosen.includes(one) ? { ...one, state: "done", isPast: true } : one)));
+    setRepairs(
+      repairs.map((one) => (chosen.includes(one) ? { ...one, state: "done", isPast: true } : one)),
+    );
     toast(w.handed.replace("{n}", String(chosen.length)), { onUndo: () => setRepairs(repairs) });
   };
   const table = (

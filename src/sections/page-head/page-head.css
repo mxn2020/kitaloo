@@ -1,6 +1,8 @@
 @layer kitaloo.sets {
   [data-k="page-head"] {
     container-type: inline-size;
+    box-sizing: border-box;
+    width: 100%;
     min-width: 0;
   }
   [data-k="page-head-row"] {
@@ -60,6 +62,9 @@
     align-items: center;
     padding-block: var(--k-gap-l);
     text-align: center;
+  }
+  [data-k="page-head"][data-look="centre"] [data-k="page-actions"] {
+    justify-content: center;
   }
   [data-k="page-head"][data-look="centre"] [data-k="page-head-text"] {
     flex: none;

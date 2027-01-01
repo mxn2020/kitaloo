@@ -45,7 +45,10 @@ const CHOICES = {
   motion: { curve: ["calm", "spring", "straight"] },
 } as const;
 
-function numbers(from: unknown, ranges: Readonly<Record<string, readonly [number, number]>>): Loose {
+function numbers(
+  from: unknown,
+  ranges: Readonly<Record<string, readonly [number, number]>>,
+): Loose {
   const out: Loose = {};
   if (!isObject(from)) return out;
   for (const [key, [least, most]] of Object.entries(ranges)) {
@@ -87,7 +90,8 @@ export function readTheme(value: unknown): Theme | null {
   if (!colour.accent || !colour.ground) return null;
   const fonts: Loose = {};
   if (isObject(value.type))
-    for (const key of ["body", "head", "mono"]) if (isSafe(value.type[key])) fonts[key] = value.type[key];
+    for (const key of ["body", "head", "mono"])
+      if (isSafe(value.type[key])) fonts[key] = value.type[key];
   const vars = Object.fromEntries(
     Object.entries(isObject(value.vars) ? value.vars : {})
       .filter(([name, one]) => /^--k-[\w-]{1,60}$/.test(name) && isSafe(one))

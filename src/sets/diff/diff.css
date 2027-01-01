@@ -1,6 +1,8 @@
 @layer kitaloo.sets {
   [data-k="diff"] {
     container-type: inline-size;
+    box-sizing: border-box;
+    width: 100%;
     min-width: 0;
   }
   [data-k="diff-words"] {

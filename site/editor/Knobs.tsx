@@ -8,8 +8,26 @@ import { LETTERS } from "../fonts";
 import { setTheme } from "../store";
 import { useSay } from "../words";
 
-const ACCENTS = ["#f4b61a", "#c22f3d", "#7a2fc4", "#1b3fc4", "#0b5468", "#1b7a4b", "#c8f03c", "#17212b"];
-const GROUNDS = ["#e6eaec", "#ffffff", "#cfe3ef", "#ffe3a3", "#f3d9de", "#dcebd9", "#20272b", "#123a7c"];
+const ACCENTS = [
+  "#f4b61a",
+  "#c22f3d",
+  "#7a2fc4",
+  "#1b3fc4",
+  "#0b5468",
+  "#1b7a4b",
+  "#c8f03c",
+  "#17212b",
+];
+const GROUNDS = [
+  "#e6eaec",
+  "#ffffff",
+  "#cfe3ef",
+  "#ffe3a3",
+  "#f3d9de",
+  "#dcebd9",
+  "#20272b",
+  "#123a7c",
+];
 const LOOKS = {
   frame: ["side", "rail", "top", "page"],
   button: ["solid", "plate", "line", "text"],
@@ -52,7 +70,15 @@ export function Knobs({ theme, isDark }: { theme: Theme; isDark: boolean }) {
   const setGround = (hex: string) => {
     const { accent, good, warn, bad } = colour;
     const main = typeof accent === "string" ? accent : shown(accent, toLch(hex).l < 0.5);
-    change({ colour: { accent: main, ground: hex, ...(good ? { good } : {}), ...(warn ? { warn } : {}), ...(bad ? { bad } : {}) } });
+    change({
+      colour: {
+        accent: main,
+        ground: hex,
+        ...(good ? { good } : {}),
+        ...(warn ? { warn } : {}),
+        ...(bad ? { bad } : {}),
+      },
+    });
   };
   const px = (value: number) => `${Math.round(value)} px`;
   const corner = Math.min(shape.corner ?? 6, 32);
@@ -77,15 +103,34 @@ export function Knobs({ theme, isDark }: { theme: Theme; isDark: boolean }) {
           label={say("edit.letters")}
           isLabelHidden
           options={LETTERS.map((one) => ({ value: one.name, label: one.name }))}
-          value={LETTERS.find((one) => type.body?.startsWith(one.body.split(",")[0] ?? "-") && Boolean(one.head) === Boolean(type.head))?.name ?? null}
+          value={
+            LETTERS.find(
+              (one) =>
+                type.body?.startsWith(one.body.split(",")[0] ?? "-") &&
+                Boolean(one.head) === Boolean(type.head),
+            )?.name ?? null
+          }
           onChange={(name) => {
             const letters = LETTERS.find((one) => one.name === name);
             if (!letters) return;
             const { head: _old, ...rest } = type;
-            change({ type: { ...rest, body: letters.body, ...(letters.head ? { head: letters.head } : {}) } });
+            change({
+              type: {
+                ...rest,
+                body: letters.body,
+                ...(letters.head ? { head: letters.head } : {}),
+              },
+            });
           }}
         />
-        <Slider label={say("edit.size")} min={12} max={20} value={type.size ?? 16} say={px} onChange={(size) => setType({ size })} />
+        <Slider
+          label={say("edit.size")}
+          min={12}
+          max={20}
+          value={type.size ?? 16}
+          say={px}
+          onChange={(size) => setType({ size })}
+        />
         <Slider
           label={say("edit.scale")}
           min={1.05}
@@ -111,27 +156,57 @@ export function Knobs({ theme, isDark }: { theme: Theme; isDark: boolean }) {
           max={32}
           value={corner}
           say={px}
-          onChange={(value) => setShape({ corner: value >= 32 ? 999 : value, cornerBox: Math.min(30, value * 1.4) })}
+          onChange={(value) =>
+            setShape({ corner: value >= 32 ? 999 : value, cornerBox: Math.min(30, value * 1.4) })
+          }
         />
-        <Slider label={say("edit.border")} min={0} max={4} value={shape.border ?? 1} say={px} onChange={(border) => setShape({ border })} />
+        <Slider
+          label={say("edit.border")}
+          min={0}
+          max={4}
+          value={shape.border ?? 1}
+          say={px}
+          onChange={(border) => setShape({ border })}
+        />
         <Segments
           label={say("edit.lines")}
           isWide
           value={shape.lines ?? "clear"}
-          options={(["quiet", "clear", "ink"] as const).map((value) => ({ value, label: say(`edit.lines.${value}`) }))}
+          options={(["quiet", "clear", "ink"] as const).map((value) => ({
+            value,
+            label: say(`edit.lines.${value}`),
+          }))}
           onChange={(lines) => setShape({ lines })}
         />
         <Segments
           label={say("edit.depth")}
           isWide
           value={theme.depth ?? "soft"}
-          options={(["flat", "soft", "hard", "plate"] as const).map((value) => ({ value, label: say(`edit.depth.${value}`) }))}
+          options={(["flat", "soft", "hard", "plate"] as const).map((value) => ({
+            value,
+            label: say(`edit.depth.${value}`),
+          }))}
           onChange={(depth) => change({ depth })}
         />
       </Group>
       <Group title={say("edit.room")}>
-        <Slider label={say("edit.unit")} min={2} max={7} step={0.5} value={space.unit ?? 4} say={(v) => `${v} px`} onChange={(unit) => change({ space: { ...space, unit } })} />
-        <Slider label={say("edit.control")} min={26} max={60} value={space.control ?? 40} say={px} onChange={(control) => change({ space: { ...space, control } })} />
+        <Slider
+          label={say("edit.unit")}
+          min={2}
+          max={7}
+          step={0.5}
+          value={space.unit ?? 4}
+          say={(v) => `${v} px`}
+          onChange={(unit) => change({ space: { ...space, unit } })}
+        />
+        <Slider
+          label={say("edit.control")}
+          min={26}
+          max={60}
+          value={space.control ?? 40}
+          say={px}
+          onChange={(control) => change({ space: { ...space, control } })}
+        />
         <Slider
           label={say("edit.speed")}
           min={0}

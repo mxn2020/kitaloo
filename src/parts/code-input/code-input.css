@@ -19,7 +19,7 @@
     font: inherit;
     font-size: max(1.375rem, var(--k-text-big));
     font-weight: var(--k-weight-strong);
-    font-variant-numeric: tabular-nums;
+    font-variant-numeric: var(--k-numbers, tabular-nums);
     text-align: center;
   }
   [data-k="code-digit"][data-look="line"] {

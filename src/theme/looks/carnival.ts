@@ -27,7 +27,7 @@ export const carnival: Theme = {
   motion: { speed: 0.9, curve: "spring" },
   looks: {
     button: "solid",
-    field: "fill",
+    field: "box",
     tabs: "box",
     card: "fill",
     table: "cards",

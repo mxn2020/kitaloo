@@ -1,6 +1,8 @@
 @layer kitaloo.sets {
   [data-k="data-table"] {
     container: k-table / inline-size;
+    box-sizing: border-box;
+    width: 100%;
     display: grid;
     gap: var(--k-gap-s);
     min-width: 0;
@@ -12,11 +14,16 @@
     gap: var(--k-gap-s);
     min-height: max(var(--k-control-small), var(--k-touch));
   }
-  [data-k="table-bar"] > :first-child:is(strong) {
+  [data-k="table-bar"][data-chosen] > :first-child {
     margin-inline-end: auto;
   }
-  [data-k="table-bar"]:not([data-chosen]) > :first-child:not(strong) {
+  [data-k="table-bar"]:not([data-chosen]) > :first-child:not(strong, span) {
     margin-inline-start: auto;
+  }
+  [data-k="table-count"] {
+    margin-inline-end: auto;
+    color: var(--k-soft);
+    font-size: var(--k-text-small);
   }
   [data-k="table"] {
     width: 100%;
@@ -34,7 +41,7 @@
   }
   [data-k="table"] [data-align="end"] {
     text-align: end;
-    font-variant-numeric: tabular-nums;
+    font-variant-numeric: var(--k-numbers, tabular-nums);
   }
   [data-k="table"] [data-slim] {
     width: 1%;

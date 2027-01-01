@@ -2,6 +2,8 @@
   [data-k="app-frame"] {
     --_height: var(--k-app-frame-height, 100dvh);
     container: k-frame / inline-size;
+    box-sizing: border-box;
+    width: 100%;
     position: relative;
     min-height: var(--_height);
   }
@@ -123,7 +125,7 @@
     background: var(--k-accent);
     color: var(--k-on-accent);
     font-size: var(--k-text-tiny);
-    font-variant-numeric: tabular-nums;
+    font-variant-numeric: var(--k-numbers, tabular-nums);
     font-weight: var(--k-weight-strong);
     line-height: 1.5;
     text-align: center;

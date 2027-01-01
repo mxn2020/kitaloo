@@ -1,6 +1,8 @@
 @layer kitaloo.sets {
   [data-k="filter-bar"] {
     container-type: inline-size;
+    box-sizing: border-box;
+    width: 100%;
     display: grid;
     gap: var(--k-gap);
     min-width: 0;
@@ -35,7 +37,7 @@
     gap: var(--k-gap-s);
   }
   [data-k="filter-row"] > [data-k="field"] {
-    flex: 1 1 12rem;
+    flex: 1 1 8rem;
   }
   [data-k="filter-controls"] {
     display: none;
@@ -49,6 +51,8 @@
   }
   [data-k="filter-actions"] {
     display: flex;
+    flex: none;
+    white-space: nowrap;
     gap: var(--k-gap-s);
   }
   [data-k="filter-sheet"] {

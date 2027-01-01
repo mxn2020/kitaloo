@@ -1,6 +1,8 @@
 @layer kitaloo.sets {
   [data-k="form"] {
     container-type: inline-size;
+    box-sizing: border-box;
+    width: 100%;
     display: grid;
     gap: var(--k-form-gap, var(--k-gap-l));
     min-width: 0;

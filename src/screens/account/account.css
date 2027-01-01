@@ -1,6 +1,8 @@
 @layer kitaloo.sets {
   [data-k="account"] {
     container-type: inline-size;
+    box-sizing: border-box;
+    width: 100%;
     display: grid;
     gap: var(--k-gap-l);
     max-width: var(--k-account-width, 58rem);
@@ -30,6 +32,7 @@
   }
   [data-k="account-thing"] {
     display: grid;
+    align-content: start;
     justify-items: start;
     gap: var(--k-gap);
     min-width: 0;

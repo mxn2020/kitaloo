@@ -31,6 +31,8 @@ export const deSets: Same<typeof enSets> = {
   "table.row": "{name} auswählen",
   "table.chosen.one": "{n} ausgewählt",
   "table.chosen.other": "{n} ausgewählt",
+  "table.rows.one": "1 Zeile",
+  "table.rows.other": "{n} Zeilen",
   "table.none": "Auswahl aufheben",
   "table.empty": "Hier ist noch nichts",
   "table.export": "Als CSV laden",

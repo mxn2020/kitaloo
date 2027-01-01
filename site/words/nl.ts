@@ -21,7 +21,8 @@ export const nl: SiteWords = {
   "home.sprue.lead":
     "Laad er één en alleen die wordt geladen. Op het label staat wat het weegt, ingepakt en zonder React.",
   "home.screen": "Hetzelfde scherm in de stijl die je koos",
-  "home.screen.lead": "Een fietsenwerkplaats uit de bouwdoos. Hij werkt: sorteren, zoeken, rijen kiezen.",
+  "home.screen.lead":
+    "Een fietsenwerkplaats uit de bouwdoos. Hij werkt: sorteren, zoeken, rijen kiezen.",
   "home.screen.all": "Bekijk het in alle acht stijlen",
   "home.ways": "Vier manieren om het uiterlijk te veranderen",
   "home.ways.lead":
@@ -30,7 +31,8 @@ export const nl: SiteWords = {
   "way.theme.text":
     "Een klein bestand met waarden: kleur, letters, ruimte, hoeken, diepte, beweging. Licht en donker worden er allebei uit berekend, en tekst blijft leesbaar welke kleur je ook kiest.",
   "way.values": "Waarden van één onderdeel",
-  "way.values.text": "Elk onderdeel heeft eigen CSS-variabelen. Wat je niet invult, komt uit het thema.",
+  "way.values.text":
+    "Elk onderdeel heeft eigen CSS-variabelen. Wat je niet invult, komt uit het thema.",
   "way.pieces": "Stukjes",
   "way.pieces.text":
     "Elk stukje binnenin neemt een klasse van jou of wordt geruild voor je eigen element. Jouw regels gaan altijd voor.",

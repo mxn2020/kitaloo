@@ -29,7 +29,13 @@ export interface PropInfo {
 }
 export interface PartDetails extends PartInfo {
   import: string;
-  parts: readonly { name: string; what: string; short: readonly string[]; props: readonly PropInfo[]; alsoTakes?: string }[];
+  parts: readonly {
+    name: string;
+    what: string;
+    short: readonly string[];
+    props: readonly PropInfo[];
+    alsoTakes?: string;
+  }[];
   functions: readonly { name: string; signature: string; what: string }[];
   pieces: readonly string[];
   names: readonly string[];

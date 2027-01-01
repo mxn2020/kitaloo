@@ -4,30 +4,30 @@
   :where(:root, :host) {
     --k-ground: light-dark(#e6eaec, #20272b);
     --k-paper: light-dark(#ffffff, #2b3439);
-    --k-fill: light-dark(#f0f1f1, #3c454a);
-    --k-fill-more: light-dark(#e1e2e3, #4c5458);
-    --k-ink: light-dark(#17212b, #f4f8f9);
-    --k-soft: light-dark(#5d646b, #c5cacc);
-    --k-line: light-dark(#d1d3d5, #535b5f);
-    --k-edge: light-dark(#7f8489, #909699);
+    --k-fill: light-dark(#d9dddf, #3c454a);
+    --k-fill-more: light-dark(#cbd0d3, #474f54);
+    --k-ink: light-dark(#17212b, #edf1f2);
+    --k-soft: light-dark(#525960, #bcc2c4);
+    --k-line: light-dark(#d1d3d5, #525a5e);
+    --k-edge: light-dark(#767b80, #8c9395);
     --k-accent: light-dark(#f4b61a, #f0b429);
     --k-accent-more: light-dark(#ffc856, #ffc54a);
     --k-on-accent: #1f1401;
-    --k-accent-ink: light-dark(#805d00, #fabe38);
+    --k-accent-ink: light-dark(#725300, #f7ba33);
     --k-accent-edge: light-dark(#917322, #f0b429);
     --k-tint: light-dark(#fef6e1, #565035);
-    --k-on-tint: light-dark(#17212b, #f4f8f9);
+    --k-on-tint: light-dark(#17212b, #edf1f2);
     --k-good: light-dark(#1b7a4b, #5fce94);
-    --k-good-ink: light-dark(#0a7143, #70dea4);
+    --k-good-ink: light-dark(#006539, #69d89d);
     --k-good-tint: light-dark(#e1eee8, #36564d);
     --k-on-good: light-dark(#ffffff, #041b0f);
     --k-warn: light-dark(#a35b00, #f2b04b);
-    --k-warn-ink: light-dark(#935100, #ffbd5b);
+    --k-warn-ink: light-dark(#834800, #f9b652);
     --k-warn-tint: light-dark(#f3eade, #574f3d);
     --k-on-warn: light-dark(#ffffff, #201301);
     --k-bad: light-dark(#b9261c, #ff8a7a);
     --k-bad-more: light-dark(#a70b06, #ffa598);
-    --k-bad-ink: light-dark(#b9261c, #ffb9ae);
+    --k-bad-ink: light-dark(#ae1810, #ffaa9d);
     --k-bad-tint: light-dark(#f6e3e1, #5a4747);
     --k-on-bad: light-dark(#ffffff, #250e0b);
     --k-veil: light-dark(#14161873, #000203b3);
@@ -78,6 +78,7 @@
     --k-fast: 120ms;
     --k-slow: 260ms;
     --k-curve: cubic-bezier(0.2, 0.7, 0.2, 1);
+    --k-numbers: normal;
     --k-touch: 0px;
   }
   @media (pointer: coarse) {

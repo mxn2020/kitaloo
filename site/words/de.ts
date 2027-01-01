@@ -62,7 +62,8 @@ export const de: SiteWords = {
   "part.values.none": "Es benutzt nur die Werte der Gestaltungsdatei.",
   "part.props": "Eigenschaften",
   "part.pieces": "Einzelstücke",
-  "part.pieces.lead": "Namen für die Eigenschaft pieces und die data-k-Namen auf der Seite für CSS.",
+  "part.pieces.lead":
+    "Namen für die Eigenschaft pieces und die data-k-Namen auf der Seite für CSS.",
   "part.functions": "Funktionen",
   "part.name": "Name",
   "part.type": "Typ",
@@ -123,7 +124,8 @@ export const de: SiteWords = {
   "edit.paste": "Gestaltungsdatei einsetzen",
   "edit.paste.hint": "Das JSON einer Gestaltungsdatei, Ihre eigene oder eine fremde",
   "edit.paste.do": "Benutzen",
-  "edit.paste.bad": "Das ist keine Gestaltungsdatei: Es braucht mindestens colour.accent und colour.ground",
+  "edit.paste.bad":
+    "Das ist keine Gestaltungsdatei: Es braucht mindestens colour.accent und colour.ground",
   "edit.read": "Lesbar: Die schwächste Schrift hat {ratio}:1, nötig sind 4,5:1",
   "gone.title": "Dieses Bauteil ist nicht im Kasten",
   "gone.text": "Die Adresse führt nirgendwohin. Vielleicht wurde es umbenannt.",

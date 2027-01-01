@@ -1,9 +1,12 @@
 @layer kitaloo.parts {
   [data-k="pages"] {
+    container-type: inline-size;
     display: flex;
     align-items: center;
+    justify-content: var(--k-pages-place, center);
+    width: 100%;
     gap: var(--k-gap-s);
-    font-variant-numeric: tabular-nums;
+    font-variant-numeric: var(--k-numbers, tabular-nums);
   }
   [data-k="pages-numbers"] {
     display: none;
@@ -36,7 +39,7 @@
     color: var(--k-page-on-ink, var(--k-paper));
     font-weight: var(--k-weight-strong);
   }
-  @container (min-width: 40rem) {
+  @container (min-width: 30rem) {
     [data-k="pages-numbers"] {
       display: flex;
     }

@@ -6,7 +6,7 @@
   }
   [data-k="field-box"][data-number] [data-k="field-input"] {
     text-align: center;
-    font-variant-numeric: tabular-nums;
+    font-variant-numeric: var(--k-numbers, tabular-nums);
   }
   [data-k="number-step"] {
     display: grid;

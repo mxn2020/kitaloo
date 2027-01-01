@@ -19,15 +19,18 @@ export const en = {
   "home.sprue.lead":
     "Load one, and only that one is loaded. The tag says what it weighs, packed and without React.",
   "home.screen": "The same screen, in the look you chose",
-  "home.screen.lead": "A bicycle workshop, built from the kit. It works: sort, search, choose rows.",
+  "home.screen.lead":
+    "A bicycle workshop, built from the kit. It works: sort, search, choose rows.",
   "home.screen.all": "See it in all eight looks",
   "home.ways": "Four ways to change the look",
-  "home.ways.lead": "From one value to every line. Most apps need the first and a little of the second.",
+  "home.ways.lead":
+    "From one value to every line. Most apps need the first and a little of the second.",
   "way.theme": "Theme",
   "way.theme.text":
     "A small file of values: colour, letters, space, corners, depth, movement. Light and dark are both worked out from it, and writing stays readable whatever colour you choose.",
   "way.values": "Values of one part",
-  "way.values.text": "Every part has its own CSS variables. What you do not set comes from the theme.",
+  "way.values.text":
+    "Every part has its own CSS variables. What you do not set comes from the theme.",
   "way.pieces": "Pieces",
   "way.pieces.text":
     "Each inner piece takes a class of yours or is swapped for your own element. Any rule of yours wins over the kit's.",

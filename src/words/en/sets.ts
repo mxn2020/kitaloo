@@ -29,6 +29,8 @@ export const enSets = {
   "table.row": "Choose {name}",
   "table.chosen.one": "{n} chosen",
   "table.chosen.other": "{n} chosen",
+  "table.rows.one": "1 row",
+  "table.rows.other": "{n} rows",
   "table.none": "Choose none",
   "table.empty": "Nothing here yet",
   "table.export": "Download as CSV",

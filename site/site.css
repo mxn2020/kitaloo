@@ -1,0 +1,260 @@
+/* The site follows its own guide: what it sets for plain tags lies in a layer below the kit. */
+@layer site, kitaloo;
+
+/* The site is laid out with the same values as the parts, so a new look moves it as a whole. */
+.site {
+  --runner: color-mix(in srgb, var(--k-ink) 24%, var(--k-ground));
+  transition: padding-inline-end 260ms;
+}
+@layer site {
+  .site :where(h1, h2, h3) {
+    margin: 0;
+    font-family: var(--k-font-head);
+    font-weight: var(--k-head-weight);
+    font-stretch: var(--k-head-width);
+    letter-spacing: var(--k-head-track);
+    line-height: 1.12;
+    text-wrap: balance;
+    overflow-wrap: break-word;
+    hyphens: auto;
+  }
+  .site :where(h2) {
+    font-size: var(--k-h2);
+  }
+  .site :where(h3) {
+    font-size: var(--k-h4);
+  }
+  .site :where(p) {
+    margin: 0;
+    text-wrap: pretty;
+  }
+  .site :where(p, .caption, dd) > a {
+    color: var(--k-link, inherit);
+    text-underline-offset: 0.2em;
+  }
+  .site code {
+    font-family: var(--k-font-mono);
+    font-size: 0.9em;
+  }
+}
+.mark {
+  width: 1.7em;
+  height: 1.5em;
+}
+.mark-k {
+  fill: var(--k-accent);
+  stroke: color-mix(in srgb, var(--k-ink) 55%, transparent);
+  stroke-width: 0.8;
+}
+.stack,
+.home {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--k-gap-xl);
+}
+.home {
+  gap: clamp(3rem, 8vw, 6rem);
+}
+.home > :first-child {
+  margin-block-start: clamp(0rem, 4vw, 3rem);
+  --k-page-title-text: clamp(2.6rem, 9cqi, 6rem);
+  container-type: inline-size;
+}
+.row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--k-gap-s);
+}
+.caption {
+  display: grid;
+  gap: var(--k-gap-s);
+  justify-items: start;
+}
+.caption > p {
+  max-width: 44rem;
+  color: var(--k-soft);
+}
+.home section {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--k-gap-l);
+}
+
+/* The eight names. */
+.home-looks {
+  display: grid;
+  gap: var(--k-gap-s);
+  margin-block-start: calc(clamp(3rem, 8vw, 6rem) * -0.5);
+}
+.home-looks > p {
+  color: var(--k-soft);
+}
+.look-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+.look-chip-kit {
+  background: none;
+}
+.look-chip {
+  display: flex;
+  align-items: center;
+  gap: 0.55em;
+  min-height: 44px;
+  padding: 0 0.9em;
+  border: max(1px, var(--k-border)) var(--k-border-style) var(--k-line);
+  border-radius: var(--k-corner);
+  background: var(--k-ground);
+  color: var(--k-ink);
+  font-family: var(--k-font-head);
+  font-size: 1rem;
+  font-weight: var(--k-head-weight);
+  font-stretch: var(--k-head-width);
+  letter-spacing: var(--k-head-track);
+  white-space: nowrap;
+  cursor: pointer;
+}
+.look-chip > i {
+  width: 0.9em;
+  height: 0.9em;
+  border-radius: min(var(--k-corner-small), 50%);
+  background: var(--k-accent);
+}
+.look-chip:hover {
+  background: var(--k-paper);
+}
+.look-chip[aria-pressed="true"] {
+  outline: 3px solid var(--k-accent);
+  outline-offset: 2px;
+}
+.look-chip:focus-visible {
+  outline: 3px solid var(--k-ink);
+  outline-offset: 2px;
+}
+
+/* The runner of a model kit: bars, and parts that hang on them. */
+.runner {
+  container-type: inline-size;
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  grid-auto-flow: dense;
+  gap: 9px;
+  padding: 9px;
+  border-radius: calc(var(--k-corner-box) + 9px);
+  background: var(--runner);
+}
+.runner-cell {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  border-radius: var(--k-corner-box);
+  background: var(--k-ground);
+}
+.runner-cell[data-size="wide"] {
+  grid-column: span 2;
+}
+.runner-cell[data-size="tall"] {
+  grid-row: span 2;
+}
+/* The two gates a part hangs on. */
+.runner-cell::before,
+.runner-cell::after {
+  content: "";
+  position: absolute;
+  inset-block-end: -1px;
+  width: 9px;
+  height: 14px;
+  border-radius: 3px 3px 0 0;
+  background: var(--runner);
+}
+.runner-cell::before {
+  inset-inline-start: 22%;
+}
+.runner-cell::after {
+  inset-inline-end: 22%;
+}
+.runner-tag {
+  display: flex;
+  align-items: center;
+  gap: 0.5em;
+  min-height: 44px;
+  padding-inline: 14px;
+  color: var(--k-soft);
+  font-size: var(--k-text-small);
+  text-decoration: none;
+}
+.runner-tag:hover span,
+.tile-link:hover {
+  text-decoration: underline;
+  text-underline-offset: 0.2em;
+}
+.runner-tag > span {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.runner-tag > small {
+  margin-inline-start: auto;
+  font-size: inherit;
+  white-space: nowrap;
+}
+.runner-tag > b,
+.tile-link > b {
+  color: var(--k-ink);
+  font-variant-numeric: tabular-nums;
+}
+.runner-part {
+  --k-kbd-touch: inline-flex;
+  display: grid;
+  flex: 1;
+  grid-template-columns: minmax(0, 1fr);
+  align-items: center;
+  justify-items: center;
+  padding: 10px 18px 30px;
+}
+.runner-part > :is([data-k="field"], [data-k="stepper"]) {
+  width: 100%;
+}
+@container k-frame (max-width: 62rem) {
+  .runner {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+@container k-frame (max-width: 40rem) {
+  .runner-cell:nth-child(n) {
+    grid-column: span 2;
+    grid-row: auto;
+  }
+}
+
+/* A screen in the page. */
+.look-frame {
+  overflow: hidden;
+  border: 1px solid var(--runner);
+  border-radius: min(var(--k-corner-box), 14px);
+}
+.look-screen {
+  overflow: hidden;
+  transform-origin: 0 0;
+}
+[dir="rtl"] .look-screen {
+  transform-origin: 100% 0;
+}
+.look-kit {
+  height: 100%;
+  overflow: auto;
+  overscroll-behavior: auto;
+}
+[inert] > .look-kit {
+  overflow: hidden;
+}
+.look-pad {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1rem;
+  padding: 2rem;
+}

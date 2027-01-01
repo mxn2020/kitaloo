@@ -78,9 +78,12 @@ const pick = (pair: Pair | undefined, isDark: boolean, otherwise: string) =>
         ? pair.dark
         : pair.light;
 
-export function coloursOf(theme: Theme, isDark: boolean): Colours {
+export function coloursOf(theme: Theme, isDarkMode: boolean): Colours {
   const { colour, shape } = theme;
-  const ground = roomy(groundOf(colour.ground, isDark), isDark);
+  const base = groundOf(colour.ground, isDarkMode);
+  // What counts is the ground itself: a blueprint stays deep blue by day, so its writing is white then too.
+  const isDark = toLch(base).l < 0.55;
+  const ground = roomy(base, isDark);
   const g = toLch(ground);
   const ownPaper = typeof colour.paper === "string" ? undefined : colour.paper;
   const lifted = toHex({
@@ -89,18 +92,23 @@ export function coloursOf(theme: Theme, isDark: boolean): Colours {
     h: g.h,
   });
   const given = typeof colour.paper === "string" && toLch(colour.paper).l > 0.5 !== isDark;
-  const paper = roomy(given ? (colour.paper as string) : pick(ownPaper, isDark, lifted), isDark);
+  const paper = roomy(
+    given ? (colour.paper as string) : pick(ownPaper, isDarkMode, lifted),
+    isDark,
+  );
 
   const inkBase = toHex({ l: isDark ? 0.95 : 0.22, c: Math.min(0.035, g.c + 0.008), h: g.h });
   const inkGiven = pick(
     typeof colour.ink === "string" && isDark ? undefined : colour.ink,
-    isDark,
+    isDarkMode,
     inkBase,
   );
   const both = [ground, paper];
   const first = readable(inkGiven, both, 9);
-  const fill = stain(paper, first, isDark ? 0.09 : 0.065, first, 7.6);
-  const fillMore = stain(paper, first, isDark ? 0.17 : 0.13, first, 7.05);
+  // From the stronger of the two, so that a quiet area is seen on both of them.
+  const from = contrast(first, ground) < contrast(first, paper) ? ground : paper;
+  const fill = stain(from, first, isDark ? 0.09 : 0.065, first, 7.6);
+  const fillMore = stain(from, first, isDark ? 0.17 : 0.13, first, 7.05);
   const all = [ground, paper, fill, fillMore];
   const ink = readable(first, all, 7);
   const soft = readable(mix(ink, paper, 0.3), all, TEXT);
@@ -113,11 +121,11 @@ export function coloursOf(theme: Theme, isDark: boolean): Colours {
     lightOne: string,
     darkOne: string,
   ): { fill: string; on: string; ink: string; tint: string } => {
-    const raw = pick(pair, isDark, isDark ? darkOne : lightOne);
+    const raw = pick(pair, isDarkMode, isDark ? darkOne : lightOne);
     const tint = stain(paper, raw, isDark ? 0.22 : 0.13, ink, 7.05);
     return { fill: raw, on: onTop(raw), ink: readable(raw, [...all, tint], TEXT), tint };
   };
-  const accent = accentOf(colour.accent, isDark, paper);
+  const accent = accentOf(colour.accent, isDarkMode, paper);
   const main = signal({ light: accent, dark: accent }, accent, accent);
   const good = signal(colour.good, "#1b7a4b", "#5fce94");
   const warn = signal(colour.warn, "#a35b00", "#f2b04b");

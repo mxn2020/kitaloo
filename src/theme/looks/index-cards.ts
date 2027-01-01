@@ -1,11 +1,11 @@
 import type { Theme } from "../types";
 
-/** A desk with index cards: folder tabs, a cobalt pen, headings in a news serif, white sheets that lie loosely. */
+/** A desk with index cards: folder tabs, pink blotting paper, a cobalt pen, headings in a news serif, white sheets that lie loosely. */
 export const indexCards: Theme = {
   name: "Index cards",
   colour: {
     accent: { light: "#1b3fc4", dark: "#a9bcff" },
-    ground: { light: "#d3dce6", dark: "#12171d" },
+    ground: { light: "#f2c9d1", dark: "#12171d" },
     paper: { light: "#ffffff", dark: "#1e2630" },
     ink: { light: "#17202b", dark: "#e9edf1" },
   },

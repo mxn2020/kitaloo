@@ -16,8 +16,10 @@ interface State {
 }
 const KEY = "kitaloo.site";
 const isLook = (value: unknown): value is LookName => typeof value === "string" && value in looks;
-const isLanguage = (value: unknown): value is Language => ["en", "de", "nl"].includes(value as string);
-const isMode = (value: unknown): value is Mode => ["light", "dark", "system"].includes(value as string);
+const isLanguage = (value: unknown): value is Language =>
+  ["en", "de", "nl"].includes(value as string);
+const isMode = (value: unknown): value is Mode =>
+  ["light", "dark", "system"].includes(value as string);
 
 function read(): State {
   let saved: Record<string, unknown> = {};
@@ -95,7 +97,9 @@ const encode = (text: string) =>
     .replaceAll("=", "");
 const decode = (text: string) =>
   new TextDecoder().decode(
-    Uint8Array.from(atob(text.replaceAll("-", "+").replaceAll("_", "/")), (one) => one.charCodeAt(0)),
+    Uint8Array.from(atob(text.replaceAll("-", "+").replaceAll("_", "/")), (one) =>
+      one.charCodeAt(0),
+    ),
   );
 /** An address that opens this site in this look. The look stands behind the #, so no server ever sees it. */
 export const addressOf = (theme: Theme): string =>

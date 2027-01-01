@@ -28,21 +28,28 @@
       background: var(--k-app-frame-side-ground, transparent);
       color: var(--k-app-frame-side-ink, inherit);
     }
-    [data-k="frame"]:is([data-look="side"], [data-look="rail"]) [data-k="frame-places"] {
+    [data-k="frame"]:is([data-look="side"], [data-look="rail"])
+      > [data-k="frame-bar"]
+      > [data-k="frame-places"] {
       flex: 1;
       flex-direction: column;
     }
-    [data-k="frame"]:is([data-look="side"], [data-look="rail"]) [data-last]:not([data-last] ~ *) {
+    [data-k="frame"]:is([data-look="side"], [data-look="rail"])
+      > [data-k="frame-bar"]
+      > [data-k="frame-places"]
+      > [data-last]:not([data-last] ~ *) {
       margin-top: auto;
     }
-    [data-k="frame"][data-look="side"] [data-k="frame-brand"] {
+    [data-k="frame"][data-look="side"] > [data-k="frame-bar"] > [data-k="frame-brand"] {
       padding-inline: calc(var(--k-unit) * 3);
     }
-    [data-k="frame"][data-look="side"] [data-k="frame-aside"] {
+    [data-k="frame"][data-look="side"] > [data-k="frame-bar"] > [data-k="frame-aside"] {
       display: block;
       padding: calc(var(--k-unit) * 3);
     }
-    [data-k="frame"]:is([data-look="side"], [data-look="rail"]) [data-k="frame-tools"] {
+    [data-k="frame"]:is([data-look="side"], [data-look="rail"])
+      > [data-k="frame-bar"]
+      > [data-k="frame-tools"] {
       margin: 0;
     }
 
@@ -52,15 +59,18 @@
       width: var(--k-app-frame-rail, 5.25rem);
       padding-inline: 6px;
     }
-    [data-k="frame"][data-look="rail"] [data-k="frame-brand"] {
+    [data-k="frame"][data-look="rail"] > [data-k="frame-bar"] > [data-k="frame-brand"] {
       justify-content: center;
       font-size: var(--k-text-small);
     }
-    [data-k="frame"][data-look="rail"] [data-k="frame-places"] {
+    [data-k="frame"][data-look="rail"] > [data-k="frame-bar"] > [data-k="frame-places"] {
       align-self: stretch;
       gap: 4px;
     }
-    [data-k="frame"][data-look="rail"] [data-k="frame-places"] > [data-k="place"] {
+    [data-k="frame"][data-look="rail"]
+      > [data-k="frame-bar"]
+      > [data-k="frame-places"]
+      > [data-k="place"] {
       flex-direction: column;
       justify-content: center;
       gap: 3px;
@@ -70,23 +80,32 @@
       line-height: 1.15;
       text-align: center;
     }
-    [data-k="frame"][data-look="rail"] [data-k="place-label"] {
+    [data-k="frame"][data-look="rail"]
+      > [data-k="frame-bar"]
+      > [data-k="frame-places"]
+      [data-k="place-label"] {
       max-width: 100%;
       overflow-wrap: anywhere;
       hyphens: auto;
     }
-    [data-k="frame"][data-look="rail"] [data-k="icon"] {
+    [data-k="frame"][data-look="rail"]
+      > [data-k="frame-bar"]
+      > [data-k="frame-places"]
+      [data-k="icon"] {
       width: 1.35rem;
       height: 1.35rem;
     }
-    [data-k="frame"][data-look="rail"] [data-k="frame-places"] [data-k="place-count"] {
+    [data-k="frame"][data-look="rail"]
+      > [data-k="frame-bar"]
+      > [data-k="frame-places"]
+      [data-k="place-count"] {
       position: absolute;
       inset-block-start: 4px;
       inset-inline-start: calc(50% + 6px);
       margin: 0;
       box-shadow: 0 0 0 1px var(--k-on-accent);
     }
-    [data-k="frame"][data-look="rail"] [data-k="frame-tools"] {
+    [data-k="frame"][data-look="rail"] > [data-k="frame-bar"] > [data-k="frame-tools"] {
       flex-direction: column;
     }
 
@@ -96,7 +115,7 @@
       background: var(--k-app-frame-side-ground, transparent);
       color: var(--k-app-frame-side-ink, inherit);
     }
-    [data-k="frame"][data-look="top"] [data-k="frame-places"] {
+    [data-k="frame"][data-look="top"] > [data-k="frame-bar"] > [data-k="frame-places"] {
       overflow-x: auto;
       scrollbar-width: none;
       white-space: nowrap;
@@ -113,14 +132,14 @@
       padding-block: var(--k-gap-l) var(--k-gap);
       border-bottom: 0;
     }
-    [data-k="frame"][data-look="page"] [data-k="frame-brand"] {
+    [data-k="frame"][data-look="page"] > [data-k="frame-bar"] > [data-k="frame-brand"] {
       font-size: var(--k-h3);
     }
-    [data-k="frame"][data-look="page"] [data-k="frame-places"] {
+    [data-k="frame"][data-look="page"] > [data-k="frame-bar"] > [data-k="frame-places"] {
       flex-wrap: wrap;
       justify-content: center;
     }
-    [data-k="frame"][data-look="page"] [data-k="frame-tools"] {
+    [data-k="frame"][data-look="page"] > [data-k="frame-bar"] > [data-k="frame-tools"] {
       position: absolute;
       inset-block-start: var(--k-gap-l);
       inset-inline-end: clamp(1rem, 4cqi, 2.75rem);

@@ -30,7 +30,10 @@ export function ThemeEditor() {
   const own = looks[base];
   const pairs = pairsOf(coloursOf(theme, isDark)).filter(([, , , least]) => least >= 4.5);
   const weakest = Math.min(...pairs.map(([, colour, ground]) => contrast(colour, ground)));
-  const ratio = weakest.toLocaleString(language, { maximumFractionDigits: 1, minimumFractionDigits: 1 });
+  const ratio = weakest.toLocaleString(language, {
+    maximumFractionDigits: 1,
+    minimumFractionDigits: 1,
+  });
   return (
     <Sheet
       isBeside

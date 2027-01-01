@@ -1,7 +1,7 @@
 import { type PartLooks, type Theme, toHex } from "kitaloo/theme";
 import { LETTERS } from "../fonts";
 
-const one = <T,>(list: readonly T[]): T => list[Math.floor(Math.random() * list.length)] as T;
+const one = <T>(list: readonly T[]): T => list[Math.floor(Math.random() * list.length)] as T;
 const between = (least: number, most: number) => least + Math.random() * (most - least);
 
 /** A look nobody has chosen, within what looks made by people have in common: one hue leads, one answers. */

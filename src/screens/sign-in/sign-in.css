@@ -1,6 +1,8 @@
 @layer kitaloo.sets {
   [data-k="sign-in"] {
     container-type: inline-size;
+    box-sizing: border-box;
+    width: 100%;
     display: grid;
     min-height: var(--k-sign-in-height, 100dvh);
   }
@@ -50,6 +52,10 @@
     display: flex;
     flex-wrap: wrap;
     gap: var(--k-gap-s);
+  }
+  /* Quiet buttons have no box, so their words stand on the same edge as everything else. */
+  [data-k="sign-in-ways"] > [data-look]:not([data-look="text"]) {
+    margin-inline-start: calc(var(--k-control-pad) * -1);
   }
   [data-k="sign-in-legal"] {
     color: var(--k-soft);

@@ -1,13 +1,13 @@
 import type { Theme } from "../types";
 
-/** A quiet room with books: one serif, rules in place of boxes, lines to write on, navy and much margin. */
+/** A quiet room with books: one serif, rules in place of boxes, lines to write on, a green lamp and much margin. */
 export const reading: Theme = {
   name: "Reading room",
   colour: {
-    accent: { light: "#1f3a78", dark: "#b9c8f2" },
-    ground: { light: "#eef2f8", dark: "#131a2e" },
-    paper: { light: "#f7f9fd", dark: "#1a2340" },
-    ink: { light: "#16203f", dark: "#e8ecf8" },
+    accent: { light: "#1d5a3c", dark: "#a8d9b4" },
+    ground: { light: "#e3ebdd", dark: "#14201a" },
+    paper: { light: "#f4f8f0", dark: "#1c2b23" },
+    ink: { light: "#1a2a20", dark: "#e6efe6" },
   },
   type: {
     body: '"Literata Variable", Literata, "Iowan Old Style", Georgia, serif',

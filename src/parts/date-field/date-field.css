@@ -19,7 +19,7 @@
   }
   [data-k="calendar-grid"] {
     border-collapse: collapse;
-    font-variant-numeric: tabular-nums;
+    font-variant-numeric: var(--k-numbers, tabular-nums);
   }
   [data-k="calendar-grid"] th {
     padding: 0 0 var(--k-unit);

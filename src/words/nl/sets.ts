@@ -31,6 +31,8 @@ export const nlSets: Same<typeof enSets> = {
   "table.row": "{name} kiezen",
   "table.chosen.one": "{n} gekozen",
   "table.chosen.other": "{n} gekozen",
+  "table.rows.one": "1 rij",
+  "table.rows.other": "{n} rijen",
   "table.none": "Niets kiezen",
   "table.empty": "Hier is nog niets",
   "table.export": "Downloaden als CSV",

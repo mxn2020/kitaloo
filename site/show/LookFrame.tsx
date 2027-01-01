@@ -15,7 +15,14 @@ interface LookFrameProps {
 }
 const PHONE = { width: 390, height: 720 };
 /** A screen inside the page, drawn smaller. The kit asks how much room it has, not how wide the window is. */
-export function LookFrame({ theme, mode, width = 1180, height = 800, isPicture, children }: LookFrameProps) {
+export function LookFrame({
+  theme,
+  mode,
+  width = 1340,
+  height = 860,
+  isPicture,
+  children,
+}: LookFrameProps) {
   const box = useRef<HTMLDivElement>(null);
   const [room, setRoom] = useState(0);
   useLayoutEffect(() => {

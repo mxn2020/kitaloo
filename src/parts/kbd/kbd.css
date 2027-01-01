@@ -20,7 +20,7 @@
   /* A finger has no keys. */
   @media (hover: none) and (pointer: coarse) {
     [data-k="kbd"] {
-      display: none;
+      display: var(--k-kbd-touch, none);
     }
   }
 }

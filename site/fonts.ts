@@ -20,7 +20,8 @@ const FONTS: Readonly<Record<string, () => Promise<unknown>>> = {
 const asked = new Set<string>();
 export function loadFonts({ type }: Theme): void {
   for (const [name, load] of Object.entries(FONTS)) {
-    if (asked.has(name) || ![type?.body, type?.head].some((stack) => stack?.includes(name))) continue;
+    if (asked.has(name) || ![type?.body, type?.head].some((stack) => stack?.includes(name)))
+      continue;
     asked.add(name);
     // Without the font the next one of the stack is used; that is no reason for a broken page.
     load().catch(() => asked.delete(name));

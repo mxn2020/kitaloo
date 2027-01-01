@@ -1,0 +1,150 @@
+import type { Language } from "../store";
+
+interface Step {
+  id: string;
+  title: string;
+  text: string;
+}
+/** The guide; the code beside each step is in `show/guide-code.ts`. */
+export const GUIDE: Readonly<
+  Record<Language, { title: string; lead: string; steps: readonly Step[] }>
+> = {
+  en: {
+    title: "Guide",
+    lead: "From nothing to a page in your own look, in the order you will need it.",
+    steps: [
+      {
+        id: "start",
+        title: "Put it in",
+        text: "Wrap your app in one Kit. Then take parts one by one; each brings its own CSS along, and nothing else is loaded. Without a Kit they work too, in the built-in look.",
+      },
+      {
+        id: "theme",
+        title: "Write a theme",
+        text: "Only the main colour and the ground are needed. The engine works out the rest, for light and for dark, and moves every colour until writing on it can be read. For apps that do not use React for the theme, themeCss writes it as a CSS file.",
+      },
+      {
+        id: "layers",
+        title: "Your CSS wins",
+        text: "Everything of the kit lies in cascade layers. Any rule of yours outside a layer is stronger, without !important. That also holds for a reset: put yours into a layer before the kit, or it takes the padding off every button.",
+      },
+      {
+        id: "values",
+        title: "Plain values",
+        text: "onChange gives you the value, never an event. Give value and hold it yourself, or start and let the part hold it. What goes wrong is told with error, in words under the field.",
+      },
+      {
+        id: "form",
+        title: "Forms",
+        text: "useForm keeps values, mistakes and a draft; bind hands all of it to a field. Mistakes show when somebody leaves a field, not while typing, and the first wrong one gets the focus.",
+      },
+      {
+        id: "adapter",
+        title: "Screens and your server",
+        text: "Sign-in, account and plans hold every state and call functions you write. They know nothing about your server. startAfresh is required: when another person signs in, whatever the page still holds of the last one has to go.",
+      },
+      {
+        id: "words",
+        title: "Languages",
+        text: "English is built in, German and Dutch come along. Each word can be replaced. Dates and numbers follow the language, and the layout also runs from right to left.",
+      },
+      {
+        id: "ai",
+        title: "For an AI",
+        text: "Give your assistant the address of llms.txt. It lists every unit with one sentence; the JSON of a unit holds its props, pieces, variables and a full example.",
+      },
+    ],
+  },
+  de: {
+    title: "Anleitung",
+    lead: "Vom leeren Ordner zur Seite im eigenen Aussehen, in der Reihenfolge, in der Sie es brauchen.",
+    steps: [
+      {
+        id: "start",
+        title: "Einbauen",
+        text: "Umschließen Sie Ihre App mit einem Kit. Dann nehmen Sie Bauteile einzeln; jedes bringt sein CSS mit, und sonst wird nichts geladen. Ohne Kit funktionieren sie auch, im eingebauten Aussehen.",
+      },
+      {
+        id: "theme",
+        title: "Gestaltungsdatei schreiben",
+        text: "Nötig sind nur Hauptfarbe und Untergrund. Den Rest berechnet der Baukasten, hell und dunkel, und verschiebt jede Farbe so weit, bis Schrift darauf lesbar ist. Für Apps, die das Aussehen nicht über React setzen, schreibt themeCss eine CSS-Datei.",
+      },
+      {
+        id: "layers",
+        title: "Ihr CSS geht vor",
+        text: "Alles aus dem Baukasten liegt in CSS-Ebenen. Jede Ihrer Regeln außerhalb einer Ebene ist stärker, ohne !important. Das gilt auch für ein Reset: Legen Sie es in eine Ebene vor dem Baukasten, sonst nimmt es jedem Knopf den Innenabstand.",
+      },
+      {
+        id: "values",
+        title: "Schlichte Werte",
+        text: "onChange liefert den Wert, nie ein Ereignis. Mit value halten Sie ihn selbst, mit start hält ihn das Bauteil. Was nicht stimmt, sagt error in Worten unter dem Feld.",
+      },
+      {
+        id: "form",
+        title: "Formulare",
+        text: "useForm hält Werte, Fehler und einen Entwurf; bind reicht alles an ein Feld weiter. Fehler erscheinen beim Verlassen eines Feldes, nicht beim Tippen, und das erste falsche Feld bekommt den Fokus.",
+      },
+      {
+        id: "adapter",
+        title: "Seiten und Ihr Server",
+        text: "Anmeldung, Konto und Tarife kennen alle Zustände und rufen Funktionen auf, die Sie schreiben. Von Ihrem Server wissen sie nichts. startAfresh ist Pflicht: Meldet sich eine andere Person an, muss alles verschwinden, was die Seite noch von der vorigen weiß.",
+      },
+      {
+        id: "words",
+        title: "Sprachen",
+        text: "Englisch ist eingebaut, Deutsch und Niederländisch liegen bei. Jedes Wort lässt sich ersetzen. Daten und Zahlen folgen der Sprache, und alles läuft auch von rechts nach links.",
+      },
+      {
+        id: "ai",
+        title: "Für eine KI",
+        text: "Geben Sie Ihrem Assistenten die Adresse von llms.txt. Dort steht jedes Bauteil mit einem Satz; seine JSON-Datei enthält Eigenschaften, Stücke, Variablen und ein ganzes Beispiel.",
+      },
+    ],
+  },
+  nl: {
+    title: "Uitleg",
+    lead: "Van niets naar een pagina met je eigen uiterlijk, in de volgorde waarin je het nodig hebt.",
+    steps: [
+      {
+        id: "start",
+        title: "Inbouwen",
+        text: "Zet één Kit om je app. Neem daarna onderdelen één voor één; elk brengt zijn eigen CSS mee en verder wordt er niets geladen. Zonder Kit werken ze ook, in het ingebouwde uiterlijk.",
+      },
+      {
+        id: "theme",
+        title: "Schrijf een thema",
+        text: "Alleen de hoofdkleur en de ondergrond zijn nodig. De rest wordt berekend, voor licht en donker, en elke kleur schuift op tot tekst erop leesbaar is. Voor apps die het thema niet via React zetten, schrijft themeCss een CSS-bestand.",
+      },
+      {
+        id: "layers",
+        title: "Jouw CSS gaat voor",
+        text: "Alles uit de bouwdoos ligt in CSS-lagen. Elke regel van jou buiten een laag is sterker, zonder !important. Dat geldt ook voor een reset: zet die in een laag vóór de bouwdoos, anders verliest elke knop zijn binnenruimte.",
+      },
+      {
+        id: "values",
+        title: "Gewone waarden",
+        text: "onChange geeft de waarde, nooit een event. Met value houd je hem zelf bij, met start doet het onderdeel dat. Wat niet klopt, zegt error in woorden onder het veld.",
+      },
+      {
+        id: "form",
+        title: "Formulieren",
+        text: "useForm bewaart waarden, fouten en een concept; bind geeft alles door aan een veld. Fouten verschijnen als iemand een veld verlaat, niet tijdens het typen, en het eerste foute veld krijgt de focus.",
+      },
+      {
+        id: "adapter",
+        title: "Schermen en je server",
+        text: "Inloggen, account en abonnementen kennen alle toestanden en roepen functies aan die jij schrijft. Van je server weten ze niets. startAfresh is verplicht: als iemand anders inlogt, moet alles weg wat de pagina nog van de vorige weet.",
+      },
+      {
+        id: "words",
+        title: "Talen",
+        text: "Engels is ingebouwd, Duits en Nederlands zitten erbij. Elk woord is te vervangen. Datums en getallen volgen de taal, en alles werkt ook van rechts naar links.",
+      },
+      {
+        id: "ai",
+        title: "Voor een AI",
+        text: "Geef je assistent het adres van llms.txt. Daar staat elk onderdeel met één zin; het JSON-bestand van een onderdeel bevat props, stukjes, variabelen en een volledig voorbeeld.",
+      },
+    ],
+  },
+};

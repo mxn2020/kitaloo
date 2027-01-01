@@ -11,7 +11,7 @@
     font-weight: var(--k-weight-strong);
   }
   [data-k="usage-value"] {
-    font-variant-numeric: tabular-nums;
+    font-variant-numeric: var(--k-numbers, tabular-nums);
   }
   [data-k="usage-track"] {
     flex: 1 0 100%;

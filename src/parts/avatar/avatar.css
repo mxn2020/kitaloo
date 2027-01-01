@@ -6,7 +6,7 @@
     place-items: center;
     width: var(--_size);
     height: var(--_size);
-    border-radius: var(--k-avatar-corner, max(30%, min(50%, calc(var(--k-corner) * 2))));
+    border-radius: var(--k-avatar-corner, min(50%, calc(var(--k-corner) * 1.8)));
     /* Lightness and colourfulness are fixed, so the letters are readable in every hue. */
     background: light-dark(oklch(0.88 0.07 var(--_hue)), oklch(0.42 0.08 var(--_hue)));
     color: light-dark(oklch(0.32 0.09 var(--_hue)), oklch(0.95 0.03 var(--_hue)));
@@ -31,10 +31,11 @@
     display: inline-flex;
   }
   [data-k="avatar-stack"] > [data-k="avatar"] {
+    font-size: calc(var(--_size) * 0.36);
     box-shadow: 0 0 0 2px var(--k-avatar-gap-colour, var(--k-paper));
   }
   [data-k="avatar-stack"] > [data-k="avatar"] + [data-k="avatar"] {
-    margin-inline-start: -0.55rem;
+    margin-inline-start: -0.25rem;
   }
   [data-k="avatar"][data-rest] {
     background: var(--k-fill-more);

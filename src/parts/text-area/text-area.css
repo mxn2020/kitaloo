@@ -12,6 +12,9 @@
     resize: none;
     field-sizing: content;
   }
+  [data-k="field-box"]:has([data-k="text-area-count"]) {
+    padding-block-end: calc(var(--k-unit) * 2 + 1.1rem);
+  }
   [data-k="text-area-count"] {
     position: absolute;
     inset-block-end: calc(var(--k-unit) * 1);
@@ -21,7 +24,7 @@
     background: var(--k-fill);
     color: var(--k-soft);
     font-size: var(--k-text-tiny);
-    font-variant-numeric: tabular-nums;
+    font-variant-numeric: var(--k-numbers, tabular-nums);
   }
   [data-k="text-area-count"][data-over] {
     background: var(--k-bad-tint);

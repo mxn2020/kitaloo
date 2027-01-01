@@ -126,7 +126,10 @@ export function DataTable<Row>(props: DataTableProps<Row>) {
             </Button>
           </>
         ) : (
-          isLabelShown && <strong data-k="table-label">{label}</strong>
+          <>
+            {isLabelShown && <strong data-k="table-label">{label}</strong>}
+            <span data-k="table-count">{say("table.rows", { n: rows.length })}</span>
+          </>
         )}
         <Menu
           align="end"

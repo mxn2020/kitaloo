@@ -1,6 +1,7 @@
 @layer kitaloo.parts {
   [data-k="field"]:has(> [data-k="slider"]) {
     position: relative;
+    min-width: min(100%, 12rem);
   }
   [data-k="slider-value"] {
     position: absolute;
@@ -8,7 +9,7 @@
     inset-inline-end: 0;
     color: var(--k-soft);
     font-size: var(--k-text-small);
-    font-variant-numeric: tabular-nums;
+    font-variant-numeric: var(--k-numbers, tabular-nums);
     line-height: 1.35;
   }
   [data-k="slider-control"] {

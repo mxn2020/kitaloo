@@ -28,4 +28,6 @@ export const sprue: Theme = {
     frame: "side",
     head: "plain",
   },
+  // The even figures of this font leave holes around points.
+  vars: { "--k-numbers": "normal" },
 };

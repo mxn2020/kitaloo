@@ -183,3 +183,6 @@ export const IconPart = /*#__PURE__*/ drawIcon(
   path("M4 8h4a2.500 2.500 0 115 0h4v4a2.500 2.500 0 110 5v3H4v-4a2.500 2.500 0 100-5V8z"),
 );
 export const IconPaint = /*#__PURE__*/ drawIcon(path("M5 4h14v6H5V4zM12 10v4M10 14h4v7h-4v-7z"));
+export const IconBook = drawIcon(
+  <path d="M12 6.5C10 5 7 4.500 3.500 4.500v13.500c3.500 0 6.500.5 8.500 2 2-1.500 5-2 8.500-2V4.500C17 4.500 14 5 12 6.500zM12 6.500V20" />,
+);

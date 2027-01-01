@@ -92,6 +92,7 @@
     background: var(--k-field-ground, color-mix(in srgb, var(--k-ink) 6%, var(--k-paper)));
     border-color: transparent;
     border-bottom: max(1px, var(--k-border)) solid var(--_rim);
+    border-radius: min(var(--k-field-corner, var(--k-corner)), 0.75rem);
     border-end-start-radius: 0;
     border-end-end-radius: 0;
   }

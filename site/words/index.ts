@@ -8,5 +8,7 @@ const ALL: Readonly<Record<"en" | "de" | "nl", SiteWords>> = { en, de, nl };
 export function useSay() {
   const { language } = useSite();
   return (key: keyof SiteWords, values: Readonly<Record<string, string | number>> = {}): string =>
-    ALL[language][key].replace(/\{(\w+)\}/g, (whole, name: string) => String(values[name] ?? whole));
+    ALL[language][key].replace(/\{(\w+)\}/g, (whole, name: string) =>
+      String(values[name] ?? whole),
+    );
 }

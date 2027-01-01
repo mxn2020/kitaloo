@@ -12,7 +12,7 @@
   }
   [data-k="progress-value"] {
     color: var(--k-soft);
-    font-variant-numeric: tabular-nums;
+    font-variant-numeric: var(--k-numbers, tabular-nums);
   }
   [data-k="progress-track"] {
     grid-column: 1 / -1;

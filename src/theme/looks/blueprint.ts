@@ -1,16 +1,16 @@
 import type { Theme } from "../types";
 
-/** A drawing for the workshop: one width of letter, every cell ruled, no corners, nothing floats. */
+/** A drawing for the workshop: one width of letter, every cell ruled, no corners, nothing floats. Blue by day and by night. */
 export const blueprint: Theme = {
   name: "Blueprint",
   colour: {
-    accent: { light: "#1d49a8", dark: "#ffe27a" },
-    ground: { light: "#f4f7fc", dark: "#123a7c" },
-    paper: { light: "#ffffff", dark: "#16438c" },
-    ink: { light: "#143069", dark: "#f0f5ff" },
-    bad: { light: "#b0251b", dark: "#ffc0b5" },
-    good: { light: "#17704a", dark: "#a5f0c5" },
-    warn: { light: "#8d5200", dark: "#ffd58a" },
+    accent: { light: "#ffe27a", dark: "#ffe27a" },
+    ground: { light: "#1e56b4", dark: "#0e2c60" },
+    paper: { light: "#245fc2", dark: "#133774" },
+    ink: { light: "#ffffff", dark: "#eaf1ff" },
+    bad: { light: "#ffd0c6", dark: "#ffc0b5" },
+    good: { light: "#c0f7d8", dark: "#a5f0c5" },
+    warn: { light: "#ffdf9e", dark: "#ffd58a" },
   },
   type: {
     body: '"Martian Mono Variable", "Martian Mono", ui-monospace, Menlo, monospace',
