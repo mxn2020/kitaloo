@@ -1,0 +1,97 @@
+@layer kitaloo.sets {
+  [data-k="diff"] {
+    container-type: inline-size;
+    min-width: 0;
+  }
+  [data-k="diff-words"] {
+    line-height: 1.65;
+    overflow-wrap: anywhere;
+    white-space: pre-wrap;
+  }
+  [data-k="diff-new"] {
+    padding: 0.08em 0.1em;
+    border-radius: 2px;
+    background: var(--k-diff-new-ground, var(--k-good-tint));
+    color: var(--k-diff-new-ink, var(--k-good-ink));
+    text-decoration: underline;
+    text-decoration-thickness: 2px;
+    text-underline-offset: 0.2em;
+    box-decoration-break: clone;
+  }
+  [data-k="diff-gone"] {
+    padding: 0.08em 0.1em;
+    border-radius: 2px;
+    background: var(--k-diff-gone-ground, var(--k-bad-tint));
+    color: var(--k-diff-gone-ink, var(--k-bad-ink));
+    box-decoration-break: clone;
+  }
+  [data-k="diff-side"] > strong {
+    display: block;
+    margin-bottom: var(--k-gap-s);
+    color: var(--k-soft);
+    font-size: var(--k-text-small);
+  }
+  [data-k="diff"][data-kind="beside"] {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 17rem), 1fr));
+    gap: var(--k-gap-l);
+  }
+  [data-k="diff"][data-kind="lines"] {
+    overflow-x: auto;
+    border: max(1px, var(--k-border)) solid var(--k-line);
+    border-radius: min(var(--k-corner), 16px);
+    background: var(--k-paper);
+  }
+  [data-k="diff"] table {
+    width: 100%;
+    border-collapse: collapse;
+    font-family: var(--k-font-mono);
+    font-size: var(--k-text-small);
+    line-height: 1.55;
+  }
+  [data-k="diff-line"] > td {
+    padding: 0 0.5em;
+    vertical-align: top;
+  }
+  [data-k="diff-line"] > td:nth-child(-n + 2) {
+    width: 1%;
+    color: var(--k-soft);
+    text-align: end;
+    user-select: none;
+  }
+  [data-k="diff-line"] > td:nth-child(3) {
+    width: 1%;
+    user-select: none;
+  }
+  [data-k="diff-line"] > td:last-child {
+    overflow-wrap: anywhere;
+    white-space: pre-wrap;
+  }
+  [data-k="diff-line"][data-is="new"] {
+    background: var(--k-good-tint);
+    color: var(--k-good-ink);
+  }
+  [data-k="diff-line"][data-is="gone"] {
+    background: var(--k-bad-tint);
+    color: var(--k-bad-ink);
+  }
+  [data-k="diff-line"]:is([data-is="new"], [data-is="gone"]) > td {
+    color: inherit;
+  }
+  [data-k="diff-more"] {
+    width: 100%;
+    min-height: max(2em, var(--k-touch));
+    border: 0;
+    background: var(--k-fill);
+    color: var(--k-soft);
+    font: inherit;
+    cursor: pointer;
+  }
+  [data-k="diff-more"]:hover {
+    color: var(--k-ink);
+  }
+  [data-k="diff-same"] {
+    margin: 0;
+    color: var(--k-soft);
+  }
+}

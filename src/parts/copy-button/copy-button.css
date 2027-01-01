@@ -1,0 +1,13 @@
+@layer kitaloo.parts {
+  [data-k="copy-state"]:not([data-failed]) {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+  }
+  [data-k="copy-state"][data-failed] {
+    color: var(--k-bad-ink);
+    font-size: var(--k-text-small);
+  }
+}

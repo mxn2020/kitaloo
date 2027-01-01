@@ -1,0 +1,17 @@
+@layer kitaloo.parts {
+  [data-k="spinner"] {
+    display: inline-block;
+    flex: none;
+    vertical-align: -0.25em;
+    border: var(--k-spinner-width, 0.16em) solid
+      color-mix(in srgb, var(--k-spinner-colour, currentColor) 25%, transparent);
+    border-top-color: var(--k-spinner-colour, currentColor);
+    border-radius: 50%;
+    animation: k-spin var(--k-spinner-time, 800ms) linear infinite;
+  }
+  @keyframes k-spin {
+    to {
+      transform: rotate(1turn);
+    }
+  }
+}

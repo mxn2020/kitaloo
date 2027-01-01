@@ -1,0 +1,11 @@
+@layer kitaloo.parts {
+  [data-k="menu-item"] > [data-k="icon"] {
+    color: var(--k-menu-icon, var(--k-soft));
+  }
+  [data-k="menu-item"][data-kind="danger"] > [data-k="icon"] {
+    color: inherit;
+  }
+  [data-k="menu-item"] > [data-k="kbd"] {
+    margin-inline-start: auto;
+  }
+}

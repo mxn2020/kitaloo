@@ -1,0 +1,38 @@
+@layer kitaloo.parts {
+  [data-k="rating"] {
+    display: inline-flex;
+    color: var(--k-rating-colour, var(--k-accent-edge));
+  }
+  [data-k="rating-star"] {
+    display: grid;
+    place-items: center;
+    min-width: max(2.25em, var(--k-touch));
+    min-height: max(2.25em, var(--k-touch));
+    padding: 0;
+    border: 0;
+    border-radius: var(--k-corner-small);
+    background: none;
+    color: inherit;
+    cursor: pointer;
+  }
+  /* All stars up to the chosen one, or up to the one under the mouse, are filled. */
+  [data-k="rating"]:not(:hover)
+    [data-k="rating-star"]:is([data-checked], :has(~ [data-checked]))
+    svg,
+  [data-k="rating-star"]:is(:hover, :has(~ :hover)) svg {
+    fill: var(--k-rating-fill, var(--k-accent));
+  }
+  [data-k="rating-shown"] {
+    position: relative;
+    display: inline-flex;
+  }
+  [data-k="rating-shown"] > span {
+    position: absolute;
+    inset-block: 0;
+    inset-inline-start: 0;
+    overflow: hidden;
+  }
+  [data-k="rating-shown"] > span svg {
+    fill: var(--k-rating-fill, var(--k-accent));
+  }
+}

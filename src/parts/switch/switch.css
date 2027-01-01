@@ -1,0 +1,40 @@
+@layer kitaloo.parts {
+  [data-k="switch"] {
+    --_h: var(--k-switch-height, 1.5em);
+    --_gap: 3px;
+    position: relative;
+    flex: none;
+    width: calc(var(--_h) * 1.75);
+    height: var(--_h);
+    padding: 0;
+    border: max(1.5px, var(--k-border)) solid var(--k-edge);
+    border-radius: var(--k-switch-corner, calc(var(--k-corner) * 3));
+    background: var(--k-fill-more);
+    transition:
+      background-color var(--k-fast) var(--k-curve),
+      border-color var(--k-fast) var(--k-curve);
+  }
+  [data-k="switch-knob"] {
+    position: absolute;
+    inset-block: var(--_gap);
+    inset-inline-start: var(--_gap);
+    display: block;
+    aspect-ratio: 1;
+    border-radius: max(0px, calc(var(--k-switch-corner, calc(var(--k-corner) * 3)) - var(--_gap)));
+    background: var(--k-switch-knob, var(--k-soft));
+    transition:
+      inset-inline-start var(--k-fast) var(--k-curve),
+      background-color var(--k-fast) var(--k-curve);
+  }
+  [data-k="switch"][data-checked] {
+    border-color: var(--k-accent-edge);
+    background: var(--k-accent);
+  }
+  [data-k="switch"][data-checked] [data-k="switch-knob"] {
+    inset-inline-start: calc(100% - var(--_h) + var(--_gap) + 2 * max(1.5px, var(--k-border)));
+    background: var(--k-on-accent);
+  }
+  [data-k="choice"][data-end] {
+    flex-direction: row-reverse;
+  }
+}

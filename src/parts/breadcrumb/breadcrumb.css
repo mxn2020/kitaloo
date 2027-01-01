@@ -1,0 +1,43 @@
+@layer kitaloo.parts {
+  [data-k="breadcrumb"] > ol {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0 0.35em;
+    margin: 0;
+    padding: 0;
+    color: var(--k-soft);
+    font-size: var(--k-text-small);
+    list-style: none;
+  }
+  [data-k="breadcrumb"] li {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.35em;
+    min-width: 0;
+    min-height: max(2em, calc(var(--k-touch) * 0.8));
+  }
+  [data-k="breadcrumb-place"] {
+    color: inherit;
+    overflow-wrap: anywhere;
+    text-decoration: none;
+  }
+  a[data-k="breadcrumb-place"]:hover {
+    color: var(--k-accent-ink);
+    text-decoration: underline;
+    text-underline-offset: 0.2em;
+  }
+  [data-k="breadcrumb-place"][aria-current] {
+    color: var(--k-ink);
+    font-weight: var(--k-weight-strong);
+  }
+  [data-k="breadcrumb"] button {
+    min-width: 2em;
+    min-height: 2em;
+    border: 0;
+    border-radius: var(--k-corner-small);
+    background: var(--k-fill-more);
+    color: var(--k-ink);
+    font: inherit;
+    cursor: pointer;
+  }
+}

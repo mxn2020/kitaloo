@@ -1,0 +1,145 @@
+@layer kitaloo.parts {
+  [data-k="button"] {
+    --_ground: var(--k-button-ground, var(--k-fill));
+    --_ground-over: var(--k-button-ground-over, var(--k-fill-more));
+    --_ink: var(--k-button-ink, var(--k-ink));
+    --_rim: var(--k-button-rim, transparent);
+    --_height: var(--k-button-height, var(--k-control));
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: var(--k-button-gap, calc(var(--k-unit) * 2));
+    min-height: max(var(--_height), var(--k-touch));
+    max-width: 100%;
+    margin: 0;
+    padding: calc(var(--k-unit) * 1) var(--k-button-pad, calc(var(--k-control-pad) * 1.15));
+    border: var(--k-button-border, var(--k-border)) solid var(--_rim);
+    border-radius: var(--k-button-corner, var(--k-corner));
+    background: var(--_ground);
+    color: var(--_ink);
+    font: inherit;
+    font-size: var(--k-button-text, var(--k-text));
+    font-weight: var(--k-button-weight, var(--k-weight-strong));
+    font-stretch: inherit;
+    line-height: 1.2;
+    letter-spacing: inherit;
+    text-align: center;
+    text-decoration: none;
+    cursor: pointer;
+    touch-action: manipulation;
+    user-select: none;
+    transition:
+      background-color var(--k-fast) var(--k-curve),
+      color var(--k-fast) var(--k-curve),
+      box-shadow var(--k-fast) var(--k-curve),
+      transform var(--k-fast) var(--k-curve);
+  }
+  [data-k="button"]:is(:hover, [data-popup-open]) {
+    background: var(--_ground-over);
+  }
+  [data-k="button"][data-size="small"] {
+    --_height: var(--k-button-height-small, var(--k-control-small));
+    font-size: var(--k-text-small);
+    padding-inline: calc(var(--k-control-pad) * 0.8);
+  }
+  [data-k="button"][data-size="big"] {
+    --_height: var(--k-button-height-big, var(--k-control-big));
+    font-size: var(--k-text-big);
+    padding-inline: calc(var(--k-control-pad) * 1.5);
+  }
+  [data-k="button"][data-wide] {
+    display: flex;
+    width: 100%;
+  }
+  [data-k="button"][data-kind="main"] {
+    --_ground: var(--k-button-main-ground, var(--k-accent));
+    --_ground-over: var(--k-button-main-ground-over, var(--k-accent-more));
+    --_ink: var(--k-button-main-ink, var(--k-on-accent));
+    --_rim: var(--k-button-main-rim, var(--k-accent));
+  }
+  [data-k="button"][data-kind="danger"] {
+    --_ground: var(--k-bad-tint);
+    --_ground-over: var(--k-bad);
+    --_ink: var(--k-bad-ink);
+    --_rim: var(--k-bad-ink);
+  }
+  [data-k="button"][data-kind="danger"]:hover {
+    --_ink: var(--k-on-bad);
+  }
+  [data-k="button"][data-kind="quiet"] {
+    --_ground: transparent;
+    --_ground-over: var(--k-fill-more);
+  }
+  /* line: only the rim; the main one is filled once the hand is on it. */
+  [data-k="button"][data-look="line"]:not([data-kind="quiet"]) {
+    --_ground: var(--k-paper);
+    --_rim: var(--k-edge);
+    border-style: var(--k-border-style);
+  }
+  [data-k="button"][data-look="line"][data-kind="main"] {
+    --_ground: var(--k-accent);
+    --_rim: var(--k-accent-edge);
+    border-style: solid;
+  }
+  [data-k="button"][data-look="line"][data-kind="danger"] {
+    --_rim: var(--k-bad-ink);
+  }
+  /* plate: a thick key with a lower edge. It goes down under the finger, and its place does not move. */
+  [data-k="button"][data-look="plate"]:not([data-kind="quiet"]) {
+    --_depth: var(--k-button-depth, 4px);
+    --_rim: var(--k-edge);
+    --_ground: var(--k-button-ground, var(--k-paper));
+    box-shadow: 0 var(--_depth) 0 var(--_rim);
+    margin-bottom: var(--_depth);
+  }
+  [data-k="button"][data-look="plate"][data-kind="main"] {
+    --_ground: var(--k-accent);
+  }
+  [data-k="button"][data-look="plate"][data-kind="danger"] {
+    --_rim: var(--k-bad-ink);
+  }
+  [data-k="button"][data-look="plate"]:not([data-kind="quiet"]):is(:active, [aria-pressed="true"]) {
+    transform: translateY(calc(var(--_depth) - 1px));
+    box-shadow: 0 1px 0 var(--_rim);
+  }
+  /* text: words with a line under them; only the main one keeps a strong rule. */
+  [data-k="button"][data-look="text"] {
+    --_ground: transparent;
+    --_ground-over: transparent;
+    --_ink: var(--k-ink);
+    border-color: transparent;
+    border-bottom: max(1px, var(--k-border)) solid var(--k-edge);
+    padding-inline: 2px;
+  }
+  [data-k="button"][data-look="text"][data-kind="main"] {
+    --_ink: var(--k-accent-ink);
+    border-bottom: 3px double var(--k-accent-ink);
+  }
+  [data-k="button"][data-look="text"][data-kind="danger"] {
+    --_ink: var(--k-bad-ink);
+    border-bottom-color: var(--k-bad-ink);
+  }
+  [data-k="button"][data-look="text"][data-kind="quiet"] {
+    border-bottom-color: transparent;
+  }
+  [data-k="button"][data-look="text"]:hover {
+    border-bottom-color: currentColor;
+  }
+  [data-k="button"]:is(:disabled, [aria-disabled="true"]) {
+    opacity: 0.55;
+    cursor: not-allowed;
+  }
+  [data-k="button"][data-busy] {
+    cursor: progress;
+  }
+  [data-k="button-icon"] {
+    display: inline-flex;
+    flex: none;
+    margin-inline: var(--k-button-icon-pull, -2px);
+  }
+  [data-k="button-label"] {
+    min-width: 0;
+    overflow-wrap: anywhere;
+    hyphens: auto;
+  }
+}

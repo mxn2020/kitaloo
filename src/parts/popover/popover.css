@@ -1,0 +1,13 @@
+@layer kitaloo.parts {
+  [data-k="popover"] {
+    --k-popup-height: 80vh;
+    width: max-content;
+    max-width: min(var(--k-popover-width, 21rem), 92vw);
+    padding: var(--k-popover-pad, calc(var(--k-unit) * 4));
+  }
+  [data-k="popover-title"] {
+    margin: 0 0 var(--k-gap-s);
+    font-size: var(--k-text);
+    font-weight: var(--k-weight-strong);
+  }
+}

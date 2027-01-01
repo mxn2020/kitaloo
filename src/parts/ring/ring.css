@@ -1,0 +1,23 @@
+@layer kitaloo.parts {
+  [data-k="ring"] {
+    position: relative;
+    display: inline-grid;
+    place-items: center;
+    flex: none;
+    font-size: var(--k-text-small);
+    font-weight: var(--k-weight-strong);
+    font-variant-numeric: tabular-nums;
+  }
+  [data-k="ring"] svg {
+    position: absolute;
+    inset: 0;
+    fill: none;
+    stroke: var(--k-ring-ground, color-mix(in srgb, var(--k-ink) 16%, var(--k-paper)));
+    stroke-width: var(--k-ring-width, 4);
+    rotate: -90deg;
+  }
+  [data-k="ring"] circle[data-on] {
+    stroke: var(--k-ring-colour, var(--k-accent-edge));
+    transition: stroke-dasharray var(--k-slow) var(--k-curve);
+  }
+}

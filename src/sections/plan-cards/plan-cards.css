@@ -1,0 +1,141 @@
+@layer kitaloo.sets {
+  [data-k="plans"] {
+    container-type: inline-size;
+    display: grid;
+    gap: var(--k-gap-l);
+    min-width: 0;
+  }
+  [data-k="plans-top"] {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: var(--k-gap);
+    color: var(--k-soft);
+    font-size: var(--k-text-small);
+  }
+  /* One sheet with columns, not a row of equal boxes: the advised one is taller and filled. */
+  [data-k="plans-row"] {
+    display: grid;
+    gap: var(--k-plans-gap, var(--k-gap));
+  }
+  [data-k="plan"] {
+    display: flex;
+    flex-direction: column;
+    gap: var(--k-gap);
+    min-width: 0;
+    padding: var(--k-plan-pad, var(--k-gap-l));
+    border: max(1px, var(--k-border)) var(--k-border-style) var(--k-plan-rim, var(--k-line));
+    border-radius: var(--k-plan-corner, var(--k-corner-box));
+  }
+  [data-k="plan"][data-advised] {
+    border-color: var(--k-plan-advised-rim, var(--k-ink));
+    border-style: solid;
+    background: var(--k-plan-advised-ground, var(--k-paper));
+    box-shadow: var(--k-shadow-card);
+  }
+  [data-k="plan-head"] {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--k-gap-s);
+    min-height: 2em;
+  }
+  [data-k="plan-name"] {
+    margin: 0;
+    font-family: var(--k-font-head);
+    font-size: var(--k-h3);
+    font-weight: var(--k-head-weight);
+    font-stretch: var(--k-head-width);
+    letter-spacing: var(--k-head-track);
+    line-height: 1.15;
+  }
+  [data-k="plan-lead"] {
+    margin: 0;
+    color: var(--k-soft);
+    text-wrap: pretty;
+  }
+  [data-k="plan-price"] {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    gap: 0 0.4em;
+    margin: 0;
+    color: var(--k-soft);
+  }
+  [data-k="plan-price"] > strong {
+    color: var(--k-ink);
+    font-family: var(--k-font-head);
+    font-size: var(--k-plan-price-text, var(--k-h2));
+    font-weight: var(--k-head-weight);
+    font-stretch: var(--k-head-width);
+    font-variant-numeric: tabular-nums;
+    letter-spacing: var(--k-head-track);
+    line-height: 1.1;
+  }
+  [data-k="plan-price"] > small {
+    flex: 1 0 100%;
+    color: var(--k-good-ink);
+    font-size: var(--k-text-small);
+    font-weight: var(--k-weight-strong);
+  }
+  [data-k="plan-points"] {
+    display: grid;
+    flex: 1;
+    align-content: start;
+    gap: var(--k-gap-s);
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+  [data-k="plan-points"] > li {
+    display: flex;
+    gap: 0.5em;
+    line-height: 1.4;
+  }
+  [data-k="plan-points"] span {
+    min-width: 0;
+    overflow-wrap: anywhere;
+    hyphens: auto;
+  }
+  [data-k="plan-points"] svg {
+    margin-top: 0.08em;
+    color: var(--k-good-ink);
+  }
+  [data-k="plans-compare"] > summary {
+    min-height: max(2em, var(--k-touch));
+    font-weight: var(--k-weight-strong);
+    cursor: pointer;
+  }
+  [data-k="plans-compare"] > div {
+    overflow-x: auto;
+  }
+  [data-k="plans-compare"] table {
+    width: 100%;
+    border-collapse: collapse;
+  }
+  [data-k="plans-compare"] :is(th, td) {
+    padding: var(--k-gap-s);
+    border-bottom: 1px solid var(--k-line);
+    text-align: start;
+  }
+  [data-k="plans-compare"] tbody th {
+    padding-inline-start: 0;
+    font-weight: var(--k-weight);
+    hyphens: auto;
+  }
+  @container (min-width: 44rem) {
+    [data-k="plans-row"] {
+      grid-template-columns: repeat(auto-fit, minmax(13rem, 1fr));
+      align-items: center;
+    }
+    [data-k="plan"] {
+      align-self: stretch;
+      margin-block: var(--k-gap);
+    }
+    [data-k="plan"][data-advised] {
+      margin-block: 0;
+      padding-block: calc(var(--k-plan-pad, var(--k-gap-l)) + var(--k-gap));
+    }
+  }
+}

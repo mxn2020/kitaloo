@@ -1,0 +1,17 @@
+@layer kitaloo.parts {
+  [data-k="combobox-button"] {
+    display: grid;
+    place-items: center;
+    width: max(1.75rem, calc(var(--k-touch) * 0.8));
+    height: calc(max(var(--k-control), var(--k-touch)) - 6px);
+    padding: 0;
+    border: 0;
+    border-radius: var(--k-corner-small);
+    background: none;
+    color: var(--k-soft);
+    cursor: pointer;
+  }
+  [data-k="combobox-button"]:hover {
+    color: var(--k-ink);
+  }
+}

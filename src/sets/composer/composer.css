@@ -1,0 +1,87 @@
+@layer kitaloo.sets {
+  [data-k="composer"] {
+    position: relative;
+    display: grid;
+    gap: var(--k-gap-s);
+    min-width: 0;
+    margin: 0;
+    padding: calc(var(--k-unit) * 1.5);
+    border: max(1px, var(--k-border)) var(--k-border-style) var(--k-composer-rim, var(--k-edge));
+    border-radius: min(var(--k-composer-corner, var(--k-corner-box)), 30px);
+    background: var(--k-composer-ground, var(--k-paper));
+  }
+  [data-k="composer"]:focus-within {
+    border-color: var(--k-accent-ink);
+  }
+  [data-k="composer-row"] {
+    display: flex;
+    align-items: flex-end;
+    gap: var(--k-unit);
+  }
+  [data-k="composer-input"] {
+    flex: 1;
+    min-width: 0;
+    min-height: max(var(--k-control), var(--k-touch));
+    max-height: 40dvh;
+    margin: 0;
+    padding: calc((max(var(--k-control), var(--k-touch)) - 1.4em) / 2) calc(var(--k-unit) * 2);
+    border: 0;
+    outline: 0;
+    background: none;
+    color: var(--k-ink);
+    font: inherit;
+    font-size: max(16px, var(--k-text));
+    line-height: 1.4;
+    resize: none;
+    field-sizing: content;
+  }
+  [data-k="composer-input"]:focus-visible {
+    outline: 0;
+  }
+  [data-k="composer-input"]::placeholder {
+    color: var(--k-soft);
+    opacity: 1;
+  }
+  [data-k="composer-list"] {
+    position: absolute;
+    z-index: 5;
+    inset-block-end: calc(100% + 6px);
+    inset-inline: 0;
+    max-width: 24rem;
+  }
+  [data-k="composer-files"] {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--k-gap-s);
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+  [data-k="composer-file"] {
+    display: flex;
+    align-items: center;
+    gap: var(--k-gap-s);
+    max-width: 100%;
+    padding-inline-start: var(--k-gap-s);
+    border-radius: min(var(--k-corner), 16px);
+    background: var(--k-fill);
+    font-size: var(--k-text-small);
+  }
+  [data-k="composer-file"] > span {
+    min-width: 0;
+    max-width: 14rem;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+  [data-k="composer-file"] > small {
+    color: var(--k-soft);
+  }
+  [data-k="composer-fault"] {
+    margin: 0;
+    padding-inline: calc(var(--k-unit) * 2);
+    color: var(--k-bad-ink);
+    font-size: var(--k-text-small);
+    font-weight: var(--k-weight-strong);
+  }
+}

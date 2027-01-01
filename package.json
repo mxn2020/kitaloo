@@ -1,0 +1,57 @@
+{
+  "name": "kitaloo",
+  "version": "0.1.0",
+  "private": true,
+  "description": "React parts, sets and screens with one theme engine: one kit, any look.",
+  "license": "MIT",
+  "type": "module",
+  "sideEffects": [
+    "**/*.css",
+    "./src/entry/*.ts",
+    "./dist/lib/entry/*.js"
+  ],
+  "engines": {
+    "node": ">=22"
+  },
+  "scripts": {
+    "dev": "vite --port 5350 --strictPort",
+    "make": "tsx scripts/make-entries.ts && tsx scripts/make-base.ts && tsx scripts/make-docs.ts",
+    "build": "npm run make && tsc --noEmit && vite build",
+    "build:lib": "npm run make && tsx scripts/build-lib.ts",
+    "typecheck": "tsc --noEmit",
+    "check": "tsx scripts/check-rules.ts && tsx scripts/check-contrast.ts && tsx scripts/check-sizes.ts",
+    "format": "prettier --write .",
+    "preview": "wrangler dev --port 5351"
+  },
+  "peerDependencies": {
+    "react": "^19.0.0",
+    "react-dom": "^19.0.0"
+  },
+  "dependencies": {
+    "@base-ui/react": "^1.10.0"
+  },
+  "devDependencies": {
+    "@cloudflare/workers-types": "^5.20261229.1",
+    "@fontsource-variable/archivo": "^6.0.3",
+    "@fontsource-variable/figtree": "^6.0.1",
+    "@fontsource-variable/gabarito": "^6.0.1",
+    "@fontsource-variable/instrument-sans": "^6.0.1",
+    "@fontsource-variable/literata": "^6.0.4",
+    "@fontsource-variable/martian-mono": "^6.0.4",
+    "@fontsource-variable/newsreader": "^6.0.3",
+    "@fontsource-variable/schibsted-grotesk": "^6.0.2",
+    "@fontsource/zilla-slab": "^6.0.0",
+    "@types/node": "^22.20.8",
+    "@types/react": "^19.3.4",
+    "@types/react-dom": "^19.3.0",
+    "@vitejs/plugin-react": "^6.4.0",
+    "esbuild": "^0.28.2",
+    "prettier": "^3.10.3",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1",
+    "tsx": "^4.23.18",
+    "typescript": "5.9",
+    "vite": "^8.4.6",
+    "wrangler": "^4.177.0"
+  }
+}

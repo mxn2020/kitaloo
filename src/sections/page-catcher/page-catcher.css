@@ -1,0 +1,20 @@
+@layer kitaloo.sets {
+  [data-k="page-broken-ways"] {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--k-gap-s);
+    margin-top: var(--k-gap-s);
+  }
+  [data-k="page-broken-details"] {
+    margin-top: var(--k-gap);
+    font-size: var(--k-text-small);
+  }
+  [data-k="page-broken-details"] summary {
+    min-height: var(--k-touch);
+    cursor: pointer;
+  }
+  [data-k="page-broken-details"] code {
+    font-family: var(--k-font-mono);
+    overflow-wrap: anywhere;
+  }
+}

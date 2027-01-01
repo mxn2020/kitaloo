@@ -1,0 +1,16 @@
+@layer kitaloo.parts {
+  [data-k="tooltip"] {
+    max-width: min(18rem, 90vw);
+    padding: calc(var(--k-unit) * 1.25) calc(var(--k-unit) * 2.25);
+    border-radius: min(var(--k-tooltip-corner, var(--k-corner-small)), 12px);
+    background: var(--k-tooltip-ground, var(--k-ink));
+    color: var(--k-tooltip-ink, var(--k-paper));
+    font-family: var(--k-font);
+    font-size: var(--k-text-small);
+    line-height: 1.35;
+    transition: opacity var(--k-fast) var(--k-curve);
+  }
+  [data-k="tooltip"]:is([data-starting-style], [data-ending-style]) {
+    opacity: 0;
+  }
+}

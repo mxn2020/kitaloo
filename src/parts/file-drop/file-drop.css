@@ -1,0 +1,52 @@
+@layer kitaloo.parts {
+  [data-k="file-drop"] {
+    border: max(1.5px, var(--k-border)) dashed var(--k-edge);
+    border-radius: min(var(--k-file-drop-corner, var(--k-corner-box)), 30px);
+    background: var(--k-file-drop-ground, var(--k-fill));
+    transition: background-color var(--k-fast) var(--k-curve);
+  }
+  [data-k="file-drop"]:is([data-over], :hover) {
+    border-color: var(--k-accent-ink);
+    background: var(--k-tint);
+  }
+  [data-k="file-drop-button"] {
+    display: grid;
+    justify-items: center;
+    gap: var(--k-gap-s);
+    width: 100%;
+    padding: var(--k-gap-l);
+    border: 0;
+    border-radius: inherit;
+    background: none;
+    color: var(--k-ink);
+    font: inherit;
+    cursor: pointer;
+  }
+  [data-k="file-drop-button"] > * {
+    pointer-events: none;
+  }
+  [data-k="file-list"] {
+    display: grid;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+  [data-k="file"] {
+    display: flex;
+    align-items: center;
+    gap: var(--k-gap-s);
+    min-width: 0;
+    border-bottom: 1px solid var(--k-line);
+  }
+  [data-k="file"] > span {
+    flex: 1;
+    min-width: 0;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+  [data-k="file"] > small {
+    color: var(--k-soft);
+    font-variant-numeric: tabular-nums;
+  }
+}

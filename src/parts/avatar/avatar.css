@@ -1,0 +1,43 @@
+@layer kitaloo.parts {
+  [data-k="avatar"] {
+    position: relative;
+    display: inline-grid;
+    flex: none;
+    place-items: center;
+    width: var(--_size);
+    height: var(--_size);
+    border-radius: var(--k-avatar-corner, max(30%, min(50%, calc(var(--k-corner) * 2))));
+    /* Lightness and colourfulness are fixed, so the letters are readable in every hue. */
+    background: light-dark(oklch(0.88 0.07 var(--_hue)), oklch(0.42 0.08 var(--_hue)));
+    color: light-dark(oklch(0.32 0.09 var(--_hue)), oklch(0.95 0.03 var(--_hue)));
+    font-size: calc(var(--_size) * 0.4);
+    font-weight: var(--k-weight-strong);
+    letter-spacing: 0;
+    line-height: 1;
+    vertical-align: middle;
+  }
+  [data-k="avatar"] > img {
+    width: 100%;
+    height: 100%;
+    border-radius: inherit;
+    object-fit: cover;
+  }
+  [data-k="avatar-mark"] {
+    position: absolute;
+    inset-block-end: -2px;
+    inset-inline-end: -2px;
+  }
+  [data-k="avatar-stack"] {
+    display: inline-flex;
+  }
+  [data-k="avatar-stack"] > [data-k="avatar"] {
+    box-shadow: 0 0 0 2px var(--k-avatar-gap-colour, var(--k-paper));
+  }
+  [data-k="avatar-stack"] > [data-k="avatar"] + [data-k="avatar"] {
+    margin-inline-start: -0.55rem;
+  }
+  [data-k="avatar"][data-rest] {
+    background: var(--k-fill-more);
+    color: var(--k-ink);
+  }
+}

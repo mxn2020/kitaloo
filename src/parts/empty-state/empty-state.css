@@ -1,0 +1,31 @@
+@layer kitaloo.parts {
+  [data-k="empty-state"] {
+    display: grid;
+    justify-items: var(--k-empty-state-align, start);
+    gap: var(--k-gap-s);
+    padding: var(--k-empty-state-pad, var(--k-gap-xl) var(--k-gap-l));
+  }
+  [data-k="empty-picture"] {
+    color: var(--k-accent-ink);
+    font-size: 2rem;
+  }
+  [data-k="empty-title"] {
+    margin: 0;
+    font-family: var(--k-font-head);
+    font-size: var(--k-h3);
+    font-weight: var(--k-head-weight);
+    font-stretch: var(--k-head-width);
+    letter-spacing: var(--k-head-track);
+    line-height: 1.2;
+    overflow-wrap: anywhere;
+    hyphens: auto;
+  }
+  [data-k="empty-text"] {
+    max-width: 34rem;
+    color: var(--k-soft);
+    text-wrap: pretty;
+  }
+  [data-k="empty-state"] > [data-k="button"] {
+    margin-top: var(--k-gap-s);
+  }
+}

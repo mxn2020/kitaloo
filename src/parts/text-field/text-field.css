@@ -1,0 +1,7 @@
+@layer kitaloo.parts {
+  [data-k="field-input"][type="email"],
+  [data-k="field-input"][type="url"] {
+    direction: ltr;
+    text-align: inherit;
+  }
+}

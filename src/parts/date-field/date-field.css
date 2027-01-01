@@ -1,0 +1,83 @@
+@layer kitaloo.parts {
+  [data-k="calendar"] {
+    display: grid;
+    justify-items: center;
+    gap: var(--k-gap-s);
+    padding: var(--k-unit);
+  }
+  [data-k="date-popup"] {
+    --k-popup-height: 32rem;
+  }
+  [data-k="date-popup"] > p {
+    margin: 0;
+  }
+  [data-k="calendar-head"] {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    width: 100%;
+  }
+  [data-k="calendar-grid"] {
+    border-collapse: collapse;
+    font-variant-numeric: tabular-nums;
+  }
+  [data-k="calendar-grid"] th {
+    padding: 0 0 var(--k-unit);
+    color: var(--k-soft);
+    font-size: var(--k-text-tiny);
+    font-weight: var(--k-weight-strong);
+  }
+  [data-k="calendar-grid"] td {
+    padding: 1px 0;
+  }
+  [data-k="calendar-grid"] td[data-between] {
+    background: var(--k-tint);
+  }
+  [data-k="calendar-day"] {
+    position: relative;
+    display: grid;
+    place-items: center;
+    width: max(var(--k-calendar-day, 2.4rem), calc(var(--k-touch) * 0.98));
+    height: max(var(--k-calendar-day, 2.4rem), calc(var(--k-touch) * 0.9));
+    padding: 0;
+    border: 0;
+    border-radius: min(var(--k-calendar-day-corner, var(--k-corner)), 50%);
+    background: none;
+    color: inherit;
+    font: inherit;
+    font-size: var(--k-text-small);
+    cursor: pointer;
+  }
+  [data-k="calendar-day"]:hover:not(:disabled) {
+    background: var(--k-fill-more);
+  }
+  [data-k="calendar-day"][data-outside] {
+    color: var(--k-soft);
+  }
+  [data-k="calendar-day"][aria-current]::after {
+    content: "";
+    position: absolute;
+    inset-block-end: 4px;
+    width: 1rem;
+    height: 2px;
+    background: currentColor;
+  }
+  [data-k="calendar-day"][aria-pressed="true"] {
+    background: var(--k-accent);
+    color: var(--k-on-accent);
+    font-weight: var(--k-weight-strong);
+    box-shadow: 0 0 0 1px var(--k-accent-edge) inset;
+  }
+  [data-k="calendar-day"]:disabled {
+    opacity: 0.4;
+    text-decoration: line-through;
+    cursor: default;
+  }
+  [data-k="date-range-text"] {
+    flex: 1;
+    min-width: 0;
+  }
+  [data-k="date-range-text"][data-empty] {
+    color: var(--k-soft);
+  }
+}

@@ -1,0 +1,17 @@
+@layer kitaloo.parts {
+  [data-k="link"] {
+    color: var(--k-link-ink, var(--k-accent-ink));
+    text-decoration: underline;
+    text-decoration-thickness: max(1px, 0.07em);
+    text-underline-offset: 0.2em;
+    overflow-wrap: anywhere;
+    cursor: pointer;
+  }
+  [data-k="link"]:hover {
+    color: var(--k-ink);
+    text-decoration-thickness: 2px;
+  }
+  [data-k="link"][data-kind="quiet"]:not(:hover) {
+    text-decoration-color: transparent;
+  }
+}
