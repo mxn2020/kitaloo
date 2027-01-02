@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { type MouseEvent, useState } from "react";
 import { trouble } from "../../core/save";
 import { IconPencil } from "../../parts/icon/icons";
 import { enDesk } from "../../words/en/desk";
@@ -62,3 +62,17 @@ export function EditCell<Row>({ row, column, name, language }: EditCellProps<Row
     </span>
   );
 }
+
+/**
+ * A press anywhere in a row does what its first cell does. Not on something in it that acts by itself, and not at the
+ * end of marking text. The focus goes along, so that it finds its way back to the row.
+ */
+export const openRow = ({ target, currentTarget }: MouseEvent<HTMLElement>): void => {
+  const near = (target as Element).closest(
+    "tr, a, button, input, select, textarea, label, [tabindex], [data-slim]",
+  );
+  if (near !== currentTarget || getSelection()?.toString()) return;
+  const button = currentTarget.querySelector<HTMLElement>('[data-k="table-open"]');
+  button?.focus({ preventScroll: true });
+  button?.click();
+};

@@ -18,7 +18,9 @@ export function writeEnds(
   language: string,
   say: Say<keyof typeof enDesk>,
 ): string {
-  const [from, to] = endsOf(value).map((one) => one?.toLocaleString(language, format));
+  // "50 €", not "50,00 €": the place is narrow.
+  const short = { ...format, trailingZeroDisplay: "stripIfInteger" } as Intl.NumberFormatOptions;
+  const [from, to] = endsOf(value).map((one) => one?.toLocaleString(language, short));
   if (from && to) return `${from} – ${to}`;
   return from ? `${say("filter.from")} ${from}` : to ? `${say("filter.to")} ${to}` : "";
 }

@@ -48,7 +48,11 @@ export function NumberField(props: NumberFieldProps) {
         required={props.isRequired}
         disabled={props.isDisabled}
       >
-        <Base.Group {...bit("field-box", pieces?.box)} data-look={look} data-number="">
+        <Base.Group
+          {...bit("field-box", pieces?.box)}
+          data-look={look}
+          data-number={props.format ? "long" : ""}
+        >
           <Base.Decrement {...bit("number-step", pieces?.less)} aria-label={say("decrease")}>
             <IconMinus />
           </Base.Decrement>

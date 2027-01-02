@@ -31,6 +31,8 @@ Better
 - `Timeline hasTime` writes the time behind the day
 - Arrows in the calendar also walk over closed days, and a screen reader says that they are closed
 - Lists and tables in a tight `Card` begin where its title begins
+- An amount of money in a narrow `NumberField` is shown in full; the two buttons make room for it
+- A message comes from above while a sheet is open, so that it does not cover the buttons at its foot
 - Words of parts that you do not use are no longer loaded with those you do
 
 Mended

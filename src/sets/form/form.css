@@ -58,6 +58,12 @@
       clip-path: inset(50%);
     }
   }
+  /* With letters twice as big it would take half the screen. */
+  @container (max-width: 15rem) {
+    [data-k="form-foot"][data-sticky] {
+      position: static;
+    }
+  }
   [data-k="form-state"][data-wrong] {
     color: var(--k-bad-ink);
     font-weight: var(--k-weight-strong);

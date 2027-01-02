@@ -48,6 +48,7 @@
     min-width: 0;
   }
   [data-k="hours-span"] > [data-k="field"] {
+    --k-field-pad: min(var(--k-control-pad), 0.75rem);
     flex: 0 1 var(--k-hours-field, 9.25rem);
   }
   [data-k="hours-closed"] {

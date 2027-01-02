@@ -9,6 +9,15 @@
     text-align: center;
     font-variant-numeric: var(--k-numbers, tabular-nums);
   }
+  /* An amount of money has to be read in full: where it is narrow it needs the room of the two buttons. */
+  [data-k="field-box"][data-number="long"] {
+    container-type: inline-size;
+  }
+  @container (max-width: 11rem) {
+    [data-number="long"] > [data-k="number-step"][data-k] {
+      display: none;
+    }
+  }
   [data-k="number-step"] {
     display: grid;
     flex: none;

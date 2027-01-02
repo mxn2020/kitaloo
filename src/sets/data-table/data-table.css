@@ -115,20 +115,8 @@
     text-align: inherit;
     cursor: pointer;
   }
-  /* The whole row opens; what can be pressed by itself lies above. */
   [data-k="table-row"]:has([data-k="table-open"]) {
-    position: relative;
     cursor: pointer;
-  }
-  [data-k="table-open"]::after {
-    content: "";
-    position: absolute;
-    inset: 0;
-  }
-  [data-k="table-cell"] :is(a, input, label, button:not([data-k="table-open"])),
-  [data-k="table"] td[data-slim] > * {
-    position: relative;
-    z-index: 1;
   }
   [data-k="table-open"]:hover {
     color: var(--k-accent-ink);

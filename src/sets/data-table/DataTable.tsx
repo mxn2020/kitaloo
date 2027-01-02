@@ -20,7 +20,7 @@ import { Skeleton } from "../../parts/skeleton/Skeleton";
 import type { PartLooks } from "../../theme/types";
 import { enDesk } from "../../words/en/desk";
 import { useWords } from "../../words/useWords";
-import { EditCell } from "./Cell";
+import { EditCell, openRow } from "./Cell";
 import { type Column, download, type Sorting, sortRows, toCsv, writeCell } from "./columns";
 
 export interface DataTableProps<Row> {
@@ -235,6 +235,7 @@ export function DataTable<Row>(props: DataTableProps<Row>) {
                     key={id}
                     k="table-row"
                     data-on={picked.has(id) || undefined}
+                    onClick={onOpen && openRow}
                     piece={pieces?.row}
                   >
                     {bulk && (
