@@ -14,13 +14,14 @@
     border-top: max(1px, var(--k-border)) var(--k-border-style) var(--k-line);
   }
   [data-k="account-about"] {
+    container-type: inline-size;
     min-width: 0;
   }
   [data-k="account-about"] h2 {
     margin: 0;
     font: inherit;
     font-weight: var(--k-weight-strong);
-    overflow-wrap: anywhere;
+    overflow-wrap: break-word;
     hyphens: auto;
   }
   [data-k="account-about"] p {

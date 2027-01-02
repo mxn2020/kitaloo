@@ -22,6 +22,12 @@ export const en = {
   "home.screen.lead":
     "A bicycle workshop, built from the kit. It works: sort, search, choose rows.",
   "home.screen.all": "See it in all eight looks",
+  "example.title": "A whole small app",
+  "example.lead":
+    "Start page, sign-in, a list with filters, settings, and what is shown when something is empty or broken. Only the picture on the board has CSS of its own.",
+  "example.open": "Open the example",
+  "example.back": "Back to Kitaloo",
+  "example.source": "Source of this app",
   "home.ways": "Four ways to change the look",
   "home.ways.lead":
     "From one value to every line. Most apps need the first and a little of the second.",
@@ -112,6 +118,7 @@ export const en = {
   "edit.tabs": "Tabs",
   "edit.card": "Cards",
   "edit.table": "Tables",
+  "edit.list": "Lists",
   "edit.head": "Page head",
   "edit.take": "Take it with you",
   "edit.ts": "Theme file",

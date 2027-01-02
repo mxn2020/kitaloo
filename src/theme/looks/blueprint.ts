@@ -33,6 +33,7 @@ export const blueprint: Theme = {
     tabs: "folder",
     card: "box",
     table: "grid",
+    list: "lines",
     badge: "line",
     frame: "side",
     head: "plain",

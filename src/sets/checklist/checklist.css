@@ -13,20 +13,24 @@
   }
   [data-k="checklist-head"] {
     display: flex;
+    flex-wrap: wrap;
     align-items: center;
     justify-content: space-between;
     gap: var(--k-gap);
   }
+  /* The longest word keeps its line; with very large letters the button goes below. */
   [data-k="checklist-head"] > :is(h2, h3) {
-    min-width: 0;
+    flex: 1 1 0;
+    min-width: min-content;
+    max-width: 100%;
     margin: 0;
     font-family: var(--k-font-head);
-    font-size: var(--k-h3);
+    font-size: min(var(--k-h3), var(--k-fit, 99rem));
     font-weight: var(--k-head-weight);
     font-stretch: var(--k-head-width);
     letter-spacing: var(--k-head-track);
     line-height: 1.2;
-    overflow-wrap: anywhere;
+    overflow-wrap: break-word;
     hyphens: auto;
   }
   /* The title says it already; for screen readers the bar keeps its name. */

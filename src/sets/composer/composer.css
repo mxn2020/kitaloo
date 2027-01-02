@@ -13,13 +13,19 @@
   [data-k="composer"]:focus-within {
     border-color: var(--k-accent-ink);
   }
+  [data-k="composer"]:has([data-k="composer-input"]:focus-visible) {
+    outline: 2px solid var(--k-accent-ink);
+    outline-offset: 1px;
+  }
   [data-k="composer-row"] {
     display: flex;
+    flex-wrap: wrap;
     align-items: flex-end;
+    justify-content: flex-end;
     gap: var(--k-unit);
   }
   [data-k="composer-input"] {
-    flex: 1;
+    flex: 1 1 min(100%, 8rem);
     min-width: 0;
     min-height: max(var(--k-control), var(--k-touch));
     max-height: 40dvh;

@@ -124,6 +124,11 @@ write("parts.json", json(index));
 // The website shows this list before anything is fetched.
 mkdirSync(join(root, "site/made"), { recursive: true });
 writeFileSync(join(root, "site/made/parts.json"), json(index));
+// And this one comes with the first script of every page, so it is as short as it can be.
+writeFileSync(
+  join(root, "site/made/names.json"),
+  JSON.stringify(index.map(({ name, level, size }) => [name, level, size.js, size.css])),
+);
 
 const LEVEL = { parts: "Parts", sets: "Sets", sections: "Sections", screens: "Screens" } as const;
 const first = (text: string) => /^.*?[.:](?=\s|$)/.exec(text)?.[0].replace(/:$/, ".") ?? text;

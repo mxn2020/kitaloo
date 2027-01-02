@@ -1,5 +1,6 @@
 import { type FormEvent, useRef, useState, useSyncExternalStore } from "react";
 import type { Pieces } from "../../core/Bit";
+import { fit } from "../../core/fit";
 import { useFirst } from "../../core/place";
 import { trouble } from "../../core/save";
 import { enParts } from "../../words/en/parts";
@@ -85,7 +86,7 @@ function Question({ kind, options, answer, isOpen, piece }: QuestionProps) {
     >
       <form noValidate data-k="question-form" onSubmit={(event) => void go(event)}>
         <header data-k="dialog-head">
-          <h2 data-k="dialog-title" id="k-question-title">
+          <h2 data-k="dialog-title" id="k-question-title" style={fit(title)}>
             {title}
           </h2>
         </header>

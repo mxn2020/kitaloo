@@ -1,5 +1,5 @@
 import { DirectionProvider } from "@base-ui/react/direction-provider";
-import { type CSSProperties, type ReactNode, useMemo, useState } from "react";
+import { type CSSProperties, type MouseEvent, type ReactNode, useMemo, useState } from "react";
 import { makeVars } from "../theme/make";
 import type { Mode, PartLooks, Theme } from "../theme/types";
 import { join } from "./Bit";
@@ -19,16 +19,32 @@ export interface KitProps {
   direction?: "ltr" | "rtl";
   /** Changes only the drawings of some parts. */
   looks?: PartLooks;
+  /**
+   * For routers: gets the address of every link inside that leads to a page of your own site, also of links that the
+   * parts write themselves. New tabs, downloads and other sites stay the browser's business.
+   */
+  onGo?: (href: string) => void;
   className?: string;
   style?: CSSProperties;
   children?: ReactNode;
+}
+function goInside(event: MouseEvent<HTMLElement>, onGo: (href: string) => void): void {
+  if (event.defaultPrevented || event.button !== 0) return;
+  if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+  const link = event.target instanceof Element ? event.target.closest("a") : null;
+  const href = link?.getAttribute("href");
+  if (!link || !href || link.hasAttribute("download") || /^(?!_self$)./.test(link.target)) return;
+  // "#prices" is a place on this page; "#/prices" is a page of a router that lives behind the sign.
+  if (/^#(?!\/)/.test(href) || link.origin !== location.origin) return;
+  event.preventDefault();
+  onGo(href);
 }
 /**
  * Gives a look, words and a language to everything inside. Kits may lie in each other: a dark corner on a light page, or
  * eight looks side by side. Parts also work without any Kit.
  *
  * @example
- * <Kit theme={myTheme} words={de} language="de"><App /></Kit>
+ * <Kit theme={myTheme} words={de} language="de" onGo={navigate}><App /></Kit>
  */
 export function Kit({
   theme,
@@ -37,6 +53,7 @@ export function Kit({
   language: given,
   direction,
   looks,
+  onGo,
   className,
   style,
   children,
@@ -61,6 +78,7 @@ export function Kit({
       data-mode={mode}
       lang={language}
       dir={direction}
+      onClick={onGo && ((event) => goInside(event, onGo))}
       className={join(className)}
       style={{ ...vars, ...style } as CSSProperties}
     >

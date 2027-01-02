@@ -1,5 +1,6 @@
-import { type ReactElement, type ReactNode, useId } from "react";
+import { type ReactElement, type ReactNode, useId, useSyncExternalStore } from "react";
 import { Bit, type Pieces } from "../../core/Bit";
+import { fit } from "../../core/fit";
 import { enParts } from "../../words/en/parts";
 import { useWords } from "../../words/useWords";
 import { useTrigger } from "../dialog/useTrigger";
@@ -13,14 +14,24 @@ export interface SheetProps {
   isOpen?: boolean;
   onOpenChange?: (isOpen: boolean) => void;
   title: ReactNode;
-  /** start and end are the sides in reading direction; bottom is for phones. */
-  side?: "start" | "end" | "bottom";
+  /** start and end are the sides in reading direction; auto: from the end, and from below on a phone. */
+  side?: "start" | "end" | "bottom" | "auto";
   children: ReactNode;
   actions?: ReactNode;
   /** The page behind stays usable: for a list of filters or an inspector. */
   isBeside?: boolean;
   pieces?: Pieces<"popup" | "title" | "body" | "actions">;
 }
+const phone = {
+  ask: () => window.matchMedia("(max-width: 40rem)"),
+  on(tell: () => void) {
+    const asked = phone.ask();
+    asked.addEventListener("change", tell);
+    return () => asked.removeEventListener("change", tell);
+  },
+  now: () => phone.ask().matches,
+};
+const useIsPhone = () => useSyncExternalStore(phone.on, phone.now, () => false);
 /**
  * A sheet that comes in from an edge: details of a row, filters, a menu on phones. It can be swept away with a finger.
  *
@@ -28,8 +39,10 @@ export interface SheetProps {
  * <Sheet trigger={<Button>Filters</Button>} title="Filters" side="end"><FilterForm /></Sheet>
  */
 export function Sheet(props: SheetProps) {
-  const { title, side = "end", children, actions, isBeside, pieces } = props;
+  const { title, children, actions, isBeside, pieces } = props;
   const say = useWords(enParts);
+  const isPhone = useIsPhone();
+  const side = props.side === "auto" ? (isPhone ? "bottom" : "end") : (props.side ?? "end");
   const id = useId();
   const { isOpen, change, button, opener } = useTrigger(props);
   const leave = () => change(false);
@@ -48,7 +61,7 @@ export function Sheet(props: SheetProps) {
       >
         {side === "bottom" && <span data-k="sheet-handle" aria-hidden="true" />}
         <header data-k="sheet-head">
-          <Bit as="h2" k="sheet-title" id={id} piece={pieces?.title}>
+          <Bit as="h2" k="sheet-title" id={id} style={fit(title)} piece={pieces?.title}>
             {title}
           </Bit>
           <IconButton label={say("close")} look="solid" onClick={leave}>

@@ -184,4 +184,11 @@
     gap: 2px;
     margin-bottom: var(--k-gap-l);
   }
+
+  /* Short messages stand above the bar for thumbs, not on it. */
+  @media (max-width: 54rem) {
+    :root:has([data-k="frame-phone"]) {
+      --k-toaster-gap: calc(5rem + env(safe-area-inset-bottom));
+    }
+  }
 }

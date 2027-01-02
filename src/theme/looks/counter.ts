@@ -28,6 +28,7 @@ export const counter: Theme = {
     tabs: "box",
     card: "box",
     table: "cards",
+    list: "cards",
     badge: "solid",
     frame: "top",
     head: "band",

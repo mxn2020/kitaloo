@@ -18,6 +18,7 @@
   /* One sheet with columns, not a row of equal boxes: the advised one is taller and filled. */
   [data-k="plans-row"] {
     display: grid;
+    grid-template-columns: minmax(0, 1fr);
     gap: var(--k-plans-gap, var(--k-gap));
   }
   [data-k="plan"] {
@@ -46,7 +47,7 @@
   [data-k="plan-name"] {
     margin: 0;
     font-family: var(--k-font-head);
-    font-size: var(--k-h3);
+    font-size: min(var(--k-h3), var(--k-fit, 99rem));
     font-weight: var(--k-head-weight);
     font-stretch: var(--k-head-width);
     letter-spacing: var(--k-head-track);
@@ -68,7 +69,7 @@
   [data-k="plan-price"] > strong {
     color: var(--k-ink);
     font-family: var(--k-font-head);
-    font-size: var(--k-plan-price-text, var(--k-h2));
+    font-size: min(var(--k-plan-price-text, var(--k-h2)), var(--k-fit, 99rem));
     font-weight: var(--k-head-weight);
     font-stretch: var(--k-head-width);
     font-variant-numeric: var(--k-numbers, tabular-nums);

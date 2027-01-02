@@ -1,6 +1,7 @@
 import { Radio } from "@base-ui/react/radio";
 import { RadioGroup as Base } from "@base-ui/react/radio-group";
 import { bit, Bit, type Pieces } from "../../core/Bit";
+import { Seat } from "../../core/Seat";
 import { CHOICE } from "../choice/choice";
 import { Field, type FieldPiece, type FieldShared } from "../field/Field";
 import type { Option } from "../select/Select";
@@ -35,23 +36,28 @@ export function RadioGroup<V extends string = string>(props: RadioGroupProps<V>)
         required={props.isRequired}
       >
         {options.map((one) => (
-          <Bit
-            as="label"
-            key={one.value}
-            k={CHOICE}
-            data-card={kind === "cards" || undefined}
-            data-disabled={one.isDisabled || undefined}
-            piece={pieces?.option}
-          >
-            <Radio.Root {...bit("radio", pieces?.dot)} value={one.value} disabled={one.isDisabled}>
-              <Radio.Indicator data-k="radio-mark" />
-            </Radio.Root>
-            <span data-k="choice-label">
-              {one.label}
-              {one.hint && <small data-k="choice-hint">{one.hint}</small>}
-            </span>
-            {one.icon}
-          </Bit>
+          <Seat key={one.value}>
+            <Bit
+              as="label"
+              k={CHOICE}
+              data-card={kind === "cards" || undefined}
+              data-disabled={one.isDisabled || undefined}
+              piece={pieces?.option}
+            >
+              <Radio.Root
+                {...bit("radio", pieces?.dot)}
+                value={one.value}
+                disabled={one.isDisabled}
+              >
+                <Radio.Indicator data-k="radio-mark" />
+              </Radio.Root>
+              <span data-k="choice-label">
+                {one.label}
+                {one.hint && <small data-k="choice-hint">{one.hint}</small>}
+              </span>
+              {one.icon}
+            </Bit>
+          </Seat>
         ))}
       </Base>
     </Field>

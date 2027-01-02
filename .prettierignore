@@ -6,3 +6,5 @@ public/llms*.txt
 .wrangler
 site/made
 src/theme/base.css
+.packed
+.pictures

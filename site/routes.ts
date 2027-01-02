@@ -26,6 +26,11 @@ export const PAGES: readonly Route[] = [
     what: "The same React screen in eight very different looks, made from values alone.",
   },
   {
+    path: "/example",
+    title: "A whole small app",
+    what: "Start page, sign-in, a list with filters, settings, empty and broken: one complete app made only from Kitaloo, with its source.",
+  },
+  {
     path: "/guide",
     title: "Guide",
     what: "From nothing to a page in your own look: installing, themes, CSS layers, forms, languages.",
@@ -59,8 +64,12 @@ export const PAGES: readonly Route[] = [
 interface Named {
   name: string;
   title: string;
-  what: string;
+  /** Left out in the browser, where only the title is needed. */
+  what?: string;
 }
+/** "data-table" is called DataTable. */
+export const pascal = (name: string) =>
+  name.replace(/(^|-)(\w)/g, (_, __, one: string) => one.toUpperCase());
 /** The first sentence, short enough for a search result. */
 const short = (text: string) => {
   const first = /^.*?[.](?=\s|$)/.exec(text)?.[0] ?? text;
@@ -82,5 +91,5 @@ export function routeOf(path: string, parts: readonly Named[]): Route | undefine
     };
   }
   const part = first === "parts" ? parts.find((one) => one.name === second) : undefined;
-  return part && { path, title: `${part.title} for React · ${NAME}`, what: short(part.what) };
+  return part && { path, title: `${part.title} for React · ${NAME}`, what: short(part.what ?? "") };
 }

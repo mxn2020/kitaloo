@@ -8,6 +8,7 @@ import { looks } from "kitaloo/looks";
 import { PageCatcher } from "kitaloo/page-catcher";
 import { Skeleton } from "kitaloo/skeleton";
 import { Toaster } from "kitaloo/toast";
+import { applyDisplay } from "../src/sets/display-settings/useDisplay";
 import { useFinder } from "./finder/open";
 import { Foot } from "./Foot";
 import { fresh } from "./fresh";
@@ -24,6 +25,7 @@ const Parts = lazy(() => import("./pages/Parts"));
 const Part = lazy(() => import("./pages/Part"));
 const Looks = lazy(() => import("./pages/Looks"));
 const LookScreen = lazy(() => import("./pages/LookScreen"));
+const Example = lazy(() => import("./pages/Example"));
 const Guide = lazy(() => import("./pages/Guide"));
 const Assistant = lazy(() => import("./pages/Assistant"));
 const Help = lazy(() => import("./pages/Help"));
@@ -117,12 +119,14 @@ function OldVersion() {
 }
 export function App() {
   const say = useSay();
-  const { path, theme, mode, language, isEditing } = useSite();
+  const { path, theme, mode, letters, isStill, language, isEditing } = useSite();
   useLinks();
   useEffect(() => {
     document.documentElement.lang = language;
     document.documentElement.style.colorScheme = mode === "system" ? "light dark" : mode;
-  }, [language, mode]);
+    // The example app has settings of its own; after it the ones of this site count again.
+    applyDisplay({ mode, letters, isStill });
+  }, [language, mode, letters, isStill, path]);
   useEffect(() => {
     document.title = routeOf(path, partList)?.title ?? `${say("lost.title")} · Kitaloo`;
   }, [path, say]);
@@ -145,6 +149,7 @@ export function App() {
         <Toaster />
       </Kit>
     );
+  if (path === "/example") return inside(<Example />);
   return (
     <Kit {...shared} theme={theme}>
       <div className={isEditing ? "site is-editing" : "site"}>

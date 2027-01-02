@@ -1,0 +1,74 @@
+.part > section {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--k-gap);
+}
+.part-facts {
+  margin-block-start: calc(var(--k-gap-xl) * -0.6);
+  color: var(--k-soft);
+}
+.part-facts a {
+  color: inherit;
+}
+.values {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 17rem), 1fr));
+  gap: var(--k-gap);
+}
+.values input,
+.values label {
+  font-family: var(--k-font-mono);
+  font-size: 0.84rem;
+}
+.props {
+  margin: 0;
+}
+.props > div {
+  display: grid;
+  gap: 4px var(--k-gap-l);
+  padding-block: var(--k-gap-s);
+  border-block-start: 1px solid var(--k-line);
+}
+.props dt {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 0.6em;
+  font-weight: var(--k-weight-strong);
+}
+.props dd {
+  min-width: 0;
+  margin: 0;
+  overflow-wrap: anywhere;
+}
+.props dd > code {
+  color: var(--k-soft);
+}
+@container k-frame (min-width: 48rem) {
+  .props > div {
+    grid-template-columns: 13rem minmax(0, 1fr);
+  }
+}
+.names {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4em 1.2em;
+}
+.names code {
+  overflow-wrap: anywhere;
+}
+.in-looks {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 20rem), 1fr));
+  gap: var(--k-gap-l);
+}
+.in-looks:not([data-level="parts"]) {
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 30rem), 1fr));
+}
+.in-looks figure {
+  margin: 0;
+}
+.in-looks figcaption {
+  padding-block-end: 6px;
+  font-weight: var(--k-weight-strong);
+}

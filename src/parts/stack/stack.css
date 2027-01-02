@@ -1,0 +1,91 @@
+@layer kitaloo.parts {
+  :is([data-k="stack"], [data-k="row"], [data-k="grid"], [data-k="page"]) {
+    min-width: 0;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+  [data-k="stack"],
+  [data-k="page"] {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    align-content: start;
+    gap: var(--k-gap);
+  }
+  [data-k="stack"][data-align="start"] {
+    justify-items: start;
+  }
+  [data-k="stack"][data-align="center"] {
+    justify-items: center;
+    text-align: center;
+  }
+  [data-k="stack"][data-align="end"] {
+    justify-items: end;
+  }
+  [data-k="row"] {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: var(--k-gap-s);
+  }
+  [data-k="row"] > * {
+    min-width: 0;
+    max-width: 100%;
+  }
+  [data-k="row"][data-spread="center"] {
+    justify-content: center;
+  }
+  [data-k="row"][data-spread="end"] {
+    justify-content: flex-end;
+  }
+  [data-k="row"][data-spread="between"] {
+    justify-content: space-between;
+  }
+  [data-k="row"][data-align="start"] {
+    align-items: flex-start;
+  }
+  [data-k="row"][data-align="end"] {
+    align-items: flex-end;
+  }
+  [data-k="row"][data-align="baseline"] {
+    align-items: baseline;
+  }
+  [data-k="grid"] {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(min(100%, var(--k-grid-least, 16rem)), 1fr));
+    gap: var(--k-gap);
+  }
+  [data-k="page"] {
+    box-sizing: border-box;
+    width: min(100%, var(--k-page-width, 72rem));
+    margin-inline: auto;
+    gap: var(--k-page-gap, var(--k-gap-xl));
+  }
+  [data-k="page"][data-width="text"] {
+    width: min(100%, var(--k-page-width-text, 44rem));
+  }
+  [data-k="page"][data-width="full"] {
+    width: 100%;
+  }
+  [data-k="page"][data-padded] {
+    padding: var(--k-gap-l) clamp(1rem, 4cqi, 2.75rem) var(--k-gap-xl);
+  }
+  [data-gap="none"]:is([data-k="stack"], [data-k="row"], [data-k="grid"], [data-k="page"]) {
+    gap: 0;
+  }
+  [data-gap="xs"]:is([data-k="stack"], [data-k="row"], [data-k="grid"], [data-k="page"]) {
+    gap: var(--k-gap-xs);
+  }
+  [data-gap="s"]:is([data-k="stack"], [data-k="row"], [data-k="grid"], [data-k="page"]) {
+    gap: var(--k-gap-s);
+  }
+  [data-gap="m"]:is([data-k="stack"], [data-k="row"], [data-k="grid"], [data-k="page"]) {
+    gap: var(--k-gap);
+  }
+  [data-gap="l"]:is([data-k="stack"], [data-k="row"], [data-k="grid"], [data-k="page"]) {
+    gap: var(--k-gap-l);
+  }
+  [data-gap="xl"]:is([data-k="stack"], [data-k="row"], [data-k="grid"], [data-k="page"]) {
+    gap: var(--k-gap-xl);
+  }
+}

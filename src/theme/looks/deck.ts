@@ -27,6 +27,7 @@ export const deck: Theme = {
     tabs: "box",
     card: "fill",
     table: "zebra",
+    list: "plain",
     badge: "tint",
     frame: "rail",
     head: "plain",

@@ -58,17 +58,22 @@
     --_rim: var(--k-button-main-rim, var(--k-accent));
   }
   [data-k="button"][data-kind="danger"] {
-    --_ground: var(--k-bad-tint);
-    --_ground-over: var(--k-bad);
-    --_ink: var(--k-bad-ink);
-    --_rim: var(--k-bad-ink);
+    --_ground: var(--k-button-danger-ground, var(--k-bad-tint));
+    --_ground-over: var(--k-button-danger-ground-over, var(--k-bad));
+    --_ink: var(--k-button-danger-ink, var(--k-bad-ink));
+    --_rim: var(--k-button-danger-rim, var(--k-bad-ink));
   }
   [data-k="button"][data-kind="danger"]:hover {
-    --_ink: var(--k-on-bad);
+    --_ink: var(--k-button-danger-ink-over, var(--k-on-bad));
   }
   [data-k="button"][data-kind="quiet"] {
-    --_ground: transparent;
-    --_ground-over: color-mix(in srgb, currentColor 13%, transparent);
+    --_ground: var(--k-button-quiet-ground, transparent);
+    --_ground-over: var(
+      --k-button-quiet-ground-over,
+      color-mix(in srgb, currentColor 13%, transparent)
+    );
+    text-decoration: var(--k-button-quiet-line, none);
+    text-underline-offset: 0.2em;
     /* On a coloured bar it is written in the bar's colour. */
     --_ink: var(--k-button-quiet-ink, currentColor);
   }
@@ -126,6 +131,17 @@
   }
   [data-k="button"][data-look="text"]:hover {
     border-bottom-color: currentColor;
+  }
+  /* On: a star that is given, a filter that counts. Seen by its rim and ground, never by the colour alone. */
+  [data-k="button"][data-on] {
+    --_ground: var(--k-button-on-ground, var(--k-tint));
+    --_ground-over: var(--k-button-on-ground, var(--k-tint));
+    --_ink: var(--k-button-on-ink, var(--k-on-tint));
+    --_rim: var(--k-button-on-rim, var(--k-accent-ink));
+    border-color: var(--_rim);
+  }
+  [data-k="button"][data-on][data-only-icon] svg {
+    fill: color-mix(in srgb, currentColor 45%, transparent);
   }
   [data-k="button"]:is(:disabled, [aria-disabled="true"]) {
     opacity: 0.55;

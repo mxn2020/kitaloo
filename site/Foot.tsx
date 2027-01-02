@@ -20,6 +20,7 @@ export function Foot() {
             { label: say("nav.parts"), href: "/parts" },
             { label: say("nav.looks"), href: "/looks" },
             { label: say("nav.guide"), href: "/guide" },
+            { label: say("example.title"), href: "/example" },
             { label: say("nav.assistant"), href: "/assistant" },
           ],
         },

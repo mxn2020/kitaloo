@@ -25,10 +25,54 @@ jobs:
       - name: Rules, sizes, contrast, names
         run: npm run check
       - name: Website
+        if: ${{ !cancelled() }}
         run: npm run build
+      - name: What the first page weighs
+        if: ${{ !cancelled() }}
+        run: npx tsx scripts/check-first.ts
+      - name: The Worker, packed as at a release
+        if: ${{ !cancelled() }}
+        run: npx wrangler deploy --dry-run --outdir .packed
       - name: Package
+        if: ${{ !cancelled() }}
         run: npm run pack:lib
+      - name: What one, five and twenty units weigh
+        if: ${{ !cancelled() }}
+        run: npm run weigh
+      - name: The example app, built with the package as anybody would
+        if: ${{ !cancelled() }}
+        run: |
+          cp -r example "$RUNNER_TEMP/shed"
+          cp dist/kitaloo-*.tgz "$RUNNER_TEMP/kitaloo.tgz"
+          cd "$RUNNER_TEMP/shed"
+          npm pkg set dependencies.kitaloo=file:../kitaloo.tgz
+          npm install --no-audit --no-fund
+          npm run build
       - name: Everything is written as prettier writes it
+        if: ${{ !cancelled() }}
         run: npx prettier --check .
       - name: Files made by scripts are up to date
+        if: ${{ !cancelled() }}
         run: git diff --exit-code
+  access:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - name: Keys, names, contrast, large letters
+        run: npm run access
+      - name: Pictures to look at
+        if: ${{ !cancelled() }}
+        uses: actions/upload-artifact@v4
+        with:
+          name: pictures
+          path: .pictures
+          include-hidden-files: true
+          retention-days: 7

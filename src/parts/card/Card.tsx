@@ -1,5 +1,6 @@
 import type { ComponentPropsWithRef, ReactNode } from "react";
 import { Bit, type Pieces } from "../../core/Bit";
+import { fit } from "../../core/fit";
 import { useLook } from "../../core/context";
 import type { PartLooks } from "../../theme/types";
 
@@ -49,7 +50,7 @@ export function Card({
       {(title || corner) && (
         <header data-k="card-head">
           <div>
-            <Bit as={`h${level}`} k="card-title" piece={pieces?.title}>
+            <Bit as={`h${level}`} k="card-title" style={fit(title)} piece={pieces?.title}>
               {title}
             </Bit>
             {lead && <p data-k="card-lead">{lead}</p>}

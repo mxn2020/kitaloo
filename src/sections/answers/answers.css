@@ -16,7 +16,7 @@
   [data-k="answers-group"] > :is(h2, h3) {
     margin: 0 0 var(--k-gap-s);
     font-family: var(--k-font-head);
-    font-size: var(--k-h3);
+    font-size: min(var(--k-h3), var(--k-fit, 99rem));
     font-weight: var(--k-head-weight);
     font-stretch: var(--k-head-width);
     letter-spacing: var(--k-head-track);

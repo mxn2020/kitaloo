@@ -5,9 +5,11 @@ import { PageHead } from "kitaloo/page-head";
 import { SearchField } from "kitaloo/search-field";
 import { Skeleton } from "kitaloo/skeleton";
 import { ALSO } from "../also";
-import { examples, LEVELS, partList, type PartInfo } from "../parts";
+import { examples } from "../examples";
+import { LEVELS } from "../parts";
 import { useSite } from "../store";
 import { useSay } from "../words";
+import { type PartInfo, partInfos } from "../what";
 import { Seen } from "../show/Seen";
 
 const plain = (text: string) =>
@@ -39,7 +41,7 @@ export default function Parts() {
   const say = useSay();
   const [words, setWords] = useState("");
   const wanted = plain(words);
-  const found = partList.filter((one) =>
+  const found = partInfos.filter((one) =>
     plain(one.title + (ALSO[one.name] ?? "") + one.what).includes(wanted),
   );
   return (
@@ -58,7 +60,7 @@ export default function Parts() {
               </div>
               <div className="tiles" data-level={level}>
                 {list.map((one) => (
-                  <Tile key={one.name} part={one} number={partList.indexOf(one) + 1} />
+                  <Tile key={one.name} part={one} number={partInfos.indexOf(one) + 1} />
                 ))}
               </div>
             </section>

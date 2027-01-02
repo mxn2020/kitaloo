@@ -1,6 +1,7 @@
 import { Radio } from "@base-ui/react/radio";
 import { RadioGroup } from "@base-ui/react/radio-group";
 import { bit, type Pieces } from "../../core/Bit";
+import { Seat } from "../../core/Seat";
 import { enParts } from "../../words/en/parts";
 import { useWords } from "../../words/useWords";
 import { Field, type FieldPiece, type FieldShared } from "../field/Field";
@@ -60,14 +61,15 @@ export function Rating(props: RatingProps) {
         disabled={props.isDisabled}
       >
         {stars.map((one) => (
-          <Radio.Root
-            key={one}
-            {...bit("rating-star", pieces?.star)}
-            value={one}
-            aria-label={say("rating.value", { n: one, all })}
-          >
-            <IconStar size="1.6em" />
-          </Radio.Root>
+          <Seat key={one}>
+            <Radio.Root
+              {...bit("rating-star", pieces?.star)}
+              value={one}
+              aria-label={say("rating.value", { n: one, all })}
+            >
+              <IconStar size="1.6em" />
+            </Radio.Root>
+          </Seat>
         ))}
       </RadioGroup>
     </Field>

@@ -24,6 +24,7 @@ export const sprue: Theme = {
     tabs: "line",
     card: "box",
     table: "lines",
+    list: "lines",
     badge: "tint",
     frame: "side",
     head: "plain",

@@ -69,6 +69,11 @@ export function Home() {
           </Suspense>
         </LookFrame>
       </section>
+      <section className="caption">
+        <h2>{say("example.title")}</h2>
+        <p>{say("example.lead")}</p>
+        <Button href="/example">{say("example.open")}</Button>
+      </section>
       <section>
         <div className="caption">
           <h2>{say("home.ways")}</h2>

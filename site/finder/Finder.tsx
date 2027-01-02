@@ -2,7 +2,7 @@ import { CommandPalette, type Command } from "kitaloo/command-palette";
 import { IconBook, IconGrid, IconInfo, IconPaint, IconPart } from "kitaloo/icon";
 import { type LookName, looks } from "kitaloo/looks";
 import { ALSO } from "../also";
-import { partList } from "../parts";
+import { partInfos } from "../what";
 import { PAGES } from "../routes";
 import { go, setLook, useSite } from "../store";
 import { useSay } from "../words";
@@ -21,6 +21,7 @@ export default function Finder() {
     "/parts": say("nav.parts"),
     "/looks": say("nav.looks"),
     "/guide": say("nav.guide"),
+    "/example": say("example.title"),
     "/assistant": say("nav.assistant"),
     "/help": say("nav.help"),
     "/changes": say("nav.changes"),
@@ -36,7 +37,7 @@ export default function Finder() {
       icon: <IconGrid />,
       onChoose: () => go(one.path),
     })),
-    ...partList.map((one) => ({
+    ...partInfos.map((one) => ({
       id: `part/${one.name}`,
       label: one.title,
       hint: `${one.name} ${ALSO[one.name] ?? ""} ${one.what}`,

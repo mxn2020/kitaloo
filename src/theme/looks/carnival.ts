@@ -31,6 +31,7 @@ export const carnival: Theme = {
     tabs: "box",
     card: "fill",
     table: "cards",
+    list: "cards",
     badge: "solid",
     frame: "page",
     head: "centre",

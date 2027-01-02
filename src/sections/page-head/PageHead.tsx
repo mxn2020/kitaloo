@@ -1,5 +1,6 @@
 import type { ReactNode } from "react";
 import { Bit, type Pieces } from "../../core/Bit";
+import { fit } from "../../core/fit";
 import { useLook } from "../../core/context";
 import type { PartLooks } from "../../theme/types";
 
@@ -29,7 +30,7 @@ export function PageHead(props: PageHeadProps) {
       {above}
       <div data-k="page-head-row">
         <div data-k="page-head-text">
-          <Bit as={`h${level}`} k="page-title" piece={pieces?.title}>
+          <Bit as={`h${level}`} k="page-title" style={fit(title)} piece={pieces?.title}>
             {title}
           </Bit>
           {lead && (

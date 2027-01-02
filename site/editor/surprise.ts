@@ -19,6 +19,7 @@ export function surprise(): Theme {
     tabs: one(["line", "box", "folder"]),
     card: one(["box", "box", "fill", "bare"]),
     table: one(["lines", "grid", "zebra", "cards"]),
+    list: one(["lines", "cards", "plain"]),
     badge: one(["tint", "line", "solid"]),
     frame: one(["side", "rail", "top", "page"]),
     head: one(["plain", "plain", "band", "centre"]),

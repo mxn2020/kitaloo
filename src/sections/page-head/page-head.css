@@ -22,7 +22,7 @@
   [data-k="page-title"] {
     margin: 0;
     font-family: var(--k-font-head);
-    font-size: var(--k-page-title-text, var(--k-h1));
+    font-size: min(var(--k-page-title-text, var(--k-h1)), var(--k-fit, 99rem));
     font-weight: var(--k-head-weight);
     font-stretch: var(--k-head-width);
     letter-spacing: var(--k-head-track);

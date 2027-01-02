@@ -1,5 +1,6 @@
 import type { ReactNode } from "react";
 import { Bit, type Pieces } from "../../core/Bit";
+import { fit } from "../../core/fit";
 import { useKit } from "../../core/context";
 import { useValue } from "../../core/useValue";
 import { Badge } from "../../parts/badge/Badge";
@@ -103,7 +104,9 @@ export function PlanCards(props: PlanCardsProps) {
               piece={pieces?.plan}
             >
               <header data-k="plan-head">
-                <Title data-k="plan-name">{one.name}</Title>
+                <Title data-k="plan-name" style={fit(one.name)}>
+                  {one.name}
+                </Title>
                 {isCurrent ? (
                   <Badge kind="good">{say("plan.current")}</Badge>
                 ) : (
@@ -112,7 +115,9 @@ export function PlanCards(props: PlanCardsProps) {
               </header>
               {one.lead && <p data-k="plan-lead">{one.lead}</p>}
               <Bit as="p" k="plan-price" piece={pieces?.price}>
-                <strong>{price ? money(price) : say("plan.free")}</strong>
+                <strong style={fit(price ? money(price) : say("plan.free"))}>
+                  {price ? money(price) : say("plan.free")}
+                </strong>
                 {price > 0 && <span>{say(`plan.per.${period}`)}</span>}
                 {saved > 0 && <small>{say("plan.saves", { sum: money(saved) })}</small>}
               </Bit>
