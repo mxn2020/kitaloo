@@ -2,7 +2,7 @@ import { useEffect, useState } from "react";
 import { bit, type Pieces } from "../../core/Bit";
 import { useValue } from "../../core/useValue";
 import { isHex, toHex, toLch } from "../../theme/colour";
-import { enParts } from "../../words/en/parts";
+import { enFew } from "../../words/en/few";
 import { useWords } from "../../words/useWords";
 import { Field, FieldBox, type FieldPiece, type FieldShared } from "../field/Field";
 import { Input } from "@base-ui/react/input";
@@ -25,7 +25,7 @@ export interface ColourFieldProps extends FieldShared {
  */
 export function ColourField(props: ColourFieldProps) {
   const { value, start = "#808080", onChange, swatches, pieces } = props;
-  const say = useWords(enParts);
+  const say = useWords(enFew);
   const [colour, setColour] = useValue(value, start, onChange);
   const [text, setText] = useState(colour);
   useEffect(() => {

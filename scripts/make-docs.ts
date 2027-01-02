@@ -2,11 +2,12 @@
  * Writes public/parts/*.json, public/parts.json, public/llms.txt and public/llms-full.txt from the source: comments,
  * types, CSS and the examples. Nothing in there is written by hand, so nothing can be out of date.
  */
-import { mkdirSync, readFileSync, rmSync, writeFileSync } from "node:fs";
+import { mkdirSync, readdirSync, readFileSync, rmSync, writeFileSync } from "node:fs";
 import { dirname, join } from "node:path";
+import { ALSO } from "../site/also";
 import { looks } from "../src/theme/looks/index";
 import { makeVars } from "../src/theme/make";
-import { type FunctionDoc, type PartDoc, read } from "./read-types";
+import { type FunctionDoc, type PartDoc, read, type ShapeDoc, shapesOf } from "./read-types";
 import { sizeOf } from "./sizes";
 import { cssOf, needed, pascal, root, src, type Unit, units } from "./source";
 
@@ -24,6 +25,8 @@ export interface UnitDoc {
   parts: PartDoc[];
   functions: FunctionDoc[];
   types: string[];
+  /** How the values look that its props and functions take and give: columns, options, filters. */
+  shapes: ShapeDoc[];
   /** Names for the `pieces` prop. */
   pieces: string[];
   /** `data-k` names in the page, for CSS of your own. */
@@ -65,11 +68,16 @@ function variablesIn(css: string): Variable[] {
   return [...found].map(([name, fallback]) => ({ name, fallback }));
 }
 async function describe(unit: Unit): Promise<UnitDoc> {
-  const { parts, functions, types } = read(unit);
+  const found = read(unit);
+  const { parts, functions, types } = found;
   const title = pascal(unit.name);
   const main = parts.find((one) => one.name === title) ?? parts[0];
   parts.sort((a, b) => Number(b === main) - Number(a === main));
-  const code = unit.files.map((file) => readFileSync(file, "utf8")).join("\n");
+  // Files that stay inside draw names too.
+  const code = readdirSync(unit.folder)
+    .filter((one) => /\.tsx?$/.test(one) && !one.includes(".example."))
+    .map((one) => readFileSync(join(unit.folder, one), "utf8"))
+    .join("\n");
   const css = cssOf(unit.files)
     .filter((file) => dirname(file) === unit.folder)
     .map((file) => readFileSync(file, "utf8"))
@@ -85,6 +93,7 @@ async function describe(unit: Unit): Promise<UnitDoc> {
     parts,
     functions,
     types,
+    shapes: shapesOf(unit.name, found),
     pieces: unique([...code.matchAll(/pieces\??\.(\w+)/g)].map((one) => one[1] ?? "")),
     names: unique([
       ...[...code.matchAll(/(?:\bk=|data-k=|\bk: )"([\w-]+)"/g)].map((one) => one[1] ?? ""),
@@ -112,6 +121,43 @@ const write = (name: string, text: string) => {
 };
 const json = (value: unknown) => `${JSON.stringify(value, null, 2)}\n`;
 for (const one of docs) write(`parts/${one.name}.json`, json(one));
+/** The ground everything stands on has no example of its own, but it is asked for all the same. */
+const core = (name: string, what: string, files: string[]) => {
+  const found = read({ files: files.map((file) => join(src, file)) });
+  return {
+    name,
+    title: pascal(name),
+    level: "core",
+    what,
+    import:
+      name === "kit"
+        ? 'import { Kit } from "kitaloo/kit";'
+        : 'import { brandTheme, type Theme } from "kitaloo/theme";',
+    ...found,
+    shapes: shapesOf(name, found),
+    pieces: [],
+    names: [],
+    variables: [],
+    uses: [],
+  };
+};
+/** The comments of the theme explain each value better than a list could. */
+const themeTypes = () => readFileSync(join(src, "theme/types.ts"), "utf8");
+const ground = [
+  core("kit", "Gives a look, words, a language and a router to everything inside.", [
+    "core/Kit.tsx",
+  ]),
+  core("theme", "Themes: from a brand, by hand, as CSS, and what every value means.", [
+    "theme/brand.ts",
+    "theme/display.ts",
+    "theme/make.ts",
+  ]),
+];
+for (const one of ground)
+  write(
+    `parts/${one.name}.json`,
+    json(one.name === "theme" ? { ...one, source: themeTypes() } : one),
+  );
 const index = docs.map(({ name, title, level, what, size, example }) => ({
   name,
   title,
@@ -152,7 +198,9 @@ Rules that hold for everything:
 - \`toast()\` needs one \`<Toaster />\` in the app; \`await confirm({ title, lead, doLabel, isDanger })\` and \`await ask({ title, label, doLabel })\` from "kitaloo/question" need one \`<Questions />\`. Never use the browser's confirm, prompt or alert. Put a \`<PageCatcher>\` around every page.
 - To own the source of a part: \`npx kitaloo add button\` copies it into src/kit, once the package is installed.
 - MCP server with search, details and themes: https://kitaloo.avs-media.com/mcp (HTTP, no account)
-- One JSON for each unit with props, pieces, variables and a full example: /parts/<name>.json. All of them: /parts.json
+- One JSON for each unit with props, pieces, variables and a full example: /parts/<name>.json; also /parts/kit.json and /parts/theme.json. All of them: /parts.json
+- German and other languages: \`<Kit language="de" words={de}>\`; numbers, days, sorting and CSV files follow \`language\`.
+- A page with a form and its summary: \`Beside\`. A list of label and value: \`Facts\`. Key figures: \`Figures\`. Free times or sizes: \`SlotField\`. Rows inside a form: \`RowsField\`. Opening hours: \`HoursField\`. Equal columns: \`Grid\`.
 `;
 write(
   "llms.txt",
@@ -168,21 +216,45 @@ write(
       "\n\n",
     )}\n\n## More\n\n- [Everything in one file](/llms-full.txt): props and examples of all units\n`,
 );
+const partLines = (parts: readonly PartDoc[]) =>
+  parts
+    .map(
+      (part) =>
+        `### <${part.name}>\n${part.what}\n${part.props.map(line).join("\n")}${part.alsoTakes ? `\n- and all attributes of <${part.alsoTakes}>` : ""}`,
+    )
+    .join("\n\n");
+const brandShape = /export (interface Brand \{[\s\S]*?\n\})/.exec(
+  readFileSync(join(src, "theme/brand.ts"), "utf8"),
+)?.[1];
+/** Every icon there is, so that nobody guesses a name. */
+const iconNames = [
+  ...readFileSync(join(src, "parts/icon/icons.tsx"), "utf8").matchAll(/export const (Icon\w+)/g),
+].map((one) => one[1]);
+const iconLine = `All icons: ${iconNames.join(", ")}`;
+/** Types of another unit are named, not repeated. */
+const shapeLines = (shapes: readonly ShapeDoc[]) => {
+  const own = shapes.filter((one) => !one.from);
+  const others = shapes.filter((one) => one.from);
+  return [
+    ...(own.length ? [`\`\`\`ts\n${own.map((one) => one.text).join("\n")}\n\`\`\``] : []),
+    ...(others.length
+      ? [`Also: ${others.map((one) => `${one.name} (kitaloo/${one.from})`).join(", ")}`]
+      : []),
+  ].join("\n\n");
+};
+const functionLines = (all: readonly FunctionDoc[]) =>
+  all
+    .filter((one) => one.what)
+    .map((one) => `- ${one.name}: ${one.signature} (${one.what})`)
+    .join("\n");
 const line = (one: PartDoc["props"][number]) =>
   `- ${one.name}${one.isRequired ? "" : "?"}: ${one.type}${one.default ? ` = ${one.default}` : ""}${one.what ? ` (${one.what})` : ""}`;
 write(
   "llms-full.txt",
-  `${head}\n## Theme\n\n\`\`\`ts\n${intro.trim()}\n\`\`\`\n\n${docs
+  `${head}\n## Kit (kitaloo/kit)\n\n${partLines(ground[0]?.parts ?? [])}\n\n## Theme (kitaloo/theme)\n\n${functionLines(ground[1]?.functions ?? [])}\n\n\`\`\`ts\n${brandShape}\n\`\`\`\n\n\`\`\`ts\n${intro.trim()}\n\`\`\`\n\n${docs
     .map(
       (one) =>
-        `## ${one.title} (kitaloo/${one.name})\n\n${one.parts
-          .map(
-            (part) =>
-              `### <${part.name}>\n${part.what}\n${part.props.map(line).join("\n")}${part.alsoTakes ? `\n- and all attributes of <${part.alsoTakes}>` : ""}`,
-          )
-          .join(
-            "\n\n",
-          )}\n\nVariables: ${one.variables.map((v) => v.name).join(", ") || "only those of the theme"}\n\n\`\`\`tsx\n${one.example}\`\`\``,
+        `## ${one.title} (kitaloo/${one.name})\n\nAlso looked for as: ${ALSO[one.name] ?? one.name}\n\n${[partLines(one.parts), functionLines(one.functions), shapeLines(one.shapes), one.name === "icon" ? iconLine : ""].filter(Boolean).join("\n\n")}\n\nVariables: ${one.variables.map((v) => v.name).join(", ") || "only those of the theme"}\n\n\`\`\`tsx\n${one.example}\`\`\``,
     )
     .join("\n\n")}\n`,
 );

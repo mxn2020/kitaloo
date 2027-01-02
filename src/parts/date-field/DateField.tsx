@@ -4,7 +4,7 @@ import { type ReactNode, useEffect, useRef, useState } from "react";
 import { bit, type Pieces } from "../../core/Bit";
 import { useKit, useLook, usePortal } from "../../core/context";
 import { useValue } from "../../core/useValue";
-import { enParts } from "../../words/en/parts";
+import { enDate } from "../../words/en/date";
 import { useWords } from "../../words/useWords";
 import { Field, type FieldPiece, type FieldShared } from "../field/Field";
 import { IconButton } from "../icon-button/IconButton";
@@ -13,7 +13,9 @@ import { PLACE, POPUP } from "../popup/popup";
 import { Calendar, type CalendarProps } from "./Calendar";
 import { type Day, readDay, sayDay } from "./days";
 
-interface Shared extends FieldShared, Pick<CalendarProps, "min" | "max" | "isClosed"> {
+interface Shared extends FieldShared, Pick<CalendarProps, "min" | "max"> {
+  /** Days that cannot be chosen. Answer with a sentence to say why: `(day) => isMonday(day) && "Closed on Mondays"`. */
+  isClosed?: (day: Day) => boolean | string;
   className?: string;
   pieces?: Pieces<FieldPiece | "popup">;
 }
@@ -36,7 +38,7 @@ function Sheet({ children, piece }: { children: ReactNode; piece?: Pieces<"popup
   );
 }
 /**
- * A day, typed as people write it ("9.3.", "3/9/27") or picked from a month page. The value is always "2027-03-09",
+ * A day, typed as people write it ("3/9/27" in English, "9.3." in German, or with the month as a word) or picked from a month page. The value is always "2027-03-09",
  * so no time zone moves it.
  *
  * @example
@@ -44,31 +46,38 @@ function Sheet({ children, piece }: { children: ReactNode; piece?: Pieces<"popup
  */
 export function DateField(props: DateFieldProps) {
   const { value, start = null, onChange, min, max, isClosed, pieces } = props;
-  const say = useWords(enParts);
+  const say = useWords(enDate);
   const { language } = useKit();
   const look = useLook("field", props.look, "box");
   const box = useRef<HTMLDivElement>(null);
   const [day, setDay] = useValue(value, start, onChange);
   const write = (one: Day | null) => (one ? sayDay(one, language, { dateStyle: "medium" }) : "");
   const [text, setText] = useState(write(day));
-  const [isWrong, setIsWrong] = useState(false);
+  const [wrong, setWrong] = useState<string>();
   const [isOpen, setIsOpen] = useState(false);
   useEffect(() => {
     setText(day ? sayDay(day, language, { dateStyle: "medium" }) : "");
-    setIsWrong(false);
+    setWrong(undefined);
   }, [day, language]);
   const read = () => {
     if (text === write(day)) return;
-    const found = readDay(text, language);
-    const fits = found && !(min && found < min) && !(max && found > max) && !isClosed?.(found);
-    setIsWrong(Boolean(text.trim()) && !fits);
+    const found = readDay(text, language, max);
+    const why = !found
+      ? say("date.wrong")
+      : min && found < min
+        ? say("date.early", { day: write(min) })
+        : max && found > max
+          ? say("date.late", { day: write(max) })
+          : isClosed?.(found);
+    const fits = found && !why;
+    setWrong(!why || !text.trim() ? undefined : why === true ? say("date.closed") : why);
     if (fits) {
       setDay(found);
       setText(write(found));
     } else if (!text.trim()) setDay(null);
   };
   return (
-    <Field {...props} error={props.error ?? (isWrong ? say("date.wrong") : undefined)}>
+    <Field {...props} error={wrong ?? props.error}>
       <Popover.Root open={isOpen} onOpenChange={setIsOpen}>
         <div
           ref={box}
@@ -78,8 +87,11 @@ export function DateField(props: DateFieldProps) {
           <Input
             {...bit("field-input", pieces?.input)}
             value={text}
-            placeholder={sayDay("2027-12-31", language, { dateStyle: "short" })}
+            placeholder={sayDay(max && max < "2027-12-31" ? max : "2027-12-31", language, {
+              dateStyle: "short",
+            })}
             autoComplete="off"
+            data-unread={wrong ? "" : undefined}
             onValueChange={setText}
             onBlur={read}
             onKeyDown={(event) => event.key === "Enter" && read()}
@@ -124,7 +136,7 @@ export interface DateRangeFieldProps extends Shared {
  */
 export function DateRangeField(props: DateRangeFieldProps) {
   const { value, start = null, onChange, min, max, isClosed, pieces } = props;
-  const say = useWords(enParts);
+  const say = useWords(enDate);
   const { language } = useKit();
   const look = useLook("field", props.look, "box");
   const [range, setRange] = useValue(value, start, onChange as (range: DayRange | null) => void);

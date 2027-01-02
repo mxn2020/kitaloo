@@ -15,9 +15,13 @@
   [data-k="pages-short"] {
     padding-inline: var(--k-gap-s);
   }
-  [data-k="page"],
-  [data-k="pages-gap"] {
+  /* `Page`, the whole page, has the same name: only the buttons in here are meant. */
+  [data-k="pages-numbers"] > * {
     display: grid;
+    grid-template-columns: none;
+    gap: 0;
+    width: auto;
+    margin: 0;
     place-items: center;
     min-width: max(var(--k-control-small), var(--k-touch));
     min-height: max(var(--k-control-small), var(--k-touch));
@@ -28,13 +32,13 @@
     color: inherit;
     font: inherit;
   }
-  [data-k="page"] {
+  [data-k="pages-numbers"] > [data-k="page"] {
     cursor: pointer;
   }
-  [data-k="page"]:hover {
+  [data-k="pages-numbers"] > [data-k="page"]:hover {
     background: var(--k-fill-more);
   }
-  [data-k="page"][aria-current] {
+  [data-k="pages-numbers"] > [data-k="page"][aria-current] {
     background: var(--k-page-on-ground, var(--k-ink));
     color: var(--k-page-on-ink, var(--k-paper));
     font-weight: var(--k-weight-strong);

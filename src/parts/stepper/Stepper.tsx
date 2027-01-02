@@ -2,7 +2,7 @@ import { type ReactNode, useId } from "react";
 import { Bit, type Pieces } from "../../core/Bit";
 import { useKit } from "../../core/context";
 import { useValue } from "../../core/useValue";
-import { enParts } from "../../words/en/parts";
+import { enBasic } from "../../words/en/basic";
 import { useWords } from "../../words/useWords";
 import { IconButton } from "../icon-button/IconButton";
 import { IconMinus, IconPlus } from "../icon/icons";
@@ -40,7 +40,7 @@ export function Stepper({
   className,
   pieces,
 }: StepperProps) {
-  const say = useWords(enParts);
+  const say = useWords(enBasic);
   const { language } = useKit();
   const id = useId();
   const [count, setCount] = useValue(value, start, onChange);

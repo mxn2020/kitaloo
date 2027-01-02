@@ -5,7 +5,7 @@ import { fit } from "../../core/fit";
 import { Button } from "../../parts/button/Button";
 import { Skeleton } from "../../parts/skeleton/Skeleton";
 import type { PartLooks } from "../../theme/types";
-import { enParts } from "../../words/en/parts";
+import { enBasic } from "../../words/en/basic";
 import { useWords } from "../../words/useWords";
 
 type Kind = "rows" | "tiles";
@@ -48,7 +48,7 @@ export interface ItemListProps {
 export function ItemList(props: ItemListProps) {
   const { label, children, kind = "rows", isLoading, waits = 4, empty, level = 3 } = props;
   const { onMore, moreLabel, isMoreBusy, className, pieces } = props;
-  const say = useWords(enParts);
+  const say = useWords(enBasic);
   const look = useLook("list", props.look, "lines");
   const isBare = !children || (Array.isArray(children) && !children.flat().some(Boolean));
   if (isBare && !isLoading) return <>{empty}</>;

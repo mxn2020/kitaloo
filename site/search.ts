@@ -19,9 +19,10 @@ const EMPTY = new Set(
 );
 /** How well one word fits: its own name first, then other names for it, then what it does; rare words count more. */
 export function searchParts<T extends Named>(list: readonly T[], words: string, most = 12): T[] {
-  const wanted = plain(words.slice(0, 200))
-    .split(" ")
-    .filter((one) => one && !EMPTY.has(one));
+  const all = plain(words.slice(0, 200)).split(" ").filter(Boolean);
+  const telling = all.filter((one) => !EMPTY.has(one));
+  // "From to" is made of nothing else, and still somebody looks for it.
+  const wanted = telling.length ? telling : all.length > 1 ? all : [];
   if (!wanted.length) return [];
   const texts = list.map((one) => ({
     one,

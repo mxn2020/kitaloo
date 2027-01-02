@@ -1,7 +1,7 @@
-import { useState } from "react";
+import { type MouseEvent, useState } from "react";
 import { trouble } from "../../core/save";
 import { IconPencil } from "../../parts/icon/icons";
-import { enSets } from "../../words/en/sets";
+import { enTable } from "../../words/en/table";
 import { useWords } from "../../words/useWords";
 import { type Column, writeCell } from "./columns";
 
@@ -13,7 +13,7 @@ interface EditCellProps<Row> {
 }
 /** A cell that turns into a field. Enter saves, Escape puts the old value back, leaving saves too. */
 export function EditCell<Row>({ row, column, name, language }: EditCellProps<Row>) {
-  const say = useWords(enSets);
+  const say = useWords(enTable);
   const [text, setText] = useState<string | null>(null);
   const [fault, setFault] = useState<string>();
   const value = column.get(row);
@@ -30,13 +30,13 @@ export function EditCell<Row>({ row, column, name, language }: EditCellProps<Row
       <button
         type="button"
         data-k="table-edit"
-        aria-label={`${label}: ${writeCell(value, language)}`}
+        aria-label={`${label}: ${writeCell(value, language, column.format)}`}
         onClick={() => {
           setFault(undefined);
           setText(String(value ?? ""));
         }}
       >
-        <span>{column.show ? column.show(row) : writeCell(value, language)}</span>
+        <span>{column.show ? column.show(row) : writeCell(value, language, column.format)}</span>
         <IconPencil size="1em" />
       </button>
     );
@@ -62,3 +62,26 @@ export function EditCell<Row>({ row, column, name, language }: EditCellProps<Row
     </span>
   );
 }
+
+/**
+ * A press anywhere in a row does what its first cell does. Not on something in it that acts by itself, and not at the
+ * end of marking text. The focus goes along, so that it finds its way back to the row.
+ */
+export const openRow = ({ target, currentTarget }: MouseEvent<HTMLElement>): void => {
+  const near = (target as Element).closest(
+    "tr, a, button, input, select, textarea, label, [tabindex], [data-slim]",
+  );
+  if (near !== currentTarget || getSelection()?.toString()) return;
+  const button = currentTarget.querySelector<HTMLElement>('[data-k="table-open"]');
+  button?.focus({ preventScroll: true });
+  button?.click();
+};
+
+/** The buttons for chosen rows go away with the choice: the focus moves to the boxes instead of getting lost. */
+export const keepFocus = (): void => {
+  const bar = document.activeElement?.closest('[data-k="table-bar"]');
+  const boxes = bar?.parentElement?.querySelectorAll<HTMLElement>(
+    '[data-k="table"] [role="checkbox"]',
+  );
+  [...(boxes ?? [])].find((one) => one.offsetParent)?.focus();
+};

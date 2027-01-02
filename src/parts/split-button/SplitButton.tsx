@@ -1,5 +1,5 @@
 import { Button, type ButtonProps } from "../button/Button";
-import { enParts } from "../../words/en/parts";
+import { enBasic } from "../../words/en/basic";
 import { useWords } from "../../words/useWords";
 import { IconChevronDown } from "../icon/icons";
 import { IconButton } from "../icon-button/IconButton";
@@ -19,7 +19,7 @@ export interface SplitButtonProps extends Omit<ButtonProps, "isWide" | "after" |
  * <SplitButton kind="main" onClick={publish} items={[{ label: "Publish tomorrow", onChoose: later }]}>Publish</SplitButton>
  */
 export function SplitButton({ items, moreLabel, className, ...button }: SplitButtonProps) {
-  const say = useWords(enParts);
+  const say = useWords(enBasic);
   const { kind, look, size } = button;
   return (
     <span data-k="split-button" className={className}>

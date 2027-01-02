@@ -33,11 +33,31 @@
   }
   [data-k="filter-row"] {
     display: flex;
+    flex-wrap: wrap;
     align-items: flex-end;
     gap: var(--k-gap-s);
   }
   [data-k="filter-row"] > [data-k="field"] {
-    flex: 1 1 8rem;
+    flex: 1 1 11rem;
+  }
+  [data-k="filter-row"] > [data-k="button"] {
+    white-space: nowrap;
+  }
+  [data-k="filter-words"] {
+    flex: 1;
+    min-width: 0;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+  [data-k="filter-words"][data-empty] {
+    color: var(--k-soft);
+  }
+  [data-k="filter-ends"] {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: var(--k-gap);
+    width: 15rem;
   }
   [data-k="filter-controls"] {
     display: none;
@@ -46,8 +66,11 @@
     gap: var(--k-gap-s);
   }
   /* In the row the labels would cost a second line; the controls say what they are themselves. */
-  [data-k="filter-controls"] > [data-k="field"] {
+  [data-k="filter-controls"] > :is([data-k="field"], [data-k="filter-many"]) {
     min-width: 9rem;
+  }
+  [data-k="filter-controls"] > [data-k="filter-many"] {
+    width: 10rem;
   }
   [data-k="filter-actions"] {
     display: flex;

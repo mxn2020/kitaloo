@@ -4,6 +4,7 @@ import { Segments } from "kitaloo/segments";
 import { Select } from "kitaloo/select";
 import { useSite } from "../store";
 import { useSay } from "../words";
+import "../more.css";
 
 type Words = Readonly<Record<string, string>>;
 const LOAD: Readonly<Record<string, { name: string; load: () => Promise<Words> }>> = {

@@ -2,7 +2,7 @@ import { Field as Base } from "@base-ui/react/field";
 import { type KeyboardEvent, useId, useRef, useState } from "react";
 import { Bit, type Pieces } from "../../core/Bit";
 import { useValue } from "../../core/useValue";
-import { enParts } from "../../words/en/parts";
+import { enBasic } from "../../words/en/basic";
 import { useWords } from "../../words/useWords";
 import { Field, FieldBox, type FieldPiece, type FieldShared } from "../field/Field";
 import { IconClose, IconPlus, IconSort } from "../icon/icons";
@@ -33,7 +33,7 @@ const ADD = "\u0000add";
  */
 export function Combobox(props: ComboboxProps) {
   const { options, placeholder, onAdd, onType, pieces, name, isRequired, isDisabled } = props;
-  const say = useWords(enParts);
+  const say = useWords(enBasic);
   const id = useId();
   const input = useRef<HTMLInputElement>(null);
   const [value, setValue] = useValue<string | null>(

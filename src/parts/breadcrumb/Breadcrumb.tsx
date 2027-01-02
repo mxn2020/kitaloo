@@ -1,6 +1,6 @@
 import { type ReactNode, useState } from "react";
 import { Bit, type Pieces } from "../../core/Bit";
-import { enParts } from "../../words/en/parts";
+import { enFew } from "../../words/en/few";
 import { useWords } from "../../words/useWords";
 import { IconChevronRight } from "../icon/icons";
 
@@ -23,7 +23,7 @@ export interface BreadcrumbProps {
  * <Breadcrumb places={[{ label: "Projects", href: "/" }, { label: "Harbour", href: "/harbour" }, { label: "Budget" }]} />
  */
 export function Breadcrumb({ places, foldAt = 5, className, pieces }: BreadcrumbProps) {
-  const say = useWords(enParts);
+  const say = useWords(enFew);
   const [isOpen, setIsOpen] = useState(false);
   const isFolded = !isOpen && places.length >= foldAt;
   const shown = isFolded ? [...places.slice(0, 1), null, ...places.slice(-2)] : places;

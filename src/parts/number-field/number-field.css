@@ -1,12 +1,23 @@
 @layer kitaloo.parts {
   [data-k="field-box"][data-number] {
     gap: 0;
+    max-width: var(--k-number-field-width, 20rem);
     padding-inline: 0;
     overflow: hidden;
   }
   [data-k="field-box"][data-number] [data-k="field-input"] {
     text-align: center;
     font-variant-numeric: var(--k-numbers, tabular-nums);
+  }
+  /* An amount of money has to be read in full: where it is narrow it needs the room of the two buttons. */
+  [data-k="field-box"][data-number="long"] {
+    container-type: inline-size;
+    contain-intrinsic-inline-size: 13.5rem;
+  }
+  @container (max-width: 11rem) {
+    [data-number="long"] > [data-k="number-step"][data-k] {
+      display: none;
+    }
   }
   [data-k="number-step"] {
     display: grid;

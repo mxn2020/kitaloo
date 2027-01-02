@@ -1,0 +1,116 @@
+@layer kitaloo.parts {
+  [data-k="figures"] {
+    container: k-figures / inline-size;
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--k-figures-gap, var(--k-gap));
+    width: 100%;
+    min-width: 0;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+  [data-k="figure"] {
+    container-type: inline-size;
+    position: relative;
+    display: flex;
+    flex: 1 1 var(--k-figures-least, 10.5rem);
+    flex-direction: column;
+    gap: calc(var(--k-unit) * 1);
+    min-width: 0;
+    padding: var(--k-figure-pad, var(--k-gap) var(--k-gap-l));
+    overflow: hidden;
+    border-radius: min(var(--k-card-corner, var(--k-corner-box)), 28px);
+  }
+  [data-k="figures"][data-look="box"] > [data-k="figure"] {
+    border: max(1px, var(--k-border)) var(--k-border-style) var(--k-card-rim, var(--k-line));
+    background: var(--k-card-ground, var(--k-paper));
+    box-shadow: var(--k-card-shadow, var(--k-shadow-card));
+  }
+  [data-k="figures"][data-look="fill"] > [data-k="figure"] {
+    background: var(--k-card-ground, var(--k-fill));
+  }
+  [data-k="figures"][data-look="bare"] > [data-k="figure"] {
+    padding-inline: 0;
+    border-block-start: max(1px, var(--k-border)) solid var(--k-card-rim, var(--k-ink));
+    border-radius: 0;
+  }
+  [data-k="figure-label"] {
+    display: flex;
+    align-items: center;
+    gap: 0.5em;
+    color: var(--k-soft);
+    font-size: var(--k-text-small);
+    line-height: 1.35;
+    overflow-wrap: anywhere;
+    hyphens: auto;
+  }
+  [data-k="figure-link"] {
+    color: inherit;
+    text-decoration: none;
+  }
+  /* The whole figure is the link, and only its name is read as one. */
+  [data-k="figure-link"]::after {
+    content: "";
+    position: absolute;
+    z-index: 1;
+    inset: 0;
+    border-radius: inherit;
+  }
+  [data-k="figure"]:has([data-k="figure-link"]:hover) {
+    border-color: var(--k-ink);
+  }
+  [data-k="figure"]:has([data-k="figure-link"]:focus-visible) {
+    outline: var(--k-focus-width, 2px) solid var(--k-accent-ink);
+    outline-offset: var(--k-focus-gap, 2px);
+  }
+  [data-k="figure-value"] {
+    font-family: var(--k-font-head);
+    font-size: var(--k-figure-text, 2rem);
+    font-weight: var(--k-head-weight);
+    font-stretch: var(--k-head-width);
+    font-variant-numeric: var(--k-numbers, tabular-nums);
+    letter-spacing: var(--k-head-track);
+    line-height: 1.15;
+    overflow-wrap: anywhere;
+  }
+  /* All of one size, also the one that has a line of its own. */
+  @container k-figures (max-width: 30rem) {
+    [data-k="figure-value"] {
+      font-size: var(--k-figure-text, 1.35rem);
+    }
+  }
+  [data-k="figure-note"] {
+    color: var(--k-soft);
+    font-size: var(--k-text-small);
+    line-height: 1.4;
+  }
+  [data-k="figure-change"] {
+    color: var(--k-ink);
+    font-weight: var(--k-weight-strong);
+    font-variant-numeric: var(--k-numbers, tabular-nums);
+    white-space: nowrap;
+  }
+  [data-k="figure-change"][data-kind="good"] {
+    color: var(--k-good-ink);
+  }
+  [data-k="figure-change"][data-kind="bad"] {
+    color: var(--k-bad-ink);
+  }
+  [data-k="figure-course"] {
+    width: 100%;
+    height: var(--k-figure-course, 2.25rem);
+    margin-block-start: auto;
+  }
+  [data-k="figure-course"] polyline {
+    fill: none;
+    stroke: var(--k-accent-ink);
+    stroke-width: 1.75px;
+    stroke-linejoin: round;
+    vector-effect: non-scaling-stroke;
+  }
+  [data-k="figure-course"] polygon {
+    fill: var(--k-tint);
+    opacity: 0.6;
+  }
+}

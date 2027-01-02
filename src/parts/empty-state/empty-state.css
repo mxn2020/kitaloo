@@ -3,13 +3,17 @@
     display: grid;
     justify-items: var(--k-empty-state-align, start);
     gap: var(--k-gap-s);
-    padding: var(--k-empty-state-pad, var(--k-gap-xl) var(--k-gap-l));
+    padding: var(--k-empty-state-pad, var(--k-gap-xl) 0);
+  }
+  [data-tight] [data-k="empty-state"] {
+    padding-inline: var(--k-gap-l);
   }
   [data-k="empty-picture"] {
     color: var(--k-accent-ink);
     font-size: 2rem;
   }
   [data-k="empty-state"][data-kind="bad"] {
+    padding-inline-start: var(--k-gap-l);
     border-inline-start: max(3px, var(--k-border)) solid var(--k-bad-ink);
   }
   [data-k="empty-state"][data-kind="bad"] > [data-k="empty-picture"] {

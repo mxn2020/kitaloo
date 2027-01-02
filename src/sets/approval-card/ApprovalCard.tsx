@@ -6,7 +6,7 @@ import { Badge, type BadgeProps } from "../../parts/badge/Badge";
 import { Button } from "../../parts/button/Button";
 import { Card } from "../../parts/card/Card";
 import { TextArea } from "../../parts/text-area/TextArea";
-import { enSets } from "../../words/en/sets";
+import { enTalk } from "../../words/en/talk";
 import { useWords } from "../../words/useWords";
 
 export type Decision = "approved" | "denied" | "changed";
@@ -52,7 +52,7 @@ const KINDS: Readonly<Record<NonNullable<ApprovalCardProps["state"]>, BadgeProps
 export function ApprovalCard(props: ApprovalCardProps) {
   const { title, from, when, children, facts, state = "waiting", onDecide } = props;
   const { approveLabel, denyLabel, canChange = true, level = 3, className, pieces } = props;
-  const say = useWords(enSets);
+  const say = useWords(enTalk);
   const id = useId();
   const [busy, setBusy] = useState<Decision | null>(null);
   const [isAsking, setIsAsking] = useState(false);

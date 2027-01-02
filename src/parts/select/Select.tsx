@@ -3,7 +3,7 @@ import { type KeyboardEvent, type ReactNode, useId, useState } from "react";
 import { Bit, type Pieces } from "../../core/Bit";
 import { useLook } from "../../core/context";
 import { useValue } from "../../core/useValue";
-import { enParts } from "../../words/en/parts";
+import { enBasic } from "../../words/en/basic";
 import { useWords } from "../../words/useWords";
 import { Field, type FieldPiece, type FieldShared } from "../field/Field";
 import { IconSort } from "../icon/icons";
@@ -36,7 +36,7 @@ export interface SelectProps<V extends string = string> extends FieldShared {
 export function Select<V extends string = string>(props: SelectProps<V>) {
   const { options, placeholder, before, pieces, name, isRequired, isDisabled, onChange } = props;
   const { autoComplete } = props;
-  const say = useWords(enParts);
+  const say = useWords(enBasic);
   const look = useLook("field", props.look, "box");
   const id = useId();
   const opener = useOpener();

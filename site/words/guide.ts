@@ -46,7 +46,7 @@ export const GUIDE: Readonly<
       {
         id: "form",
         title: "Forms",
-        text: "useForm keeps values, mistakes and a draft; bind hands all of it to a field. Mistakes show when somebody leaves a field, not while typing, and the first wrong one gets the focus.",
+        text: "useForm keeps values, mistakes and a draft; bind hands all of it to a field. Mistakes show when somebody tries to save, not while typing, and the first wrong one gets the focus.",
       },
       {
         id: "question",
@@ -122,7 +122,7 @@ export const GUIDE: Readonly<
       {
         id: "form",
         title: "Formulare",
-        text: "useForm hält Werte, Fehler und einen Entwurf; bind reicht alles an ein Feld weiter. Fehler erscheinen beim Verlassen eines Feldes, nicht beim Tippen, und das erste falsche Feld bekommt den Fokus.",
+        text: "useForm hält Werte, Fehler und einen Entwurf; bind reicht alles an ein Feld weiter. Fehler erscheinen beim Versuch zu speichern, nicht beim Tippen, und das erste falsche Feld bekommt den Fokus.",
       },
       {
         id: "question",
@@ -198,7 +198,7 @@ export const GUIDE: Readonly<
       {
         id: "form",
         title: "Formulieren",
-        text: "useForm bewaart waarden, fouten en een concept; bind geeft alles door aan een veld. Fouten verschijnen als iemand een veld verlaat, niet tijdens het typen, en het eerste foute veld krijgt de focus.",
+        text: "useForm bewaart waarden, fouten en een concept; bind geeft alles door aan een veld. Fouten verschijnen als iemand probeert op te slaan, niet tijdens het typen, en het eerste foute veld krijgt de focus.",
       },
       {
         id: "question",

@@ -1,6 +1,7 @@
 import { type ReactNode, useMemo, useState } from "react";
 import { Bit, type Pieces } from "../../core/Bit";
 import { useKit, useLook } from "../../core/context";
+import { parted } from "../../core/split";
 import { useValue } from "../../core/useValue";
 import { Button } from "../../parts/button/Button";
 import { Checkbox } from "../../parts/checkbox/Checkbox";
@@ -17,9 +18,9 @@ import type { MenuItem } from "../../parts/menu/items";
 import { Pages } from "../../parts/pages/Pages";
 import { Skeleton } from "../../parts/skeleton/Skeleton";
 import type { PartLooks } from "../../theme/types";
-import { enSets } from "../../words/en/sets";
+import { enTable } from "../../words/en/table";
 import { useWords } from "../../words/useWords";
-import { EditCell } from "./Cell";
+import { EditCell, keepFocus, openRow } from "./Cell";
 import { type Column, download, type Sorting, sortRows, toCsv, writeCell } from "./columns";
 
 export interface DataTableProps<Row> {
@@ -39,12 +40,17 @@ export interface DataTableProps<Row> {
   bulk?: (chosen: readonly Row[], done: () => void) => ReactNode;
   /** The menu at the end of each row. */
   actions?: (row: Row) => readonly MenuItem[];
-  /** Makes the first cell a button that opens the row. */
+  /** Opens a row: a press anywhere in it, and for keys a button in its first cell. */
   onOpen?: (row: Row) => void;
   /** Rows on one page. Left out, all are shown. */
   pageSize?: number;
+  /** The page, when the app holds it: in the address, or for the way back from a row. */
+  page?: number;
+  onPage?: (page: number) => void;
   /** A file name: then the table can be downloaded as CSV, all rows or the chosen ones. */
   exportAs?: string;
+  /** In place of "200 rows": your own words, or null for nothing. */
+  count?: ReactNode;
   /** While the first rows are on their way. */
   isLoading?: boolean;
   /** Shown when there are no rows. */
@@ -65,14 +71,16 @@ export interface DataTableProps<Row> {
 export function DataTable<Row>(props: DataTableProps<Row>) {
   const { label, isLabelShown, rows, columns, idOf, bulk, actions, onOpen, pageSize } = props;
   const { exportAs, isLoading, empty, className, pieces } = props;
-  const say = useWords(enSets);
+  const say = useWords(enTable);
   const { language } = useKit();
   const look = useLook("table", props.look, "lines");
   const [sorting, setSorting] = useValue(props.sorting, null, props.onSort);
   const [picked, setPicked] = useState<ReadonlySet<string>>(new Set());
-  const [page, setPage] = useState(1);
+  const [page, setPage] = useValue(props.page, 1, props.onPage);
   const first = columns[0];
-  const nameOf = props.nameOf ?? ((row: Row) => (first ? writeCell(first.get(row), language) : ""));
+  const nameOf =
+    props.nameOf ??
+    ((row: Row) => (first ? writeCell(first.get(row), language, first.format) : ""));
   const sorted = useMemo(
     () => sortRows(rows, columns, sorting, language),
     [rows, columns, sorting, language],
@@ -82,7 +90,10 @@ export function DataTable<Row>(props: DataTableProps<Row>) {
   const shown = pageSize ? sorted.slice((at - 1) * pageSize, at * pageSize) : sorted;
   // Only rows that are still there count: filters and deleting take the others away.
   const chosen = sorted.filter((row) => picked.has(idOf(row)));
-  const clear = () => setPicked(new Set());
+  const clear = () => {
+    keepFocus();
+    setPicked(new Set());
+  };
   const pick = (ids: readonly string[], isOn: boolean) => {
     const next = new Set(picked);
     for (const id of ids)
@@ -97,10 +108,15 @@ export function DataTable<Row>(props: DataTableProps<Row>) {
   const sortable = columns.filter((one) => one.canSort !== false);
   const isAll = shown.length > 0 && shown.every((row) => picked.has(idOf(row)));
   const save = () =>
-    exportAs && download(exportAs, toCsv(chosen.length ? chosen : sorted, columns));
+    exportAs && download(exportAs, toCsv(chosen.length ? chosen : sorted, columns, language));
   const cellOf = (row: Row, column: Column<Row>, i: number) => {
     if (column.onEdit) return <EditCell {...{ row, column, language }} name={nameOf(row)} />;
-    const inside = column.show ? column.show(row) : writeCell(column.get(row), language);
+    const words = column.show
+      ? column.show(row)
+      : writeCell(column.get(row), language, column.format);
+    // A long word is parted with a hyphen, not just anywhere.
+    const isLong = typeof words === "string" && /\p{L}{13}/u.test(words);
+    const inside = isLong ? <span>{parted(words)}</span> : words;
     if (i > 0 || !onOpen) return inside;
     return (
       <button type="button" data-k="table-open" onClick={() => onOpen(row)}>
@@ -116,7 +132,12 @@ export function DataTable<Row>(props: DataTableProps<Row>) {
       piece={pieces?.root}
       aria-busy={isLoading}
     >
-      <Bit k="table-bar" piece={pieces?.bar} data-chosen={chosen.length > 0 || undefined}>
+      <Bit
+        k="table-bar"
+        piece={pieces?.bar}
+        data-chosen={chosen.length > 0 || undefined}
+        data-bare={(props.count === null && !isLabelShown && !exportAs && !bulk) || undefined}
+      >
         {chosen.length > 0 && bulk ? (
           <>
             <strong role="status">{say("table.chosen", { n: chosen.length })}</strong>
@@ -128,26 +149,32 @@ export function DataTable<Row>(props: DataTableProps<Row>) {
         ) : (
           <>
             {isLabelShown && <strong data-k="table-label">{label}</strong>}
-            <span data-k="table-count">{say("table.rows", { n: rows.length })}</span>
+            {props.count !== null && (
+              <span data-k="table-count">
+                {props.count ?? say("table.rows", { n: rows.length })}
+              </span>
+            )}
           </>
         )}
-        <Menu
-          align="end"
-          trigger={
-            <Button size="small" kind="quiet" icon={<IconSort />} data-table-sort="">
-              {say("table.sort")}
-            </Button>
-          }
-          items={sortable.map((one) => ({
-            label: one.label,
-            isOn: sorting?.key === one.key,
-            hint:
-              sorting?.key === one.key
-                ? say(sorting.isDown ? "table.down" : "table.up")
-                : undefined,
-            onChoose: () => turn(one),
-          }))}
-        />
+        {sortable.length > 0 && (
+          <Menu
+            align="end"
+            trigger={
+              <Button size="small" kind="quiet" icon={<IconSort />} data-table-sort="">
+                {say("table.sort")}
+              </Button>
+            }
+            items={sortable.map((one) => ({
+              label: one.label,
+              isOn: sorting?.key === one.key,
+              hint:
+                sorting?.key === one.key
+                  ? say(sorting.isDown ? "table.down" : "table.up")
+                  : undefined,
+              onChoose: () => turn(one),
+            }))}
+          />
+        )}
         {exportAs && (
           <Button size="small" kind="quiet" icon={<IconDownload />} onClick={save}>
             {say("table.export")}
@@ -160,7 +187,7 @@ export function DataTable<Row>(props: DataTableProps<Row>) {
             {bulk && (
               <th data-slim="">
                 <Checkbox
-                  label={say("table.all")}
+                  label={say(pages > 1 ? "table.page" : "table.all")}
                   isLabelHidden
                   value={isAll}
                   isPartly={!isAll && chosen.length > 0}
@@ -219,6 +246,7 @@ export function DataTable<Row>(props: DataTableProps<Row>) {
                     key={id}
                     k="table-row"
                     data-on={picked.has(id) || undefined}
+                    onClick={onOpen && openRow}
                     piece={pieces?.row}
                   >
                     {bulk && (

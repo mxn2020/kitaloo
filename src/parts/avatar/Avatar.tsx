@@ -1,6 +1,6 @@
 import { type ReactNode, useState } from "react";
 import { Bit, type Pieces } from "../../core/Bit";
-import { enParts } from "../../words/en/parts";
+import { enFew } from "../../words/en/few";
 import { useWords } from "../../words/useWords";
 
 export interface AvatarProps {
@@ -76,7 +76,7 @@ export interface AvatarStackProps {
  * <AvatarStack people={members} most={4} />
  */
 export function AvatarStack({ people, most = 4, size = "2.25rem", className }: AvatarStackProps) {
-  const say = useWords(enParts);
+  const say = useWords(enFew);
   const shown = people.length > most + 1 ? people.slice(0, most) : people;
   const rest = people.length - shown.length;
   return (

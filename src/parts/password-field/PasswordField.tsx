@@ -1,6 +1,6 @@
 import { useState } from "react";
 import { useValue } from "../../core/useValue";
-import { enParts } from "../../words/en/parts";
+import { enFew } from "../../words/en/few";
 import { useWords } from "../../words/useWords";
 import { IconButton } from "../icon-button/IconButton";
 import { IconEye, IconEyeOff } from "../icon/icons";
@@ -35,7 +35,7 @@ export function PasswordField({
   hint,
   ...rest
 }: PasswordFieldProps) {
-  const say = useWords(enParts);
+  const say = useWords(enFew);
   const [isOpen, setIsOpen] = useState(false);
   const [text, setText] = useValue(value, start, onChange);
   const strength = strengthOf(text, ownWords);

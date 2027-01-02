@@ -22,6 +22,8 @@ import "./part.css";
 
 /** These need a place of their own on every look: they cover or fill a whole screen. */
 const FULL = new Set(["app-frame", "sign-in"]);
+/** Small parts that only show what they are for where there is room. */
+const WIDE = new Set(["beside", "figures"]);
 
 function useDetails(name: string) {
   const [details, setDetails] = useState<PartDetails | null>(null);
@@ -65,6 +67,7 @@ export default function Part({ name }: { name: string }) {
       </Suspense>
     </PageCatcher>
   );
+  const isSmall = info.level === "parts" && !WIDE.has(name);
   const isFull = FULL.has(name);
   return (
     <div className="stack part">
@@ -117,8 +120,8 @@ export default function Part({ name }: { name: string }) {
                 <LookFrame
                   theme={looks[one]}
                   isPicture
-                  width={info.level === "parts" ? 460 : 900}
-                  height={info.level === "parts" ? 300 : 620}
+                  width={isSmall ? 460 : 900}
+                  height={isSmall ? 300 : 620}
                 >
                   <div className={isFull ? undefined : "look-pad"}>{example}</div>
                 </LookFrame>

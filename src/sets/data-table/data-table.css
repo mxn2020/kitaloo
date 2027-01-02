@@ -14,6 +14,12 @@
     gap: var(--k-gap-s);
     min-height: max(var(--k-control-small), var(--k-touch));
   }
+  /* Nothing in it but the button to sort, and that only on phones. */
+  @container k-table (min-width: 36.01rem) {
+    [data-k="table-bar"][data-bare]:not([data-chosen]) {
+      display: none;
+    }
+  }
   [data-k="table-bar"][data-chosen] > :first-child {
     margin-inline-end: auto;
   }
@@ -85,11 +91,18 @@
     background: var(--k-tint);
   }
   [data-k="table-cell"] {
+    hyphens: auto;
     overflow-wrap: anywhere;
   }
   /* An amount stays in one piece as long as there is any room. */
   [data-k="table-cell"][data-align="end"] {
     overflow-wrap: break-word;
+  }
+  [data-k="table-cell"] > [data-k="badge"] {
+    white-space: nowrap;
+  }
+  [data-k="table-row"][data-on] [data-k="badge"] {
+    --k-tint: var(--k-paper);
   }
   [data-k="table-cell"][data-first] {
     font-weight: var(--k-weight-strong);
@@ -106,6 +119,9 @@
     color: inherit;
     font: inherit;
     text-align: inherit;
+    cursor: pointer;
+  }
+  [data-k="table-row"]:has([data-k="table-open"]) {
     cursor: pointer;
   }
   [data-k="table-open"]:hover {

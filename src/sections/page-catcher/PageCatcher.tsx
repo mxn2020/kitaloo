@@ -1,7 +1,7 @@
 import { Component, type ErrorInfo, type ReactNode } from "react";
 import { Button } from "../../parts/button/Button";
 import { EmptyState } from "../../parts/empty-state/EmptyState";
-import { enSections } from "../../words/en/sections";
+import { enFrame } from "../../words/en/frame";
 import { useWords } from "../../words/useWords";
 
 export interface PageCatcherProps {
@@ -63,7 +63,7 @@ interface BrokenProps {
   homeHref: string;
 }
 function Broken({ error, again, homeHref }: BrokenProps) {
-  const say = useWords(enSections);
+  const say = useWords(enFrame);
   return (
     <div data-k="page-broken" role="alert">
       <EmptyState

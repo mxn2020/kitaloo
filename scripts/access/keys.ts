@@ -27,6 +27,9 @@ const stopNow = (page: Page): Promise<Stop | null> =>
       n = box.stopCount = (box.stopCount ?? 0) + 1;
       box.stops.set(at, n);
     }
+    const html = at.outerHTML.replace(/\s+/g, " ").slice(0, 120);
+    // Hours and minutes of one field: taking the focus away and back would lead to the hours again, for ever.
+    if (at.hasAttribute("data-stop")) return { n, html, isSeen: true, opens: false };
     at.setAttribute("data-stop", String(n));
     /** The focus may be drawn by the element or by the frame around it. */
     const around = [
@@ -45,7 +48,7 @@ const stopNow = (page: Page): Promise<Stop | null> =>
     at.focus({ preventScroll: true });
     return {
       n,
-      html: at.outerHTML.replace(/\s+/g, " ").slice(0, 120),
+      html,
       isSeen: withFocus.some((one, i) => one !== without[i]),
       opens: at.hasAttribute("aria-haspopup") && at.getAttribute("aria-expanded") !== "true",
     };

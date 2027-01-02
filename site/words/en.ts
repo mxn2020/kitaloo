@@ -65,6 +65,8 @@ export const en = {
   "part.values.lead": "Type a value and the example above changes at once.",
   "part.values.none": "It only uses the values of the theme.",
   "part.props": "Props",
+  "part.shapes": "Shapes",
+  "part.shapes.lead": "How the values look that the props take: columns, options, filters.",
   "part.pieces": "Pieces",
   "part.pieces.lead": "Names for the prop pieces, and the data-k names in the page for CSS.",
   "part.functions": "Functions",

@@ -35,6 +35,14 @@
     flex: 1 1 11rem;
     min-width: 0;
   }
+  /* A button there stands on the line of the title and does not make the head taller. */
+  [data-k="card-head"] > [data-k="button"] {
+    --_h: max(var(--k-control), var(--k-touch));
+    margin-block: min(0px, (1.2 * var(--k-card-title-text, var(--k-h3)) - var(--_h)) / 2);
+  }
+  [data-k="card-head"] > [data-size="small"] {
+    --_h: max(var(--k-control-small), var(--k-touch));
+  }
   [data-k="card-title"] {
     margin: 0;
     font-family: var(--k-font-head);
@@ -66,6 +74,11 @@
     padding-bottom: 0;
     border-end-start-radius: inherit;
     border-end-end-radius: inherit;
+  }
+  /* Lists and tables in it begin where its title begins. */
+  [data-k="card"][data-tight]:not([data-look="bare"]) {
+    --k-item-pad: var(--k-gap) var(--_pad);
+    --k-table-edge: var(--_pad);
   }
   [data-k="card-foot"] {
     display: flex;

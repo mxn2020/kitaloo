@@ -5,7 +5,7 @@ import { trouble } from "../../core/save";
 import { Banner } from "../../parts/banner/Banner";
 import { Button } from "../../parts/button/Button";
 import { IconCheck } from "../../parts/icon/icons";
-import { enSets } from "../../words/en/sets";
+import { enTalk } from "../../words/en/talk";
 import { useWords } from "../../words/useWords";
 
 export interface WizardStep {
@@ -47,7 +47,7 @@ export interface WizardProps {
  */
 export function Wizard(props: WizardProps) {
   const { steps, onDone, doneLabel, start, onStep, level = 2, className, pieces } = props;
-  const say = useWords(enSets);
+  const say = useWords(enTalk);
   const title = useRef<HTMLHeadingElement>(null);
   const [at, setAt] = useState(() =>
     Math.max(

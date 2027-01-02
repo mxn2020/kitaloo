@@ -36,6 +36,13 @@ jobs:
       - name: Package
         if: ${{ !cancelled() }}
         run: npm run pack:lib
+      - name: The package, to try it in an app before it is released
+        if: ${{ !cancelled() }}
+        uses: actions/upload-artifact@v4
+        with:
+          name: package
+          path: dist/kitaloo-*.tgz
+          retention-days: 7
       - name: What one, five and twenty units weigh
         if: ${{ !cancelled() }}
         run: npm run weigh

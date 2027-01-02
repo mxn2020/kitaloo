@@ -2,7 +2,7 @@ import { Radio } from "@base-ui/react/radio";
 import { RadioGroup } from "@base-ui/react/radio-group";
 import { bit, type Pieces } from "../../core/Bit";
 import { Seat } from "../../core/Seat";
-import { enParts } from "../../words/en/parts";
+import { enFew } from "../../words/en/few";
 import { useWords } from "../../words/useWords";
 import { Field, type FieldPiece, type FieldShared } from "../field/Field";
 import { IconStar } from "../icon/icons";
@@ -26,7 +26,7 @@ export interface RatingProps extends Omit<FieldShared, "look"> {
  */
 export function Rating(props: RatingProps) {
   const { value, start, onChange, all = 5, isReadOnly, pieces } = props;
-  const say = useWords(enParts);
+  const say = useWords(enFew);
   const stars = Array.from({ length: all }, (_, i) => i + 1);
   if (isReadOnly) {
     const has = value ?? start ?? 0;

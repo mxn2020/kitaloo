@@ -3,19 +3,17 @@ import { Bit, type Pieces } from "../../core/Bit";
 import { useKit } from "../../core/context";
 import { keep, recall } from "../../core/save";
 import { Button } from "../../parts/button/Button";
-import { DateRangeField, type DayRange } from "../../parts/date-field/DateField";
+import type { DayRange } from "../../parts/date-field/DateField";
 import { sayDay } from "../../parts/date-field/days";
 import { IconButton } from "../../parts/icon-button/IconButton";
-import { IconCheck, IconClose, IconFilter, IconPlus } from "../../parts/icon/icons";
-import { Checkbox } from "../../parts/checkbox/Checkbox";
+import { IconClose, IconFilter, IconPlus } from "../../parts/icon/icons";
 import { Popover } from "../../parts/popover/Popover";
 import { SearchField } from "../../parts/search-field/SearchField";
-import { Select } from "../../parts/select/Select";
 import { Sheet } from "../../parts/sheet/Sheet";
-import { Switch } from "../../parts/switch/Switch";
 import { TextField } from "../../parts/text-field/TextField";
-import { enSets } from "../../words/en/sets";
+import { enDesk } from "../../words/en/desk";
 import { useWords } from "../../words/useWords";
+import { Control, writeEnds } from "./Control";
 import {
   type FilterKind,
   type Filters,
@@ -67,7 +65,7 @@ export function FilterBar<Row = never>(props: FilterBarProps<Row>) {
     actions,
   } = props;
   const { className, pieces } = props;
-  const say = useWords(enSets);
+  const say = useWords(enDesk);
   const { language } = useKit();
   const [kept, setKept] = useState<readonly SavedView[]>(
     () => (saveAs && typeof window !== "undefined" && recall(keyOf(saveAs), areViews)) || [],
@@ -102,6 +100,7 @@ export function FilterBar<Row = never>(props: FilterBarProps<Row>) {
       const days = (has as DayRange).map((day) => sayDay(day, language, { dateStyle: "medium" }));
       return `${one.label}: ${days.join(" – ")}`;
     }
+    if (one.kind === "amount") return `${one.label}: ${writeEnds(has, one.format, language, say)}`;
     const chosen = typeof has === "string" ? [has] : (has as readonly string[]);
     const labels = chosen.map((v) => one.options.find((option) => option.value === v)?.label ?? v);
     return `${one.label}: ${labels.join(", ")}`;
@@ -217,66 +216,5 @@ export function FilterBar<Row = never>(props: FilterBarProps<Row>) {
         </Bit>
       )}
     </Bit>
-  );
-}
-
-interface ControlProps {
-  kind: FilterKind;
-  value: Filters[string];
-  onChange: (value: Filters[string]) => void;
-}
-function Control<Row>({
-  kind,
-  value,
-  onChange,
-}: Omit<ControlProps, "kind"> & { kind: FilterKind<Row> }) {
-  const say = useWords(enSets);
-  const { label } = kind;
-  if (kind.kind === "switch")
-    return <Switch label={label} value={Boolean(value)} onChange={onChange} />;
-  if (kind.kind === "days")
-    return (
-      <DateRangeField
-        label={label}
-        value={(value as DayRange | undefined) ?? null}
-        onChange={onChange}
-      />
-    );
-  if (kind.kind === "one")
-    return (
-      <Select
-        label={label}
-        options={[{ value: "", label: say("filter.any") }, ...kind.options]}
-        value={typeof value === "string" ? value : ""}
-        onChange={(next) => onChange(next || undefined)}
-      />
-    );
-  const chosen = Array.isArray(value) ? (value as readonly string[]) : [];
-  return (
-    <div data-k="filter-many">
-      <Popover
-        align="start"
-        trigger={
-          <Button icon={chosen.length ? <IconCheck /> : kind.icon}>
-            {label}
-            {chosen.length > 0 && ` (${chosen.length})`}
-          </Button>
-        }
-      >
-        {kind.options.map((one) => (
-          <Checkbox
-            key={one.value}
-            label={one.label}
-            hint={one.hint}
-            value={chosen.includes(one.value)}
-            onChange={(isOn) =>
-              onChange(
-                isOn ? [...chosen, one.value] : chosen.filter((other) => other !== one.value),
-              )
-            }
-          />
-        ))}
-      </Popover>
-    </div>
   );
 }

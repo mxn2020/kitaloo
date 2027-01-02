@@ -2,7 +2,7 @@ import type { enSections } from "../en/sections";
 import type { Same } from "../types";
 
 export const deSections: Same<typeof enSections> = {
-  "catch.title": "Diese Seite ist gestolpert",
+  "catch.title": "Diese Seite hat einen Fehler",
   "catch.text":
     "Alles andere ist unversehrt. Versuchen Sie es noch einmal oder gehen Sie zurück zum Anfang.",
   "catch.again": "Noch einmal versuchen",

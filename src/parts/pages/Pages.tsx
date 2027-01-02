@@ -1,5 +1,5 @@
 import { Bit, type Pieces } from "../../core/Bit";
-import { enParts } from "../../words/en/parts";
+import { enBasic } from "../../words/en/basic";
 import { useWords } from "../../words/useWords";
 import { IconButton } from "../icon-button/IconButton";
 import { IconArrowLeft, IconArrowRight } from "../icon/icons";
@@ -28,7 +28,7 @@ export function pagesShown(page: number, all: number): number[] {
  * <Pages page={page} all={12} onChange={setPage} />
  */
 export function Pages({ page, all, onChange, className, pieces }: PagesProps) {
-  const say = useWords(enParts);
+  const say = useWords(enBasic);
   if (all < 2) return null;
   return (
     <Bit

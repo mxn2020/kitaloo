@@ -1,6 +1,6 @@
 {
   "name": "kitaloo",
-  "version": "0.5.0",
+  "version": "0.6.0",
   "private": true,
   "description": "React parts, sets and screens with one theme engine: one kit, any look.",
   "license": "MIT",
@@ -26,7 +26,7 @@
     "build:lib": "npm run make && tsx scripts/build-lib.ts",
     "pack:lib": "npm run build:lib && npm pack ./dist/lib --pack-destination dist",
     "typecheck": "tsc --noEmit",
-    "check": "npm run make && tsx scripts/check-rules.ts && tsx scripts/check-css.ts && tsx scripts/check-contrast.ts && tsx scripts/check-sizes.ts && tsx scripts/check-kept.ts",
+    "check": "npm run make && tsx scripts/check-rules.ts && tsx scripts/check-css.ts && tsx scripts/check-contrast.ts && tsx scripts/check-sizes.ts && tsx scripts/check-kept.ts && tsx scripts/check-finds.ts",
     "access": "npm run make && tsx scripts/check-access.ts",
     "try-start": "tsx scripts/try-start.ts",
     "keep": "npm run make && tsx scripts/check-kept.ts --keep && prettier --write scripts/kept.json",

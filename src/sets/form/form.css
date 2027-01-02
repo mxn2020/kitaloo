@@ -18,7 +18,7 @@
     [data-k="form-fields"][data-columns="2"] {
       grid-template-columns: 1fr 1fr;
     }
-    [data-k="form-fields"][data-columns="2"] > [data-wide] {
+    [data-k="form-fields"][data-columns="2"] > :is([data-wide], :has(> * > [data-area])) {
       grid-column: 1 / -1;
     }
   }
@@ -31,14 +31,38 @@
   [data-k="form-foot"][data-sticky] {
     position: sticky;
     z-index: 2;
-    inset-block-end: 0;
-    padding-block: var(--k-gap) max(var(--k-gap), env(safe-area-inset-bottom));
-    border-top: max(1px, var(--k-border)) solid var(--k-line);
+    inset-block-end: max(
+      var(--k-app-frame-below, 0px) + var(--k-gap-s),
+      env(safe-area-inset-bottom)
+    );
+    padding: var(--k-form-foot-pad, var(--k-gap-s) var(--k-gap));
+    border: max(1px, var(--k-border)) var(--k-border-style) var(--k-line);
+    border-radius: min(var(--k-form-foot-corner, var(--k-corner-box)), 28px);
     background: var(--k-form-foot-ground, var(--k-paper));
+    box-shadow: var(--k-shadow-high);
+  }
+  /* Keys must not lead to something that lies behind it. */
+  [data-k="form"]:has(> [data-sticky])
+    > [data-k="form-fields"]
+    :is(a, button, input, textarea, [tabindex]) {
+    scroll-margin-block-end: calc(var(--k-app-frame-below, 0px) + 13rem);
   }
   [data-k="form-state"] {
     color: var(--k-soft);
     font-size: var(--k-text-small);
+  }
+  /* On a phone the button to undo says it already, and the row stays low. */
+  @container (max-width: 30rem) {
+    [data-sticky] > [data-unsaved]:not([data-wrong]) {
+      position: absolute;
+      clip-path: inset(50%);
+    }
+  }
+  /* With letters twice as big it would take half the screen. */
+  @container (max-width: 15rem) {
+    [data-k="form-foot"][data-sticky] {
+      position: static;
+    }
   }
   [data-k="form-state"][data-wrong] {
     color: var(--k-bad-ink);

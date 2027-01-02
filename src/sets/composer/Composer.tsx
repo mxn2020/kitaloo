@@ -6,7 +6,7 @@ import { sizeOf } from "../../parts/file-drop/FileDrop";
 import { IconButton } from "../../parts/icon-button/IconButton";
 import { IconClip, IconClose, IconFile, IconSend } from "../../parts/icon/icons";
 import { OPTION, POPUP } from "../../parts/popup/popup";
-import { enSets } from "../../words/en/sets";
+import { enTalk } from "../../words/en/talk";
 import { useWords } from "../../words/useWords";
 import { askedAt, suggested, type Suggestion } from "./suggest";
 
@@ -48,7 +48,7 @@ const hasKeys = () => matchMedia("(hover: hover) and (pointer: fine)").matches;
 export function Composer(props: ComposerProps) {
   const { onSend, people = [], commands = [], canAddFiles, draft, onType, above, tools } = props;
   const { most = 8000, className, pieces } = props;
-  const say = useWords(enSets);
+  const say = useWords(enTalk);
   const { language } = useKit();
   const id = useId();
   const key = draft && `kitaloo.writing.${draft}`;

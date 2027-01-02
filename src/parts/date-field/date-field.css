@@ -1,6 +1,8 @@
 @layer kitaloo.parts {
   [data-k="calendar"] {
     display: grid;
+    grid-template-columns: max-content;
+    justify-content: center;
     justify-items: center;
     gap: var(--k-gap-s);
     padding: var(--k-unit);
@@ -48,7 +50,7 @@
     font-size: var(--k-text-small);
     cursor: pointer;
   }
-  [data-k="calendar-day"]:hover:not(:disabled) {
+  [data-k="calendar-day"]:hover {
     background: var(--k-fill-more);
   }
   [data-k="calendar-day"][data-outside] {
@@ -68,7 +70,8 @@
     font-weight: var(--k-weight-strong);
     box-shadow: 0 0 0 1px var(--k-accent-edge) inset;
   }
-  [data-k="calendar-day"]:disabled {
+  [data-k="calendar-day"][aria-disabled] {
+    background: none;
     opacity: 0.4;
     text-decoration: line-through;
     cursor: default;

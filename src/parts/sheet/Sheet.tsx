@@ -1,10 +1,10 @@
 import { type ReactElement, type ReactNode, useId, useSyncExternalStore } from "react";
 import { Bit, type Pieces } from "../../core/Bit";
 import { fit } from "../../core/fit";
-import { enParts } from "../../words/en/parts";
+import { enBasic } from "../../words/en/basic";
 import { useWords } from "../../words/useWords";
 import { useTrigger } from "../dialog/useTrigger";
-import { Window } from "../dialog/Window";
+import { firstField, Window } from "../dialog/Window";
 import { IconButton } from "../icon-button/IconButton";
 import { IconClose } from "../icon/icons";
 import { useSwipe } from "./useSwipe";
@@ -14,7 +14,7 @@ export interface SheetProps {
   isOpen?: boolean;
   onOpenChange?: (isOpen: boolean) => void;
   title: ReactNode;
-  /** start and end are the sides in reading direction; auto: from the end, and from below on a phone. */
+  /** start and end are the sides in reading direction; auto: from the end, and from below on a phone. Default end. */
   side?: "start" | "end" | "bottom" | "auto";
   children: ReactNode;
   actions?: ReactNode;
@@ -31,16 +31,27 @@ const phone = {
   },
   now: () => phone.ask().matches,
 };
+/**
+ * Whoever starts to type at once must not press "Close" with the first space. A field far below what there is to read
+ * does not count: the sheet would begin in its middle.
+ */
+const fieldOfBody = (box: HTMLElement) => {
+  const body = box.querySelector<HTMLElement>('[data-k="sheet-body"]');
+  const field = body && firstField(body);
+  const { top, height } = box.getBoundingClientRect();
+  return field && field.getBoundingClientRect().top < top + height / 2 ? field : null;
+};
 const useIsPhone = () => useSyncExternalStore(phone.on, phone.now, () => false);
 /**
  * A sheet that comes in from an edge: details of a row, filters, a menu on phones. It can be swept away with a finger.
+ * With `side="auto"` it comes from below on a phone.
  *
  * @example
  * <Sheet trigger={<Button>Filters</Button>} title="Filters" side="end"><FilterForm /></Sheet>
  */
 export function Sheet(props: SheetProps) {
   const { title, children, actions, isBeside, pieces } = props;
-  const say = useWords(enParts);
+  const say = useWords(enBasic);
   const isPhone = useIsPhone();
   const side = props.side === "auto" ? (isPhone ? "bottom" : "end") : (props.side ?? "end");
   const id = useId();
@@ -55,6 +66,7 @@ export function Sheet(props: SheetProps) {
         piece={pieces?.popup}
         {...{ isOpen, isBeside, opener }}
         onLeave={leave}
+        first={fieldOfBody}
         aria-labelledby={id}
         data-side={side}
         {...swipe}

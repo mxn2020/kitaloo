@@ -1,6 +1,6 @@
 import type { ReactNode } from "react";
 import { Bit, type Pieces } from "../../core/Bit";
-import { enParts } from "../../words/en/parts";
+import { enBasic } from "../../words/en/basic";
 import { useWords } from "../../words/useWords";
 import { IconButton } from "../icon-button/IconButton";
 import { IconClose, IconDone, IconInfo, IconWarning, IconWrong } from "../icon/icons";
@@ -33,7 +33,7 @@ export function Banner({
   className,
   pieces,
 }: BannerProps) {
-  const say = useWords(enParts);
+  const say = useWords(enBasic);
   const Icon = ICONS[kind];
   return (
     <Bit

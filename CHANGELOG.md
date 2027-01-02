@@ -2,6 +2,66 @@
 
 Until 1.0 a minor version may rename things; each such change is listed here with what to do.
 
+## 0.6.0 (2027-01-02)
+
+Assistants that had never seen the kit built small apps with it and wrote down where they stumbled. This version is the answer to their lists.
+
+New
+
+- `Beside`: a wide column and a narrow one that stays in sight, for a form with its summary or a list with its filters
+- `Facts`: label and value, as a sum, as details or as tiles
+- `Figures`: the few numbers one looks at first, each with its change, good or bad, and its course as a small line
+- `SlotField`: one out of many short choices, such as the free times of a day; what is taken is struck through
+- `RowsField`: rows inside a form, as many as needed, each value with its own fault; a removed row can be brought back
+- `HoursField`: the opening hours of a week with breaks, and one day taken over for all
+- `FilterBar` filters by amount: `{ kind: "amount", format }`, with one end open if you like
+- `Column.format` writes numbers and days of a `DataTable` as you want them: `{ style: "currency", currency: "EUR" }`. `count` puts your own words in place of "200 rows", or none
+- `Grid columns={3}`: never more beside each other, so three cards fill a wide page
+- `Switch isLabelHidden`, and `useForm` gives `canRestore` and `restore`
+- `isClosed` of a `DateField` may answer with a sentence: "Closed on Mondays". Before `min` and after `max` the field names the day
+- `readNumber("1.250,50", "de")` from `kitaloo/number-field` for fields and cells of your own
+- `hasUnsaved()` from `kitaloo/form` tells your router or sheet that something typed is not saved, and `form.look()` shows the faults without saving
+- `DataTable page` and `onPage`: the app can hold the page, for the address or the way back. Days may be "2027-03-09" and follow `format`
+- Every part's page, its JSON and `llms.txt` show the shapes of columns, options, filters and forms. `/parts/kit.json` and `/parts/theme.json` are new, and the search knows other names for things, in three languages
+- The search field on the page of parts finds as well as the one for assistants: "star rating", "upload photo" and "chat bubble" found nothing there, now the best comes first.
+
+Better
+
+- The row with the button of `Form isSticky` is a sheet of its own and stands above the bar for thumbs
+- "Undo changes" in a form can be taken back
+- A filter with several choices looks like the other filters and says what is chosen
+- With `onOpen` a press anywhere in a row of a `DataTable` opens it, not only on its first cell
+- Long words in tables are parted with a hyphen, and a `Badge` in a cell stays in one piece
+- German words that were stiff: "optional", "Einträge", "Keine Treffer", "Als CSV herunterladen" and more
+- `Timeline hasTime` writes the time behind the day
+- Arrows in the calendar also walk over closed days, and a screen reader says that they are closed
+- Lists and tables in a tight `Card` begin where its title begins
+- An amount of money in a narrow `NumberField` is shown in full; the two buttons make room for it
+- A message does not cover the title or the buttons of an open sheet
+- A sheet that begins with fields puts the focus into the first one, no longer on "Close", where the first space closed it
+- In a form of two columns long text, rows and opening hours take the whole width
+- After an action for chosen rows the focus stays in the table, and the box at the top says that it chooses the rows of this page
+- Words of parts that you do not use are no longer loaded with those you do
+
+Mended
+
+- `Page` and a `DataTable` with pages on the same screen ruined each other: the page was centred and squeezed, and turned grey under the mouse
+- A day that was typed into a `DateField` and is closed or cannot be read was lost without a word when the form was saved. Now the form leads to it, and a closed day is called closed
+- A `NumberField` read "240,50" in English as 24,050 without a word. Marks of the other kind are now understood while they can only mean one thing; "1,250" stays a thousand and more
+- A list of several choices in `FilterBar`, and every `Popover` low on a page, made the page jump to its end when it opened, and each choice was read aloud by the name of the filter
+- A `DateField` could not read a month in words, not even the one it had written itself: "Mar 9, 2027"
+- A `DateField` read the birthday 7.4.88 as 2088. Two digits are now a year of the last century when `max` or good sense say so
+- On phones the bar for thumbs covered the save row of a form, and what the keys led to
+- The chosen day of a calendar could hardly be read while the mouse was on it
+- The CSV file had commas and decimal points in every language. Now it is written as spreadsheets expect it where the language is spoken. Days were those of Greenwich, often one too early; now they are those of the place, with the time if there is one
+- "Filter" broke in two on phones when buttons stood beside it, and the sort button showed up where nothing could be sorted
+
+What to do
+
+- Nothing has to be changed: every name of 0.5.0 is still there
+- If a program reads the CSV files of `DataTable` in a language with a decimal comma, it now gets semicolons. `toCsv(rows, columns)` without a language writes them as before
+- A `NumberField` is no longer wider than 20rem. For the old width set `--k-number-field-width: none`
+
 ## 0.5.0 (2027-01-02)
 
 Beauty by rules, a look from a colour and a typeface, and a first page that stands after five minutes.

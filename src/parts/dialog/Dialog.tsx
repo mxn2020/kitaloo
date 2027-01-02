@@ -1,7 +1,7 @@
 import { type ReactElement, type ReactNode, useId } from "react";
 import { Bit, type Pieces } from "../../core/Bit";
 import { fit } from "../../core/fit";
-import { enParts } from "../../words/en/parts";
+import { enBasic } from "../../words/en/basic";
 import { useWords } from "../../words/useWords";
 import { IconButton } from "../icon-button/IconButton";
 import { IconClose } from "../icon/icons";
@@ -35,7 +35,7 @@ export interface DialogProps {
  */
 export function Dialog(props: DialogProps) {
   const { title, lead, children, actions, size = "normal", isSticky, pieces } = props;
-  const say = useWords(enParts);
+  const say = useWords(enBasic);
   const id = useId();
   const { isOpen, change, button, opener } = useTrigger(props);
   return (

@@ -58,6 +58,8 @@ export const Row = ({ spread, align, ...rest }: RowProps) =>
 export interface GridProps extends Shared {
   /** A column is at least this wide; as many as fit stand beside each other. Default "16rem". */
   least?: string;
+  /** Never more beside each other than this, so that three cards fill a wide page. */
+  columns?: number;
 }
 /**
  * Equal columns, as many as there is room for, without a word about screens.
@@ -65,8 +67,11 @@ export interface GridProps extends Shared {
  * @example
  * <Grid least="12rem">{tools.map((one) => <Card key={one.id} title={one.name} />)}</Grid>
  */
-export const Grid = ({ least, ...rest }: GridProps) =>
-  draw("grid", rest, {}, least ? ({ "--k-grid-least": least } as CSSProperties) : undefined);
+export const Grid = ({ least = "", columns, ...rest }: GridProps) => {
+  // A little less than its share, for the room between them: that is never more than the largest gap.
+  const size = columns ? `max(${least || "16rem"}, 100% / ${columns} - var(--k-gap-xl))` : least;
+  return draw("grid", rest, {}, size ? ({ "--k-grid-least": size } as CSSProperties) : undefined);
+};
 
 export interface PageProps extends Shared {
   /** text: for reading and for forms · normal · full: all there is */
