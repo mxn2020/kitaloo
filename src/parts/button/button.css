@@ -32,6 +32,7 @@
       background-color var(--k-fast) var(--k-curve),
       color var(--k-fast) var(--k-curve),
       box-shadow var(--k-fast) var(--k-curve),
+      scale var(--k-fast) var(--k-curve),
       transform var(--k-fast) var(--k-curve);
   }
   [data-k="button"]:is(:hover, [data-popup-open]) {
@@ -77,6 +78,9 @@
     /* On a coloured bar it is written in the bar's colour. */
     --_ink: var(--k-button-quiet-ink, currentColor);
   }
+  [data-k="button"]:active:not(:disabled, [data-look="plate"]) {
+    scale: 0.98;
+  }
   /* line: only the rim; the main one is filled once the hand is on it. */
   [data-k="button"][data-look="line"]:not([data-kind="quiet"]) {
     --_ground: var(--k-paper);
@@ -109,28 +113,43 @@
     transform: translateY(calc(var(--_depth) - 1px));
     box-shadow: 0 1px 0 var(--_rim);
   }
-  /* text: words with a line under them; only the main one keeps a strong rule. */
+  /* text: words with a line under them, as in a book. The main one has the strong line; wide ones get a frame. */
   [data-k="button"][data-look="text"] {
     --_ground: transparent;
     --_ground-over: transparent;
     --_ink: var(--k-ink);
-    border-color: transparent;
-    border-bottom: max(1px, var(--k-border)) solid var(--k-edge);
+    --_line: var(--k-edge);
     padding-inline: 2px;
+    text-decoration: underline 1px var(--_line);
+    text-underline-offset: 0.35em;
   }
   [data-k="button"][data-look="text"][data-kind="main"] {
     --_ink: var(--k-accent-ink);
-    border-bottom: 3px double var(--k-accent-ink);
+    --_line: currentColor;
+    text-decoration-thickness: 2px;
   }
   [data-k="button"][data-look="text"][data-kind="danger"] {
     --_ink: var(--k-bad-ink);
-    border-bottom-color: var(--k-bad-ink);
+    --_line: currentColor;
   }
   [data-k="button"][data-look="text"][data-kind="quiet"] {
-    border-bottom-color: transparent;
+    --_line: transparent;
   }
   [data-k="button"][data-look="text"]:hover {
-    border-bottom-color: currentColor;
+    --_line: currentColor;
+  }
+  [data-k="button"][data-look="text"]:not([data-wide]) {
+    border-color: transparent;
+  }
+  [data-k="button"][data-look="text"][data-wide] {
+    --_rim: var(--_line);
+    text-decoration: none;
+  }
+  [data-k="button"][data-look="text"][data-wide][data-kind="main"] {
+    --_ground: var(--k-accent);
+    --_ground-over: var(--k-accent-more);
+    --_ink: var(--k-on-accent);
+    --_rim: var(--k-accent-edge);
   }
   /* On: a star that is given, a filter that counts. Seen by its rim and ground, never by the colour alone. */
   [data-k="button"][data-on] {

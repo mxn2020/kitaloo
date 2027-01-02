@@ -56,6 +56,8 @@ export interface Theme {
     headWidth?: number;
     /** Line height of normal text. Default 1.5. */
     line?: number;
+    /** Small words above and beside things: field names, heads of tables, marks. Default plain. */
+    labels?: "plain" | "caps" | "italic";
   };
   shape?: {
     /** Corner of buttons and fields in pixels; 999 makes pills. */
@@ -77,6 +79,8 @@ export interface Theme {
     /** Height of buttons and fields in pixels. Fingers always get 44. */
     control?: number;
   };
+  /** What is printed on the ground of the page, in a colour that never disturbs reading. Default none. */
+  texture?: "none" | "grid" | "dots" | "lines";
   /** flat: nothing floats · soft: blurred shadows · hard: an offset block · plate: a thick lower edge */
   depth?: "flat" | "soft" | "hard" | "plate";
   motion?: {

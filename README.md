@@ -15,7 +15,7 @@ Not on npm yet, and names may still change until 1.0; [CHANGELOG.md](CHANGELOG.m
 ## Use it
 
 ```sh
-npm install https://github.com/mxn2020/kitaloo/releases/download/v0.4.0/kitaloo-0.4.0.tgz
+npm install https://github.com/mxn2020/kitaloo/releases/download/v0.5.0/kitaloo-0.5.0.tgz
 ```
 
 The file holds the built package; nothing is built on your side. Your lock file keeps its checksum.

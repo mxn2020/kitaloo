@@ -60,15 +60,27 @@ function typeVars({ type = {} }: Theme): Vars {
     // How wide a letter of a heading is, about; core/fit.ts reckons with it.
     "--k-head-letter": String(letterOf(type)),
     "--k-line-height": String(type.line ?? 1.5),
+    "--k-label-case": type.labels === "caps" ? "uppercase" : "none",
+    "--k-label-track": type.labels === "caps" ? "0.06em" : "normal",
+    "--k-label-style": type.labels === "italic" ? "italic" : "normal",
   };
 }
 
-function shapeVars({ shape = {}, space = {} }: Theme): Vars {
+function shapeVars({ shape = {}, space = {}, texture = "none" }: Theme): Vars {
   const corner = shape.corner ?? 6;
   const box = shape.cornerBox ?? Math.min(24, corner * 1.5);
   const unit = space.unit ?? 4;
   const control = space.control ?? 40;
+  const drawn = "var(--k-fill) 1px, transparent 0";
+  const around = `0 0 / ${px(unit * 8)} ${px(unit * 8)}`;
+  const textures = {
+    none: "none",
+    grid: `linear-gradient(${drawn}) ${around}, linear-gradient(90deg, ${drawn}) ${around}`,
+    dots: `radial-gradient(circle, var(--k-fill-more) 2px, transparent 2.5px) ${around}`,
+    lines: `linear-gradient(${drawn}) ${around}`,
+  };
   return {
+    "--k-texture": textures[texture],
     "--k-corner": px(corner),
     "--k-corner-small": px(Math.min(corner, Math.max(corner * 0.6, corner > 0 ? 2 : 0))),
     "--k-corner-box": px(box),
@@ -94,12 +106,14 @@ function depthVars({ depth = "soft", shape = {} }: Theme): Vars {
   const shade = "var(--k-shade)";
   const soft = (part: number) => `color-mix(in srgb, ${shade} ${part}%, transparent)`;
   const width = Math.max(1, shape.border ?? 1);
+  // In the dark no shadow is seen; there the upper edge catches the light.
+  const lit = "inset 0 1px 0 light-dark(#fff0, #ffffff12)";
   const all = {
     flat: ["none", "none", `0 0 0 ${px(width)} var(--k-line)`, "0px"],
     soft: [
-      `0 1px 2px ${soft(10)}`,
-      `0 1px 2px ${soft(10)}, 0 6px 16px -6px ${soft(18)}`,
-      `0 2px 6px ${soft(12)}, 0 18px 48px -12px ${soft(34)}`,
+      `0 1px 2px ${soft(14)}`,
+      `${lit}, 0 1px 1px ${soft(10)}, 0 3px 6px -2px ${soft(14)}, 0 14px 28px -14px ${soft(36)}`,
+      `${lit}, 0 2px 4px ${soft(10)}, 0 10px 20px -8px ${soft(22)}, 0 32px 64px -20px ${soft(44)}`,
       "0px",
     ],
     hard: ["2px 2px 0 var(--k-edge)", "4px 4px 0 var(--k-edge)", "7px 7px 0 var(--k-edge)", "2px"],
@@ -116,6 +130,8 @@ function depthVars({ depth = "soft", shape = {} }: Theme): Vars {
     "--k-shadow-card": card,
     "--k-shadow-high": high,
     "--k-press": press,
+    // How far a sheet sticks out below; the next one keeps away as far.
+    "--k-lift": depth === "plate" ? "5px" : depth === "hard" ? "4px" : "0px",
   };
 }
 

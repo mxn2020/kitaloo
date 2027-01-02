@@ -1,141 +1,137 @@
 /* Rows as sheets: always with the look "cards", and for every look where there is little room. CSS has no way to share
    one block between a selector and a container query, so it stands here twice; keep both the same. */
 @layer kitaloo.sets {
-  [data-k="data-table"][data-look="cards"] > [data-k="table"],
-  [data-k="data-table"][data-look="cards"] > [data-k="table"] > tbody {
-    display: grid;
-    gap: var(--k-table-card-gap, var(--k-gap-s));
-  }
-  [data-k="data-table"][data-look="cards"] > [data-k="table"] > thead {
-    display: none;
-  }
-  [data-k="data-table"][data-look="cards"] [data-table-sort] {
-    display: inline-flex;
-  }
-  [data-k="data-table"][data-look="cards"] > [data-k="table"] > tbody > [data-k="table-row"] {
-    position: relative;
-    display: flex;
-    flex-wrap: wrap;
-    align-items: center;
-    gap: calc(var(--k-unit) * 1) var(--k-gap-l);
-    padding: var(--k-table-card-pad, var(--k-gap) var(--k-gap));
-    border: max(1px, var(--k-border)) var(--k-border-style) var(--k-table-card-rim, var(--k-line));
-    border-radius: min(var(--k-table-card-corner, var(--k-corner-box)), 28px);
-    background: var(--k-table-card-ground, var(--k-paper));
-    box-shadow: var(--k-shadow-card);
-  }
-  [data-k="data-table"][data-look="cards"]
-    > [data-k="table"]
-    > tbody
-    > [data-k="table-row"][data-on] {
-    background: var(--k-tint);
-  }
-  [data-k="data-table"][data-look="cards"] [data-k="table-row"] > td {
-    padding: 0;
-    border: 0;
-  }
-  [data-k="data-table"][data-look="cards"]
-    > [data-k="table"]
-    > tbody
-    > [data-k="table-row"]:has([data-menu]) {
-    padding-inline-end: calc(var(--k-gap) + max(var(--k-control-small), var(--k-touch)));
-  }
-  [data-k="data-table"][data-look="cards"] [data-k="table-row"] > [data-pick] {
-    flex: none;
-    width: auto;
-    margin-inline-end: calc(var(--k-gap-s) - var(--k-gap-l));
-  }
-  [data-k="data-table"][data-look="cards"] [data-k="table-row"] > [data-menu] {
-    position: absolute;
-    inset-block-start: var(--k-gap-s);
-    inset-inline-end: var(--k-gap-s);
-    width: auto;
-  }
-  [data-k="data-table"][data-look="cards"] [data-k="table-cell"][data-first] {
-    flex: 1 1 calc(100% - 5rem);
-    font-size: var(--k-text-big);
-  }
-  [data-k="data-table"][data-look="cards"] [data-k="table-cell"]:not([data-first]) {
-    display: flex;
-    flex-wrap: wrap;
-    align-items: baseline;
-    gap: 0 0.5em;
-    text-align: start;
-  }
-  [data-k="data-table"][data-look="cards"] [data-k="table-cell"]:not([data-first])::before {
-    content: attr(data-label);
-    color: var(--k-soft);
-    font-size: var(--k-text-small);
-  }
-  @container k-table (max-width: 36rem) {
-    [data-k="data-table"]:not([data-look="cards"]) > [data-k="table"],
-    [data-k="data-table"]:not([data-look="cards"]) > [data-k="table"] > tbody {
+  [data-k="data-table"][data-look="cards"] {
+    > [data-k="table"],
+    > [data-k="table"] > tbody {
       display: grid;
-      gap: var(--k-table-card-gap, var(--k-gap-s));
+      gap: var(--k-table-card-gap, calc(var(--k-gap-s) + var(--k-lift, 0px)));
     }
-    [data-k="data-table"]:not([data-look="cards"]) > [data-k="table"] > thead {
+    > [data-k="table"] > thead {
       display: none;
     }
-    [data-k="data-table"]:not([data-look="cards"]) [data-table-sort] {
+    [data-table-sort] {
       display: inline-flex;
     }
-    [data-k="data-table"]:not([data-look="cards"])
-      > [data-k="table"]
-      > tbody
-      > [data-k="table-row"] {
+    > [data-k="table"] > tbody > [data-k="table-row"] {
       position: relative;
       display: flex;
       flex-wrap: wrap;
       align-items: center;
       gap: calc(var(--k-unit) * 1) var(--k-gap-l);
-      padding: var(--k-table-card-pad, var(--k-gap) var(--k-gap));
+      padding: var(--k-table-card-pad, var(--k-gap));
       border: max(1px, var(--k-border)) var(--k-border-style) var(--k-table-card-rim, var(--k-line));
       border-radius: min(var(--k-table-card-corner, var(--k-corner-box)), 28px);
       background: var(--k-table-card-ground, var(--k-paper));
       box-shadow: var(--k-shadow-card);
+      &[data-on] {
+        background: var(--k-tint);
+      }
+      &:has([data-menu]) {
+        padding-inline-end: calc(var(--k-gap) + max(var(--k-control-small), var(--k-touch)));
+      }
+      > td {
+        padding: 0;
+        border: 0;
+      }
+      > [data-pick] {
+        flex: none;
+        width: auto;
+        margin-inline-end: calc(var(--k-gap-s) - var(--k-gap-l));
+      }
+      > [data-menu] {
+        position: absolute;
+        inset-block-start: var(--k-gap-s);
+        inset-inline-end: var(--k-gap-s);
+        width: auto;
+      }
+      > [data-first] {
+        flex: 1 1 calc(100% - 5rem);
+        font-size: var(--k-text-big);
+      }
+      > [data-k="table-cell"]:not([data-first]) {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: baseline;
+        gap: 0 0.5em;
+        text-align: start;
+        &::before {
+          content: attr(data-label);
+          color: var(--k-soft);
+          font-size: var(--k-text-small);
+          font-style: var(--k-label-style);
+          letter-spacing: var(--k-label-track);
+          text-transform: var(--k-label-case);
+        }
+      }
     }
-    [data-k="data-table"]:not([data-look="cards"])
-      > [data-k="table"]
-      > tbody
-      > [data-k="table-row"][data-on] {
-      background: var(--k-tint);
-    }
-    [data-k="data-table"]:not([data-look="cards"]) [data-k="table-row"] > td {
-      padding: 0;
-      border: 0;
-    }
-    [data-k="data-table"]:not([data-look="cards"])
-      > [data-k="table"]
-      > tbody
-      > [data-k="table-row"]:has([data-menu]) {
-      padding-inline-end: calc(var(--k-gap) + max(var(--k-control-small), var(--k-touch)));
-    }
-    [data-k="data-table"]:not([data-look="cards"]) [data-k="table-row"] > [data-pick] {
-      flex: none;
-      width: auto;
-      margin-inline-end: calc(var(--k-gap-s) - var(--k-gap-l));
-    }
-    [data-k="data-table"]:not([data-look="cards"]) [data-k="table-row"] > [data-menu] {
-      position: absolute;
-      inset-block-start: var(--k-gap-s);
-      inset-inline-end: var(--k-gap-s);
-      width: auto;
-    }
-    [data-k="data-table"]:not([data-look="cards"]) [data-k="table-cell"][data-first] {
-      flex: 1 1 calc(100% - 5rem);
-      font-size: var(--k-text-big);
-    }
-    [data-k="data-table"]:not([data-look="cards"]) [data-k="table-cell"]:not([data-first]) {
-      display: flex;
-      flex-wrap: wrap;
-      align-items: baseline;
-      gap: 0 0.5em;
-      text-align: start;
-    }
-    [data-k="data-table"]:not([data-look="cards"]) [data-k="table-cell"]:not([data-first])::before {
-      content: attr(data-label);
-      color: var(--k-soft);
-      font-size: var(--k-text-small);
+  }
+  @container k-table (max-width: 36rem) {
+    [data-k="data-table"]:not([data-look="cards"]) {
+      > [data-k="table"],
+      > [data-k="table"] > tbody {
+        display: grid;
+        gap: var(--k-table-card-gap, calc(var(--k-gap-s) + var(--k-lift, 0px)));
+      }
+      > [data-k="table"] > thead {
+        display: none;
+      }
+      [data-table-sort] {
+        display: inline-flex;
+      }
+      > [data-k="table"] > tbody > [data-k="table-row"] {
+        position: relative;
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        gap: calc(var(--k-unit) * 1) var(--k-gap-l);
+        padding: var(--k-table-card-pad, var(--k-gap));
+        border: max(1px, var(--k-border)) var(--k-border-style)
+          var(--k-table-card-rim, var(--k-line));
+        border-radius: min(var(--k-table-card-corner, var(--k-corner-box)), 28px);
+        background: var(--k-table-card-ground, var(--k-paper));
+        box-shadow: var(--k-shadow-card);
+        &[data-on] {
+          background: var(--k-tint);
+        }
+        &:has([data-menu]) {
+          padding-inline-end: calc(var(--k-gap) + max(var(--k-control-small), var(--k-touch)));
+        }
+        > td {
+          padding: 0;
+          border: 0;
+        }
+        > [data-pick] {
+          flex: none;
+          width: auto;
+          margin-inline-end: calc(var(--k-gap-s) - var(--k-gap-l));
+        }
+        > [data-menu] {
+          position: absolute;
+          inset-block-start: var(--k-gap-s);
+          inset-inline-end: var(--k-gap-s);
+          width: auto;
+        }
+        > [data-first] {
+          flex: 1 1 calc(100% - 5rem);
+          font-size: var(--k-text-big);
+        }
+        > [data-k="table-cell"]:not([data-first]) {
+          display: flex;
+          flex-wrap: wrap;
+          align-items: baseline;
+          gap: 0 0.5em;
+          text-align: start;
+          &::before {
+            content: attr(data-label);
+            color: var(--k-soft);
+            font-size: var(--k-text-small);
+            font-style: var(--k-label-style);
+            letter-spacing: var(--k-label-track);
+            text-transform: var(--k-label-case);
+          }
+        }
+      }
     }
   }
 }

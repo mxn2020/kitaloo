@@ -26,7 +26,7 @@
     background: var(--k-usage-colour, currentColor);
   }
   [data-k="usage"][data-level="near"] {
-    --k-usage-colour: var(--k-warn);
+    --k-usage-colour: var(--k-warn-ink);
   }
   [data-k="usage"][data-level="full"] {
     --k-usage-colour: var(--k-bad);

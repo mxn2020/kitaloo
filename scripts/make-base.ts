@@ -4,10 +4,14 @@ import { sprue } from "../src/theme/looks/sprue";
 import { makeVars } from "../src/theme/make";
 
 /** Without a theme the page's own font is used; a font the app does not load would only surprise. */
+const { vars: _own, ...look } = sprue;
+// What only Sprue does stays with Sprue; here it would reach every other look too.
 const vars = makeVars({
-  ...sprue,
-  type: { ...sprue.type, body: "system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif" },
+  ...look,
+  type: { ...look.type, body: "system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif" },
 });
+// Theme files written by 0.4 do not know this one yet; field.css then works it out from their own colours.
+delete vars["--k-well"];
 const lines = Object.entries(vars).map(([name, value]) => `    ${name}: ${value};`);
 writeFileSync(
   new URL("../src/theme/base.css", import.meta.url),

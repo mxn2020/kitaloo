@@ -2,6 +2,10 @@
 
 Until 1.0 a minor version may rename things; each such change is listed here with what to do.
 
+## 0.5.0 (2027-01-02)
+
+Beauty by rules: the engine, the eight looks and the first five minutes.
+
 ## 0.4.0 (2027-01-02)
 
 Two real apps were read to see what keeps them from being built with the kit. This version closes what was found.

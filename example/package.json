@@ -10,7 +10,7 @@
   },
   "dependencies": {
     "@fontsource-variable/archivo": "^6.0.3",
-    "kitaloo": "https://github.com/mxn2020/kitaloo/releases/download/v0.4.0/kitaloo-0.4.0.tgz",
+    "kitaloo": "https://github.com/mxn2020/kitaloo/releases/download/v0.5.0/kitaloo-0.5.0.tgz",
     "react": "^19.3.1",
     "react-dom": "^19.3.1"
   },

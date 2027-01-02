@@ -53,8 +53,7 @@
     min-width: 1.6em;
     padding: 0 0.4em;
     border-radius: var(--k-corner);
-    background: var(--k-fill-more);
-    color: var(--k-ink);
+    background: color-mix(in srgb, currentColor 14%, transparent);
     font-size: var(--k-text-tiny);
     font-variant-numeric: var(--k-numbers, tabular-nums);
     line-height: 1.6;
@@ -73,9 +72,9 @@
     max-width: 100%;
     gap: 2px;
     padding: 4px;
-    border: 0;
+    border: var(--k-border) solid var(--k-tabs-rim, transparent);
     border-radius: min(var(--k-tabs-corner, var(--k-corner)), 2.5rem);
-    background: var(--k-tabs-ground, var(--k-fill-more));
+    background: var(--k-tabs-ground, var(--k-fill));
   }
   [data-k="tabs"][data-look="box"] > [data-k="tabs-list"] > [data-k="tab"] {
     padding-inline: var(--k-control-pad);

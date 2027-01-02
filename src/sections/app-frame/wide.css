@@ -91,8 +91,6 @@
       > [data-k="frame-places"]
       [data-k="place-label"] {
       max-width: 100%;
-      overflow-wrap: anywhere;
-      hyphens: auto;
     }
     [data-k="frame"][data-look="rail"]
       > [data-k="frame-bar"]

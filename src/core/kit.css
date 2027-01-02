@@ -1,7 +1,7 @@
 @layer kitaloo.parts {
   [data-k="kit"] {
     color-scheme: inherit;
-    background: var(--k-kit-ground, var(--k-ground));
+    background: var(--k-texture), var(--k-kit-ground, var(--k-ground));
     color: var(--k-ink);
     font-family: var(--k-font);
     font-size: var(--k-text);

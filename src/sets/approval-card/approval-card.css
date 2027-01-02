@@ -18,6 +18,9 @@
   [data-k="approval-facts"] dt {
     color: var(--k-soft);
     font-size: var(--k-text-small);
+    font-style: var(--k-label-style);
+    letter-spacing: var(--k-label-track);
+    text-transform: var(--k-label-case);
   }
   [data-k="approval-facts"] dd {
     margin: 0;

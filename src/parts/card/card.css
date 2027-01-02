@@ -28,7 +28,8 @@
     align-items: flex-start;
     justify-content: space-between;
     gap: var(--k-gap-s) var(--k-gap);
-    padding: max(var(--k-gap), var(--_pad)) var(--_pad) 0;
+    padding: max(var(--k-gap), var(--_pad)) var(--_pad) var(--k-card-head-pad, 0);
+    border-bottom: var(--k-card-head-rule, 0);
   }
   [data-k="card-head"] > div:first-child {
     flex: 1 1 11rem;

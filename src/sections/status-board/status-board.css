@@ -49,7 +49,7 @@
   [data-k="status-days"] > i[data-day="slow"] {
     align-self: end;
     height: 72%;
-    background: var(--k-warn);
+    background: var(--k-warn-ink);
   }
   [data-k="status-days"] > i[data-day="down"] {
     align-self: end;

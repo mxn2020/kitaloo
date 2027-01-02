@@ -6,9 +6,13 @@ const FONTS: Readonly<Record<string, () => Promise<unknown>>> = {
   "Archivo Variable": () => import("@fontsource-variable/archivo/wdth.css"),
   "Figtree Variable": () => import("@fontsource-variable/figtree"),
   "Gabarito Variable": () => import("@fontsource-variable/gabarito"),
-  "Literata Variable": () => import("@fontsource-variable/literata"),
+  "Literata Variable": () =>
+    Promise.all([
+      import("@fontsource-variable/literata/opsz.css"),
+      import("@fontsource-variable/literata/opsz-italic.css"),
+    ]),
   "Instrument Sans Variable": () => import("@fontsource-variable/instrument-sans"),
-  "Newsreader Variable": () => import("@fontsource-variable/newsreader"),
+  "Newsreader Variable": () => import("@fontsource-variable/newsreader/opsz.css"),
   "Martian Mono Variable": () => import("@fontsource-variable/martian-mono/wdth.css"),
   "Zilla Slab": () =>
     Promise.all([

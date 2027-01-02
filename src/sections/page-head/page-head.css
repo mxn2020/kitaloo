@@ -46,9 +46,9 @@
     gap: var(--k-gap-s);
   }
   [data-k="page-head"][data-look="band"] {
-    padding: var(--k-gap-xl) var(--k-gap-l);
+    padding: var(--k-page-head-pad, var(--k-gap-xl) var(--k-gap-l));
     border-radius: var(--k-page-head-corner, var(--k-corner-box));
-    background: var(--k-page-head-ground, var(--k-accent));
+    background: var(--k-page-head-print, none), var(--k-page-head-ground, var(--k-accent));
     color: var(--k-page-head-ink, var(--k-on-accent));
   }
   [data-k="page-head"][data-look="band"] [data-k="page-lead"] {

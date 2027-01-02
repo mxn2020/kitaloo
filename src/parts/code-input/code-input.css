@@ -31,7 +31,7 @@
   [data-k="code-digit"][data-look="fill"] {
     border-color: transparent;
     border-bottom-color: var(--k-edge);
-    background: color-mix(in srgb, var(--k-ink) 6%, var(--k-paper));
+    background: var(--k-well, color-mix(in srgb, var(--k-ink) 6%, var(--k-paper)));
   }
   [data-k="code-digit"]:focus {
     border-color: var(--k-accent-ink);

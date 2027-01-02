@@ -25,7 +25,7 @@
     width: 100%;
     height: var(--k-slider-height, 6px);
     border-radius: var(--k-slider-corner, var(--k-corner));
-    background: var(--k-slider-track, color-mix(in srgb, var(--k-ink) 22%, var(--k-paper)));
+    background: var(--k-slider-track, var(--k-fill-more));
   }
   [data-k="slider-fill"] {
     border-radius: inherit;
