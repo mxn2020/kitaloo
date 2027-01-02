@@ -1,5 +1,5 @@
 import { Badge } from "kitaloo/badge";
-import type { PartDetails } from "../parts";
+import type { PartDetails } from "../what";
 import { Rich } from "./Rich";
 import { useSay } from "../words";
 

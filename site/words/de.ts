@@ -24,6 +24,12 @@ export const de: SiteWords = {
   "home.screen.lead":
     "Eine Fahrradwerkstatt aus dem Baukasten. Sie funktioniert: sortieren, suchen, Zeilen auswählen.",
   "home.screen.all": "In allen acht Stilen ansehen",
+  "example.title": "Eine ganze kleine App",
+  "example.lead":
+    "Startseite, Anmeldung, eine Liste mit Filtern, Einstellungen, und was man sieht, wenn etwas leer oder kaputt ist. Nur das Bild an der Wand hat eigenes CSS.",
+  "example.open": "Beispiel öffnen",
+  "example.back": "Zurück zu Kitaloo",
+  "example.source": "Quelltext dieser App",
   "home.ways": "Vier Wege zum eigenen Aussehen",
   "home.ways.lead":
     "Von einem Wert bis zu jeder einzelnen Linie. Die meisten brauchen den ersten und ein wenig vom zweiten.",

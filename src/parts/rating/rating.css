@@ -20,9 +20,9 @@
   }
   /* All stars up to the chosen one, or up to the one under the mouse, are filled. */
   [data-k="rating"]:not(:hover)
-    [data-k="seat"]:is(:has([data-checked]), :has(~ [data-k="seat"] [data-checked]))
+    [data-seat]:is(:has([data-checked]), :has(~ [data-seat] [data-checked]))
     svg,
-  [data-k="seat"]:is(:hover, :has(~ [data-k="seat"]:hover)) [data-k="rating-star"] svg {
+  [data-k="rating"] [data-seat]:is(:hover, :has(~ [data-seat]:hover)) [data-k="rating-star"] svg {
     fill: var(--k-rating-fill, var(--k-accent));
   }
   [data-k="rating-shown"] {

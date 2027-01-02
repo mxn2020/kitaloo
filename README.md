@@ -2,7 +2,7 @@
 
 React 19 parts, sets and whole screens with one theme engine. Change a few values and everything follows, in light and dark.
 
-- **84 units**: 55 parts, 14 sets (form, filter bar, table, board, command palette, composer, message thread, wizard, share sheet …), 9 sections (app frame, page foot, plan cards, questions, changelog, status …) and 6 screens (sign-in, account, plans, connect an AI, legal page, not found)
+- **87 units**: 57 parts, 15 sets (form, filter bar, item list, table, board, command palette, composer, message thread, wizard, share sheet …), 9 sections (app frame, page foot, plan cards, questions, changelog, status …) and 6 screens (sign-in, account, plans, connect an AI, legal page, not found)
 - **Eight looks** that share no layout, and an engine that makes yours from two colours
 - **Readable always**: the engine moves every colour until writing on it has 4.5:1, normal text 7:1
 - **Plain CSS** in cascade layers; no Tailwind, no runtime styling
@@ -15,7 +15,7 @@ Not on npm yet, and names may still change until 1.0; [CHANGELOG.md](CHANGELOG.m
 ## Use it
 
 ```sh
-npm install https://github.com/mxn2020/kitaloo/releases/download/v0.3.0/kitaloo-0.3.0.tgz
+npm install https://github.com/mxn2020/kitaloo/releases/download/v0.4.0/kitaloo-0.4.0.tgz
 ```
 
 The file holds the built package; nothing is built on your side. Your lock file keeps its checksum.
@@ -39,6 +39,18 @@ import { confirm, Questions } from "kitaloo/question"; // <Questions /> once in 
 if (await confirm({ title: "Delete 3 invoices?", doLabel: "Delete invoices", isDanger: true }))
   remove();
 ```
+
+A page needs no layout CSS of its own: `Page`, `Stack`, `Row` and `Grid` from `kitaloo/stack`, `Text` and `Title` from `kitaloo/text`. `<Kit onGo={navigate}>` hands every link to your router.
+
+The folder [example](example) is a complete small app made only from the kit: start page, sign-in, a list with filters in the address, settings, and what is shown when something is empty or broken. Copy it to begin.
+
+## What it weighs
+
+<!-- weights -->
+
+<!-- /weights -->
+
+Packed with gzip, in kB, without React. Measured at the finished package for every pull request; a number that is no longer right stops the check. The first part brings the engine for themes along, and a part with a window or a list brings Base UI for it; the next one shares both.
 
 ## Four ways to change the look
 
@@ -64,6 +76,8 @@ if (await confirm({ title: "Delete 3 invoices?", doLabel: "Delete invoices", isD
 ```sh
 npm run dev         # the website on port 5350
 npm run check       # rules, contrast, sizes, docs, and that no name went missing
+npm run access      # keys, names, contrast, large letters, server, example app; needs Chrome
+npm run weigh       # after build:lib: what one, five and twenty units weigh
 npm run keep        # after a release: remembers the names of this version
 npm run build       # the website into dist/site
 npm run build:lib   # the package into dist/lib

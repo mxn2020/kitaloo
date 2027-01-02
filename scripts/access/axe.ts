@@ -6,7 +6,10 @@ import { type LookName, looks } from "../../src/theme/looks/index";
 import { units } from "../source";
 import { type Bench, DESK, share } from "./bench";
 
-const code = readFileSync(createRequire(import.meta.url).resolve("axe-core/axe.min.js"), "utf8");
+export const axeCode = readFileSync(
+  createRequire(import.meta.url).resolve("axe-core/axe.min.js"),
+  "utf8",
+);
 /** Rules about whole pages: an example is only a piece of one. */
 const OFF = ["region", "landmark-one-main", "page-has-heading-one", "landmark-main-is-top-level"];
 /** These hold a whole page with its own main or its own first heading, and stand inside one here. */
@@ -31,7 +34,7 @@ export async function lookWithAxe(bench: Bench): Promise<string[]> {
   const pages = await Promise.all(
     Array.from({ length: 4 }, async () => {
       const one = await bench.open(DESK);
-      await one.page.evaluate(code);
+      await one.page.evaluate(axeCode);
       return one;
     }),
   );

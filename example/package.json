@@ -1,0 +1,21 @@
+{
+  "name": "shed",
+  "version": "1.0.0",
+  "private": true,
+  "description": "A complete small app built only with Kitaloo: copy this folder to begin your own.",
+  "type": "module",
+  "scripts": {
+    "dev": "vite --port 5365",
+    "build": "vite build"
+  },
+  "dependencies": {
+    "@fontsource-variable/archivo": "^6.0.3",
+    "kitaloo": "https://github.com/mxn2020/kitaloo/releases/download/v0.4.0/kitaloo-0.4.0.tgz",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1"
+  },
+  "devDependencies": {
+    "@vitejs/plugin-react": "^6.4.0",
+    "vite": "^8.4.6"
+  }
+}

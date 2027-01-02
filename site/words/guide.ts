@@ -54,6 +54,21 @@ export const GUIDE: Readonly<
         text: "Sign-in, account and plans hold every state and call functions you write. They know nothing about your server. startAfresh is required: when another person signs in, whatever the page still holds of the last one has to go.",
       },
       {
+        id: "router",
+        title: "Your router, your addresses",
+        text: "Give Kit your navigate function, and every link inside goes through your router, also the links that parts write themselves. The filters of a list can stand in the address, so that it can be sent to somebody.",
+      },
+      {
+        id: "server",
+        title: "Pages from a server",
+        text: "Every part can be drawn on a server; that is tried for all of them at each change. displayScript belongs into the head: it puts light or dark and the size of letters on the page before anything is drawn.",
+      },
+      {
+        id: "weight",
+        title: "What it weighs",
+        text: "You pay for what you take. These numbers are measured at the finished package at each change: packed with gzip, without React itself.",
+      },
+      {
         id: "words",
         title: "Languages",
         text: "English is built in. German, Dutch, French, Spanish, Italian, Portuguese and Arabic come along. Each word can be replaced. Dates and numbers follow the language, and the layout also runs from right to left.",
@@ -110,6 +125,21 @@ export const GUIDE: Readonly<
         text: "Anmeldung, Konto und Tarife kennen alle Zustände und rufen Funktionen auf, die Sie schreiben. Von Ihrem Server wissen sie nichts. startAfresh ist Pflicht: Meldet sich eine andere Person an, muss alles verschwinden, was die Seite noch von der vorigen weiß.",
       },
       {
+        id: "router",
+        title: "Ihr Router, Ihre Adressen",
+        text: "Geben Sie dem Kit Ihre Funktion zum Seitenwechsel, und jeder Link darin geht durch Ihren Router, auch die Links, die Bauteile selbst schreiben. Die Filter einer Liste können in der Adresse stehen, damit man sie jemandem schicken kann.",
+      },
+      {
+        id: "server",
+        title: "Seiten vom Server",
+        text: "Jedes Bauteil lässt sich auf einem Server zeichnen; das wird bei jeder Änderung für alle ausprobiert. displayScript gehört in den head: Es setzt hell oder dunkel und die Schriftgröße, bevor etwas gezeichnet wird.",
+      },
+      {
+        id: "weight",
+        title: "Was es wiegt",
+        text: "Sie zahlen nur, was Sie nehmen. Diese Zahlen werden bei jeder Änderung am fertigen Paket gemessen: mit gzip gepackt, ohne React selbst.",
+      },
+      {
         id: "words",
         title: "Sprachen",
         text: "Englisch ist eingebaut. Deutsch, Niederländisch, Französisch, Spanisch, Italienisch, Portugiesisch und Arabisch liegen bei. Jedes Wort lässt sich ersetzen. Daten und Zahlen folgen der Sprache, und alles läuft auch von rechts nach links.",
@@ -164,6 +194,21 @@ export const GUIDE: Readonly<
         id: "adapter",
         title: "Schermen en je server",
         text: "Inloggen, account en abonnementen kennen alle toestanden en roepen functies aan die jij schrijft. Van je server weten ze niets. startAfresh is verplicht: als iemand anders inlogt, moet alles weg wat de pagina nog van de vorige weet.",
+      },
+      {
+        id: "router",
+        title: "Jouw router, jouw adressen",
+        text: "Geef Kit je eigen functie om van pagina te wisselen, en elke link erin gaat via je router, ook de links die onderdelen zelf schrijven. De filters van een lijst kunnen in het adres staan, zodat je hem naar iemand kunt sturen.",
+      },
+      {
+        id: "server",
+        title: "Pagina’s van een server",
+        text: "Elk onderdeel kan op een server worden getekend; dat wordt bij elke wijziging voor allemaal geprobeerd. displayScript hoort in de head: het zet licht of donker en de lettergrootte voordat er iets wordt getekend.",
+      },
+      {
+        id: "weight",
+        title: "Wat het weegt",
+        text: "Je betaalt alleen voor wat je neemt. Deze getallen worden bij elke wijziging aan het kant-en-klare pakket gemeten: ingepakt met gzip, zonder React zelf.",
       },
       {
         id: "words",

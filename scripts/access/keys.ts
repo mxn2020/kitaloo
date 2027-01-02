@@ -131,12 +131,15 @@ async function walk(page: Page, session: CDPSession): Promise<{ faults: string[]
     ...(await doubles(page)),
   ];
   const seen = new Set<number>();
+  await page.focus("#bench-start");
   for (let i = 0; i < MOST; i++) {
     await page.keyboard.press("Tab");
     const stop = await stopNow(page);
     if (!stop) break;
     if (seen.has(stop.n)) {
       // Once around is the end; twice the same one in a row is a trap.
+      // Hours and minutes are two stops in one field of the browser.
+      if (stop.html.includes('type="time"')) continue;
       if ([...seen].at(-1) === stop.n) faults.push(`Tab does not lead on from: ${stop.html}`);
       break;
     }

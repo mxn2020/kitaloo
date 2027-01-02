@@ -13,6 +13,10 @@
   [data-k="composer"]:focus-within {
     border-color: var(--k-accent-ink);
   }
+  [data-k="composer"]:has([data-k="composer-input"]:focus-visible) {
+    outline: 2px solid var(--k-accent-ink);
+    outline-offset: 1px;
+  }
   [data-k="composer-row"] {
     display: flex;
     flex-wrap: wrap;

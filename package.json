@@ -1,6 +1,6 @@
 {
   "name": "kitaloo",
-  "version": "0.3.0",
+  "version": "0.4.0",
   "private": true,
   "description": "React parts, sets and screens with one theme engine: one kit, any look.",
   "license": "MIT",
@@ -19,6 +19,7 @@
     "node": ">=22"
   },
   "scripts": {
+    "weigh": "tsx scripts/weigh.ts",
     "dev": "npm run make && vite --port 5350 --strictPort",
     "make": "tsx scripts/make-entries.ts && tsx scripts/make-base.ts && tsx scripts/make-docs.ts && tsx scripts/make-site.ts",
     "build": "npm run make && tsc --noEmit && vite build",

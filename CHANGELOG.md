@@ -2,6 +2,36 @@
 
 Until 1.0 a minor version may rename things; each such change is listed here with what to do.
 
+## 0.4.0 (2027-01-02)
+
+Two real apps were read to see what keeps them from being built with the kit. This version closes what was found.
+
+New
+
+- `stack`: `Stack`, `Row`, `Grid` and `Page`, so that a page stands without layout CSS of your own, and `text`: `Text` and `Title`
+- `item-list`: a list of things to open, as rows or as tiles with pictures. It knows its four states: on its way, empty, there, and more to fetch. Themes choose its drawing with `looks.list`
+- `Kit onGo={navigate}` hands every link inside to your router, also the links that the parts write themselves
+- `writeFilters` and `readFilters`: the filters of `FilterBar` in the address, so that a list can be sent to somebody
+- `displayScript()`: a few lines for the `<head>`, so that a dark page does not begin with a white flash
+- `Sheet side="auto"`: from the side on a computer, from below on a phone
+- `Button isOn` and `IconButton isOn`: a star or a filter that stays pressed, drawn in every look and read aloud
+- `EmptyState kind="bad"` for what could not be fetched
+- Values where only a CSS rule helped before: `--k-button-danger-ground`, `--k-button-quiet-line`, `--k-button-on-ground`, `--k-sheet-head-pad`, `--k-sheet-title-text`, `--k-sheet-body-pad`, `--k-dialog-title-text`, `--k-code-digit-ground`, `--k-code-digit-font`, `--k-toaster-side` and more on the pages of these parts
+- A complete small app in the folder `example`, built only with the kit, to look at and to copy
+
+Mended
+
+- In a `RadioGroup` every choice was read aloud with the name of the group and never with its own. Now each has its own name, and no id is there twice, also in `Segments` and `Rating`
+- Headings in letters of twice the size broke inside words on phones. Now they shrink until the longest word fits, and never below normal text
+- The hint under a chosen card of a `RadioGroup` was too pale in the dark in four looks
+- With large letters `ApprovalCard`, `Composer`, `SecretField`, `Rating`, `SignIn` and `PlanCards` were wider than a phone
+- The last column of `DataTable` no longer has an empty heading
+
+What to do
+
+- Nothing has to be changed: every name of 0.3.0 is still there
+- CSS of yours that reaches a choice as a direct child of `[data-k="radio-group"]`, `[data-k="segments"]` or `[data-k="rating"]` needs a space in place of `>`: an element without a box lies between them
+
 ## 0.3.0 (2027-01-02)
 
 New

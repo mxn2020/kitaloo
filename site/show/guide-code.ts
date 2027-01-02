@@ -1,4 +1,8 @@
 import { version } from "../../package.json";
+import weights from "../../scripts/weights.json";
+
+const line = ({ units, js, css }: { units: number; js: number; css: number }) =>
+  `${String(units).padStart(5)}   ${js.toFixed(1).padStart(6)} kB   ${css.toFixed(1).padStart(5)} kB`;
 
 export const GUIDE_CODE: Readonly<Record<string, string>> = {
   install: `npm install https://github.com/mxn2020/kitaloo/releases/download/v${version}/kitaloo-${version}.tgz`,
@@ -91,6 +95,27 @@ const name = await ask({ title: "Rename", label: "Name", doLabel: "Save" });`,
     onDone: (me) => navigate("/repairs"),
   }}
 />`,
+  router: `<Kit onGo={navigate}>
+  <App />
+</Kit>
+
+import { readFilters, writeFilters } from "kitaloo/filter-bar";
+
+<FilterBar
+  kinds={kinds}
+  value={readFilters(location.search, kinds)}
+  onChange={(next) => navigate("/invoices" + writeFilters(next))}
+/>`,
+  server: `import { displayScript } from "kitaloo/display-settings";
+import { renderToString } from "react-dom/server";
+
+const html = \`<!doctype html>
+<head><script>\${displayScript()}</script></head>
+<div id="root">\${renderToString(<App />)}</div>\`;
+
+// Where scripts inside a page are forbidden, write it into a file while building.`,
+  weight: `parts      script     style
+${weights.map(line).join("\n")}`,
   words: `import { de } from "kitaloo/words/de";
 
 <Kit language="de" words={{ ...de, "table.empty": "Noch keine Boote" }}>

@@ -21,6 +21,7 @@ export default function Finder() {
     "/parts": say("nav.parts"),
     "/looks": say("nav.looks"),
     "/guide": say("nav.guide"),
+    "/example": say("example.title"),
     "/assistant": say("nav.assistant"),
     "/help": say("nav.help"),
     "/changes": say("nav.changes"),

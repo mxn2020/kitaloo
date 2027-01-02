@@ -24,6 +24,12 @@ export const nl: SiteWords = {
   "home.screen.lead":
     "Een fietsenwerkplaats uit de bouwdoos. Hij werkt: sorteren, zoeken, rijen kiezen.",
   "home.screen.all": "Bekijk het in alle acht stijlen",
+  "example.title": "Een hele kleine app",
+  "example.lead":
+    "Startpagina, inloggen, een lijst met filters, instellingen, en wat je ziet als iets leeg of stuk is. Alleen het plaatje op het bord heeft eigen CSS.",
+  "example.open": "Open het voorbeeld",
+  "example.back": "Terug naar Kitaloo",
+  "example.source": "Broncode van deze app",
   "home.ways": "Vier manieren om het uiterlijk te veranderen",
   "home.ways.lead":
     "Van één waarde tot elke lijn. De meeste apps hebben de eerste nodig en een beetje van de tweede.",

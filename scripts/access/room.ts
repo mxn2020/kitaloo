@@ -16,7 +16,13 @@ export async function lookForRoom(bench: Bench): Promise<string[]> {
     const found = await one.page.evaluate(() => {
       const faults: string[] = [];
       const wide = document.documentElement.scrollWidth - document.documentElement.clientWidth;
-      if (wide > 1) faults.push(`${wide} px wider than the phone`);
+      if (wide > 1) {
+        const edge = document.documentElement.clientWidth + 1;
+        const last = [...document.querySelectorAll("#root *")]
+          .filter((one) => one.getBoundingClientRect().right > edge)
+          .at(-1);
+        faults.push(`${wide} px wider than the phone: ${last?.outerHTML.slice(0, 90) ?? "?"}`);
+      }
       const heads = document.querySelectorAll('h1, h2, h3, h4, [data-k$="-title"]');
       for (const head of heads) {
         const walker = document.createTreeWalker(head, NodeFilter.SHOW_TEXT);

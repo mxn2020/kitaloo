@@ -26,6 +26,11 @@ export const PAGES: readonly Route[] = [
     what: "The same React screen in eight very different looks, made from values alone.",
   },
   {
+    path: "/example",
+    title: "A whole small app",
+    what: "Start page, sign-in, a list with filters, settings, empty and broken: one complete app made only from Kitaloo, with its source.",
+  },
+  {
     path: "/guide",
     title: "Guide",
     what: "From nothing to a page in your own look: installing, themes, CSS layers, forms, languages.",

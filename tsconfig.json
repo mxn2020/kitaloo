@@ -17,5 +17,5 @@
     "types": ["vite/client", "node"],
     "paths": { "kitaloo/*": ["./src/entry/*"], "kitaloo/bare/*": ["./src/bare/*"] }
   },
-  "include": ["src", "site", "scripts", "bench", "worker", "cli", "vite.config.ts"]
+  "include": ["src", "site", "scripts", "bench", "example", "worker", "cli", "vite.config.ts"]
 }

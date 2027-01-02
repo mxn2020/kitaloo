@@ -4,6 +4,7 @@
  */
 import { lookWithAxe } from "./access/axe";
 import { startBench } from "./access/bench";
+import { useTheExample } from "./access/example";
 import { goByKeys } from "./access/keys";
 import { lookForRoom } from "./access/room";
 import { takeOverFromServer } from "./access/server";
@@ -17,6 +18,7 @@ try {
   if (isWanted("server")) faults.push(...(await takeOverFromServer(bench)));
   if (isWanted("room")) faults.push(...(await lookForRoom(bench)));
   if (isWanted("axe")) faults.push(...(await lookWithAxe(bench)));
+  if (isWanted("example")) faults.push(...(await useTheExample(bench)));
 } finally {
   await bench.end();
 }

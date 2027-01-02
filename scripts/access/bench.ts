@@ -6,7 +6,7 @@ import { createServer, type ViteDevServer } from "vite";
 import type { Shown } from "../../bench/drawn";
 import { root } from "../source";
 
-const PORT = 5369;
+export const PORT = 5369;
 const PLACES = ["/usr/bin/google-chrome", "/usr/bin/chromium"];
 export const PHONE = { width: 390, height: 844 };
 export const DESK = { width: 1440, height: 900 };
