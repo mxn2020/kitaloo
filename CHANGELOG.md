@@ -37,7 +37,7 @@ Better
 - Lists and tables in a tight `Card` begin where its title begins
 - An amount of money in a narrow `NumberField` is shown in full; the two buttons make room for it
 - A message does not cover the title or the buttons of an open sheet
-- A sheet with fields begins in the first field, no longer on "Close", where the first space closed it
+- A sheet that begins with fields puts the focus into the first one, no longer on "Close", where the first space closed it
 - In a form of two columns long text, rows and opening hours take the whole width
 - After an action for chosen rows the focus stays in the table, and the box at the top says that it chooses the rows of this page
 - Words of parts that you do not use are no longer loaded with those you do

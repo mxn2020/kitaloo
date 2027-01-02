@@ -31,10 +31,15 @@ const phone = {
   },
   now: () => phone.ask().matches,
 };
-/** Whoever starts to type at once must not press "Close" with the first space. */
+/**
+ * Whoever starts to type at once must not press "Close" with the first space. A field far below what there is to read
+ * does not count: the sheet would begin in its middle.
+ */
 const fieldOfBody = (box: HTMLElement) => {
   const body = box.querySelector<HTMLElement>('[data-k="sheet-body"]');
-  return body && firstField(body);
+  const field = body && firstField(body);
+  const { top, height } = box.getBoundingClientRect();
+  return field && field.getBoundingClientRect().top < top + height / 2 ? field : null;
 };
 const useIsPhone = () => useSyncExternalStore(phone.on, phone.now, () => false);
 /**
