@@ -18,6 +18,10 @@
   /* `Page`, the whole page, has the same name: only the buttons in here are meant. */
   [data-k="pages-numbers"] > * {
     display: grid;
+    grid-template-columns: none;
+    gap: 0;
+    width: auto;
+    margin: 0;
     place-items: center;
     min-width: max(var(--k-control-small), var(--k-touch));
     min-height: max(var(--k-control-small), var(--k-touch));

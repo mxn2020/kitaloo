@@ -51,24 +51,24 @@ export function DateField(props: DateFieldProps) {
   const [day, setDay] = useValue(value, start, onChange);
   const write = (one: Day | null) => (one ? sayDay(one, language, { dateStyle: "medium" }) : "");
   const [text, setText] = useState(write(day));
-  const [isWrong, setIsWrong] = useState(false);
+  const [wrong, setWrong] = useState<"date.wrong" | "date.closed" | undefined>();
   const [isOpen, setIsOpen] = useState(false);
   useEffect(() => {
     setText(day ? sayDay(day, language, { dateStyle: "medium" }) : "");
-    setIsWrong(false);
+    setWrong(undefined);
   }, [day, language]);
   const read = () => {
     if (text === write(day)) return;
     const found = readDay(text, language);
     const fits = found && !(min && found < min) && !(max && found > max) && !isClosed?.(found);
-    setIsWrong(Boolean(text.trim()) && !fits);
+    setWrong(fits || !text.trim() ? undefined : found ? "date.closed" : "date.wrong");
     if (fits) {
       setDay(found);
       setText(write(found));
     } else if (!text.trim()) setDay(null);
   };
   return (
-    <Field {...props} error={props.error ?? (isWrong ? say("date.wrong") : undefined)}>
+    <Field {...props} error={(wrong && say(wrong)) ?? props.error}>
       <Popover.Root open={isOpen} onOpenChange={setIsOpen}>
         <div
           ref={box}
@@ -80,6 +80,7 @@ export function DateField(props: DateFieldProps) {
             value={text}
             placeholder={sayDay("2027-12-31", language, { dateStyle: "short" })}
             autoComplete="off"
+            data-unread={wrong && ""}
             onValueChange={setText}
             onBlur={read}
             onKeyDown={(event) => event.key === "Enter" && read()}

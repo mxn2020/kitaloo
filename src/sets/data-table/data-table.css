@@ -92,6 +92,12 @@
   [data-k="table-cell"][data-align="end"] {
     overflow-wrap: break-word;
   }
+  [data-k="table-cell"] > [data-k="badge"] {
+    white-space: nowrap;
+  }
+  [data-k="table-row"][data-on] [data-k="badge"] {
+    --k-tint: var(--k-paper);
+  }
   [data-k="table-cell"][data-first] {
     font-weight: var(--k-weight-strong);
   }
@@ -108,6 +114,21 @@
     font: inherit;
     text-align: inherit;
     cursor: pointer;
+  }
+  /* The whole row opens; what can be pressed by itself lies above. */
+  [data-k="table-row"]:has([data-k="table-open"]) {
+    position: relative;
+    cursor: pointer;
+  }
+  [data-k="table-open"]::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+  }
+  [data-k="table-cell"] :is(a, input, label, button:not([data-k="table-open"])),
+  [data-k="table"] td[data-slim] > * {
+    position: relative;
+    z-index: 1;
   }
   [data-k="table-open"]:hover {
     color: var(--k-accent-ink);

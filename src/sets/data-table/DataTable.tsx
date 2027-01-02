@@ -1,6 +1,7 @@
 import { type ReactNode, useMemo, useState } from "react";
 import { Bit, type Pieces } from "../../core/Bit";
 import { useKit, useLook } from "../../core/context";
+import { parted } from "../../core/split";
 import { useValue } from "../../core/useValue";
 import { Button } from "../../parts/button/Button";
 import { Checkbox } from "../../parts/checkbox/Checkbox";
@@ -39,7 +40,7 @@ export interface DataTableProps<Row> {
   bulk?: (chosen: readonly Row[], done: () => void) => ReactNode;
   /** The menu at the end of each row. */
   actions?: (row: Row) => readonly MenuItem[];
-  /** Makes the first cell a button that opens the row. */
+  /** Opens a row: a press anywhere in it, and for keys a button in its first cell. */
   onOpen?: (row: Row) => void;
   /** Rows on one page. Left out, all are shown. */
   pageSize?: number;
@@ -104,9 +105,13 @@ export function DataTable<Row>(props: DataTableProps<Row>) {
     exportAs && download(exportAs, toCsv(chosen.length ? chosen : sorted, columns, language));
   const cellOf = (row: Row, column: Column<Row>, i: number) => {
     if (column.onEdit) return <EditCell {...{ row, column, language }} name={nameOf(row)} />;
+    const words = writeCell(column.get(row), language, column.format);
+    // A long word is parted with a hyphen, not just anywhere.
     const inside = column.show
       ? column.show(row)
-      : writeCell(column.get(row), language, column.format);
+      : /\p{L}{13}/u.test(words)
+        ? parted(words)
+        : words;
     if (i > 0 || !onOpen) return inside;
     return (
       <button type="button" data-k="table-open" onClick={() => onOpen(row)}>

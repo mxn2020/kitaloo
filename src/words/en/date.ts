@@ -7,4 +7,5 @@ export const enDate = {
   "date.next": "Next month",
   "date.today": "Today",
   "date.wrong": "This is not a day we can read",
+  "date.closed": "This day cannot be chosen",
 } as const;

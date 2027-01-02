@@ -32,6 +32,11 @@ ${lines.join("\n")}
   [data-k]::after {
     box-sizing: border-box;
   }
+  /* Where a long word may be parted (core/split.tsx): a hyphen that shows only at the end of a line. */
+  [data-k="part"]::before {
+    content: "\\00AD";
+    content: "\\00AD" / "";
+  }
   [data-k]:focus-visible {
     outline: var(--k-focus-width, 2px) solid var(--k-accent-ink);
     outline-offset: var(--k-focus-gap, 2px);

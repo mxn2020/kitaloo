@@ -172,11 +172,6 @@
     -webkit-box-orient: vertical;
     -webkit-line-clamp: 3;
   }
-  /* Where a long word may be parted (core/split.tsx): a hyphen that shows only at the end of a line. */
-  [data-k="part"]::before {
-    content: "\00AD";
-    content: "\00AD" / "";
-  }
   [data-k="frame-phone"] [data-k="icon"] {
     width: 1.4rem;
     height: 1.4rem;

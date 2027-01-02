@@ -32,6 +32,7 @@ export const itParts: Same<typeof enParts> = {
   "date.next": "Mese successivo",
   "date.today": "Oggi",
   "date.wrong": "Non riusciamo a leggere questo giorno",
+  "date.closed": "Questo giorno non è possibile",
   "colour.pick": "Scegli un colore",
   "colour.wrong": "Scrivilo come #2a7f62",
   "file.drop": "Trascina qui i file o sceglili",

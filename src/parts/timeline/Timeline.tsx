@@ -21,6 +21,8 @@ export interface TimelineProps {
   items: readonly TimelineItem[];
   /** A heading for each day: for what people did. Without, each row carries its own date. */
   isByDay?: boolean;
+  /** Without `isByDay`: the time stands behind the day. */
+  hasTime?: boolean;
   /** So many are shown at first; a button brings more. Default 30. */
   most?: number;
   /** What happened here, for screen readers. */
@@ -37,7 +39,7 @@ const dayOf = (at: Date | undefined) => (at && stampOf(at) ? at.toDateString() :
  * <Timeline label="Order 48" items={[{ id: "sent", title: "Sent", at: sentAt, kind: "good" }]} />
  */
 export function Timeline(props: TimelineProps) {
-  const { items, isByDay, most = 30, label, level = 3, className, pieces } = props;
+  const { items, isByDay, hasTime, most = 30, label, level = 3, className, pieces } = props;
   const say = useWords(enWork);
   const { language } = useKit();
   const [shown, setShown] = useState(most);
@@ -82,7 +84,9 @@ export function Timeline(props: TimelineProps) {
                         {sayWhen(
                           one.at,
                           language,
-                          isByDay ? { timeStyle: "short" } : { dateStyle: "medium" },
+                          isByDay
+                            ? { timeStyle: "short" }
+                            : { dateStyle: "medium", timeStyle: hasTime ? "short" : undefined },
                         )}
                       </time>
                     )}

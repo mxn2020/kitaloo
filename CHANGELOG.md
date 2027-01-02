@@ -25,6 +25,10 @@ Better
 - The row with the button of `Form isSticky` is a sheet of its own and stands above the bar for thumbs
 - "Undo changes" in a form can be taken back
 - A filter with several choices looks like the other filters and says what is chosen
+- With `onOpen` a press anywhere in a row of a `DataTable` opens it, not only on its first cell
+- Long words in tables are parted with a hyphen, and a `Badge` in a cell stays in one piece
+- German words that were stiff: "optional", "Einträge", "Keine Treffer", "Als CSV herunterladen" and more
+- `Timeline hasTime` writes the time behind the day
 - Arrows in the calendar also walk over closed days, and a screen reader says that they are closed
 - Lists and tables in a tight `Card` begin where its title begins
 - Words of parts that you do not use are no longer loaded with those you do
@@ -32,6 +36,7 @@ Better
 Mended
 
 - `Page` and a `DataTable` with pages on the same screen ruined each other: the page was centred and squeezed, and turned grey under the mouse
+- A day that was typed into a `DateField` and is closed or cannot be read was lost without a word when the form was saved. Now the form leads to it, and a closed day is called closed
 - On phones the bar for thumbs covered the save row of a form, and what the keys led to
 - The chosen day of a calendar could hardly be read while the mouse was on it
 - The CSV file had commas and decimal points in every language. Now it is written as spreadsheets expect it where the language is spoken. Days were those of Greenwich, often one too early; now they are those of the place, with the time if there is one

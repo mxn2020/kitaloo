@@ -5,7 +5,7 @@ export const deWork: Same<typeof enWork> = {
   "secret.show": "Schlüssel zeigen",
   "secret.hide": "Schlüssel verbergen",
   "secret.copy": "Schlüssel kopieren",
-  "secret.renew": "Neuen machen",
+  "secret.renew": "Neuen erstellen",
   "secret.once": "Kopieren Sie ihn jetzt: Er wird nur dieses eine Mal gezeigt.",
   "compare.before": "Vorher",
   "compare.after": "Nachher",
