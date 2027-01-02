@@ -17,7 +17,7 @@ export const ALSO: Readonly<Record<string, string>> = {
   "context-menu": "right click rechtsklick rechtermuisknop",
   "copy-button": "clipboard kopieren kopiëren zwischenablage",
   "date-field":
-    "datepicker calendar date range kalender datum zeitraum appointment booking month week day termin buchung tag woche",
+    "birthday birth date format date geburtstag verjaardag datepicker calendar date range kalender datum zeitraum appointment booking month week day termin buchung tag woche",
   dialog: "modal window popup overlay confirm fenster dialoogvenster",
   divider: "separator rule line trennlinie scheidingslijn",
   "empty-state": "blank no data zero state leer leeg",
@@ -40,7 +40,8 @@ export const ALSO: Readonly<Record<string, string>> = {
   "scroll-area": "scrollbar overflow",
   "search-field": "find query suche zoeken",
   "secret-field": "api key token copy reveal schlüssel sleutel",
-  segments: "toggle group segmented control umschalter",
+  segments:
+    "attendance rsvp who comes yes no maybe teilnahme zusage aanwezigheid toggle group segmented control umschalter",
   select: "dropdown picker listbox auswahlliste keuzelijst",
   sheet: "drawer side panel bottom sheet seitenleiste lade",
   skeleton: "placeholder loading platzhalter",
@@ -54,8 +55,9 @@ export const ALSO: Readonly<Record<string, string>> = {
   "text-area": "multiline long text mehrzeilig",
   "text-field":
     "input textbox eingabe invoer phone number telephone address street email telefon adresse straße",
-  "time-field": "timepicker clock hour uhrzeit tijd",
-  timeline: "history activity log feed events verlauf zeitachse tijdlijn",
+  "time-field":
+    "timepicker clock hour from to time range period start end von bis zeitspanne uhrzeit tijd",
+  timeline: "agenda events history activity log feed events verlauf zeitachse tijdlijn",
   toast: "snackbar notification undo benachrichtigung melding",
   tooltip: "hint help hover",
   tree: "treeview folders files hierarchy baum ordner boom mappen",
@@ -65,7 +67,7 @@ export const ALSO: Readonly<Record<string, string>> = {
   "command-palette": "spotlight command k quick search befehle",
   composer: "chat input message box mention eingabefeld",
   "data-table":
-    "grid table rows columns sort export csv datagrid tabelle tabel excel spreadsheet money currency price amount total members invoices betrag preis",
+    "bulk select rows grid table rows columns sort export csv datagrid tabelle tabel excel spreadsheet money currency price amount total members invoices betrag preis",
   diff: "compare text changes version unterschied verschil",
   "display-settings":
     "dark mode theme switch font size accessibility barrierefrei schriftgröße theme colour scheme",

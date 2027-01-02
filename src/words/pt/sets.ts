@@ -31,6 +31,7 @@ export const ptSets: Same<typeof enSets> = {
   "filter.found.other": "{n} resultados",
   "filter.show": "Mostrar resultados",
   "table.all": "Escolher todas as linhas",
+  "table.page": "Escolher todas as linhas desta página",
   "table.row": "Escolher {name}",
   "table.chosen.one": "{n} escolhida",
   "table.chosen.other": "{n} escolhidas",

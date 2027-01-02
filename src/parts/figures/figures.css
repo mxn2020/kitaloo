@@ -1,5 +1,6 @@
 @layer kitaloo.parts {
   [data-k="figures"] {
+    container: k-figures / inline-size;
     display: flex;
     flex-wrap: wrap;
     gap: var(--k-figures-gap, var(--k-gap));
@@ -65,13 +66,19 @@
   }
   [data-k="figure-value"] {
     font-family: var(--k-font-head);
-    font-size: var(--k-figure-text, clamp(1.35rem, 13cqi, 2rem));
+    font-size: var(--k-figure-text, 2rem);
     font-weight: var(--k-head-weight);
     font-stretch: var(--k-head-width);
     font-variant-numeric: var(--k-numbers, tabular-nums);
     letter-spacing: var(--k-head-track);
     line-height: 1.15;
     overflow-wrap: anywhere;
+  }
+  /* All of one size, also the one that has a line of its own. */
+  @container k-figures (max-width: 30rem) {
+    [data-k="figure-value"] {
+      font-size: var(--k-figure-text, 1.35rem);
+    }
   }
   [data-k="figure-note"] {
     color: var(--k-soft);

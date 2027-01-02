@@ -8,4 +8,6 @@ export const enDate = {
   "date.today": "Today",
   "date.wrong": "This is not a day we can read",
   "date.closed": "This day cannot be chosen",
+  "date.early": "Not before {day}",
+  "date.late": "Not after {day}",
 } as const;

@@ -34,6 +34,8 @@ export const deParts: Same<typeof enParts> = {
   "date.today": "Heute",
   "date.wrong": "Bitte ein Datum wie 31.12.2027 eingeben",
   "date.closed": "Dieser Tag ist nicht möglich",
+  "date.early": "Nicht vor dem {day}",
+  "date.late": "Nicht nach dem {day}",
   "colour.pick": "Farbe aussuchen",
   "colour.wrong": "Schreiben Sie sie wie #2a7f62",
   "file.drop": "Dateien hier ablegen oder auswählen",

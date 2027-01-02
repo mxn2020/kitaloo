@@ -33,6 +33,8 @@ export const arParts: Same<typeof enParts> = {
   "date.today": "اليوم",
   "date.wrong": "لا يمكننا قراءة هذا اليوم",
   "date.closed": "هذا اليوم غير متاح",
+  "date.early": "ليس قبل {day}",
+  "date.late": "ليس بعد {day}",
   "colour.pick": "اختر لونًا",
   "colour.wrong": "اكتبه مثل #2a7f62",
   "file.drop": "أفلت الملفات هنا أو اخترها",

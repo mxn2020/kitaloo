@@ -76,3 +76,12 @@ export const openRow = ({ target, currentTarget }: MouseEvent<HTMLElement>): voi
   button?.focus({ preventScroll: true });
   button?.click();
 };
+
+/** The buttons for chosen rows go away with the choice: the focus moves to the boxes instead of getting lost. */
+export const keepFocus = (): void => {
+  const bar = document.activeElement?.closest('[data-k="table-bar"]');
+  const boxes = bar?.parentElement?.querySelectorAll<HTMLElement>(
+    '[data-k="table"] [role="checkbox"]',
+  );
+  [...(boxes ?? [])].find((one) => one.offsetParent)?.focus();
+};

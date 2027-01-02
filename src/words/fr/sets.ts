@@ -31,6 +31,7 @@ export const frSets: Same<typeof enSets> = {
   "filter.found.other": "{n} résultats",
   "filter.show": "Afficher les résultats",
   "table.all": "Choisir toutes les lignes",
+  "table.page": "Choisir toutes les lignes de cette page",
   "table.row": "Choisir {name}",
   "table.chosen.one": "{n} choisie",
   "table.chosen.other": "{n} choisies",

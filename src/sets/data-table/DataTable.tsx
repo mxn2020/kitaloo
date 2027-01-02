@@ -20,7 +20,7 @@ import { Skeleton } from "../../parts/skeleton/Skeleton";
 import type { PartLooks } from "../../theme/types";
 import { enDesk } from "../../words/en/desk";
 import { useWords } from "../../words/useWords";
-import { EditCell, openRow } from "./Cell";
+import { EditCell, keepFocus, openRow } from "./Cell";
 import { type Column, download, type Sorting, sortRows, toCsv, writeCell } from "./columns";
 
 export interface DataTableProps<Row> {
@@ -44,6 +44,9 @@ export interface DataTableProps<Row> {
   onOpen?: (row: Row) => void;
   /** Rows on one page. Left out, all are shown. */
   pageSize?: number;
+  /** The page, when the app holds it: in the address, or for the way back from a row. */
+  page?: number;
+  onPage?: (page: number) => void;
   /** A file name: then the table can be downloaded as CSV, all rows or the chosen ones. */
   exportAs?: string;
   /** In place of "200 rows": your own words, or null for nothing. */
@@ -73,7 +76,7 @@ export function DataTable<Row>(props: DataTableProps<Row>) {
   const look = useLook("table", props.look, "lines");
   const [sorting, setSorting] = useValue(props.sorting, null, props.onSort);
   const [picked, setPicked] = useState<ReadonlySet<string>>(new Set());
-  const [page, setPage] = useState(1);
+  const [page, setPage] = useValue(props.page, 1, props.onPage);
   const first = columns[0];
   const nameOf =
     props.nameOf ??
@@ -87,7 +90,10 @@ export function DataTable<Row>(props: DataTableProps<Row>) {
   const shown = pageSize ? sorted.slice((at - 1) * pageSize, at * pageSize) : sorted;
   // Only rows that are still there count: filters and deleting take the others away.
   const chosen = sorted.filter((row) => picked.has(idOf(row)));
-  const clear = () => setPicked(new Set());
+  const clear = () => {
+    keepFocus();
+    setPicked(new Set());
+  };
   const pick = (ids: readonly string[], isOn: boolean) => {
     const next = new Set(picked);
     for (const id of ids)
@@ -126,7 +132,12 @@ export function DataTable<Row>(props: DataTableProps<Row>) {
       piece={pieces?.root}
       aria-busy={isLoading}
     >
-      <Bit k="table-bar" piece={pieces?.bar} data-chosen={chosen.length > 0 || undefined}>
+      <Bit
+        k="table-bar"
+        piece={pieces?.bar}
+        data-chosen={chosen.length > 0 || undefined}
+        data-bare={(props.count === null && !isLabelShown && !exportAs && !bulk) || undefined}
+      >
         {chosen.length > 0 && bulk ? (
           <>
             <strong role="status">{say("table.chosen", { n: chosen.length })}</strong>
@@ -176,7 +187,7 @@ export function DataTable<Row>(props: DataTableProps<Row>) {
             {bulk && (
               <th data-slim="">
                 <Checkbox
-                  label={say("table.all")}
+                  label={say(pages > 1 ? "table.page" : "table.all")}
                   isLabelHidden
                   value={isAll}
                   isPartly={!isAll && chosen.length > 0}

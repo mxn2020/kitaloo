@@ -14,6 +14,12 @@
     gap: var(--k-gap-s);
     min-height: max(var(--k-control-small), var(--k-touch));
   }
+  /* Nothing in it but the button to sort, and that only on phones. */
+  @container k-table (min-width: 36.01rem) {
+    [data-k="table-bar"][data-bare]:not([data-chosen]) {
+      display: none;
+    }
+  }
   [data-k="table-bar"][data-chosen] > :first-child {
     margin-inline-end: auto;
   }

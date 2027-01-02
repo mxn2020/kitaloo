@@ -31,6 +31,7 @@ export const nlSets: Same<typeof enSets> = {
   "filter.found.other": "{n} resultaten",
   "filter.show": "Resultaten tonen",
   "table.all": "Alle rijen kiezen",
+  "table.page": "Alle rijen van deze pagina kiezen",
   "table.row": "{name} kiezen",
   "table.chosen.one": "{n} gekozen",
   "table.chosen.other": "{n} gekozen",

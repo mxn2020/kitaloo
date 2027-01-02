@@ -31,6 +31,7 @@ export const esSets: Same<typeof enSets> = {
   "filter.found.other": "{n} resultados",
   "filter.show": "Mostrar resultados",
   "table.all": "Elegir todas las filas",
+  "table.page": "Elegir todas las filas de esta página",
   "table.row": "Elegir {name}",
   "table.chosen.one": "{n} elegida",
   "table.chosen.other": "{n} elegidas",

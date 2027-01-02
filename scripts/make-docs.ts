@@ -223,6 +223,14 @@ const partLines = (parts: readonly PartDoc[]) =>
         `### <${part.name}>\n${part.what}\n${part.props.map(line).join("\n")}${part.alsoTakes ? `\n- and all attributes of <${part.alsoTakes}>` : ""}`,
     )
     .join("\n\n");
+const brandShape = /export (interface Brand \{[\s\S]*?\n\})/.exec(
+  readFileSync(join(src, "theme/brand.ts"), "utf8"),
+)?.[1];
+/** Every icon there is, so that nobody guesses a name. */
+const iconNames = [
+  ...readFileSync(join(src, "parts/icon/icons.tsx"), "utf8").matchAll(/export const (Icon\w+)/g),
+].map((one) => one[1]);
+const iconLine = `All icons: ${iconNames.join(", ")}`;
 /** Types of another unit are named, not repeated. */
 const shapeLines = (shapes: readonly ShapeDoc[]) => {
   const own = shapes.filter((one) => !one.from);
@@ -243,10 +251,10 @@ const line = (one: PartDoc["props"][number]) =>
   `- ${one.name}${one.isRequired ? "" : "?"}: ${one.type}${one.default ? ` = ${one.default}` : ""}${one.what ? ` (${one.what})` : ""}`;
 write(
   "llms-full.txt",
-  `${head}\n## Kit (kitaloo/kit)\n\n${partLines(ground[0]?.parts ?? [])}\n\n## Theme (kitaloo/theme)\n\n${functionLines(ground[1]?.functions ?? [])}\n\n\`\`\`ts\n${intro.trim()}\n\`\`\`\n\n${docs
+  `${head}\n## Kit (kitaloo/kit)\n\n${partLines(ground[0]?.parts ?? [])}\n\n## Theme (kitaloo/theme)\n\n${functionLines(ground[1]?.functions ?? [])}\n\n\`\`\`ts\n${brandShape}\n\`\`\`\n\n\`\`\`ts\n${intro.trim()}\n\`\`\`\n\n${docs
     .map(
       (one) =>
-        `## ${one.title} (kitaloo/${one.name})\n\nAlso looked for as: ${ALSO[one.name] ?? one.name}\n\n${[partLines(one.parts), functionLines(one.functions), shapeLines(one.shapes)].filter(Boolean).join("\n\n")}\n\nVariables: ${one.variables.map((v) => v.name).join(", ") || "only those of the theme"}\n\n\`\`\`tsx\n${one.example}\`\`\``,
+        `## ${one.title} (kitaloo/${one.name})\n\nAlso looked for as: ${ALSO[one.name] ?? one.name}\n\n${[partLines(one.parts), functionLines(one.functions), shapeLines(one.shapes), one.name === "icon" ? iconLine : ""].filter(Boolean).join("\n\n")}\n\nVariables: ${one.variables.map((v) => v.name).join(", ") || "only those of the theme"}\n\n\`\`\`tsx\n${one.example}\`\`\``,
     )
     .join("\n\n")}\n`,
 );

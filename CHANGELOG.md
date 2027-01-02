@@ -18,6 +18,9 @@ New
 - `Column.format` writes numbers and days of a `DataTable` as you want them: `{ style: "currency", currency: "EUR" }`. `count` puts your own words in place of "200 rows", or none
 - `Grid columns={3}`: never more beside each other, so three cards fill a wide page
 - `Switch isLabelHidden`, and `useForm` gives `canRestore` and `restore`
+- `isClosed` of a `DateField` may answer with a sentence: "Closed on Mondays". Before `min` and after `max` the field names the day
+- `hasUnsaved()` from `kitaloo/form` tells your router or sheet that something typed is not saved, and `form.look()` shows the faults without saving
+- `DataTable page` and `onPage`: the app can hold the page, for the address or the way back. Days may be "2027-03-09" and follow `format`
 - Every part's page, its JSON and `llms.txt` show the shapes of columns, options, filters and forms. `/parts/kit.json` and `/parts/theme.json` are new, and the search knows other names for things, in three languages
 
 Better
@@ -32,13 +35,18 @@ Better
 - Arrows in the calendar also walk over closed days, and a screen reader says that they are closed
 - Lists and tables in a tight `Card` begin where its title begins
 - An amount of money in a narrow `NumberField` is shown in full; the two buttons make room for it
-- A message comes from above while a sheet is open, so that it does not cover the buttons at its foot
+- A message does not cover the title or the buttons of an open sheet
+- A sheet with fields begins in the first field, no longer on "Close", where the first space closed it
+- In a form of two columns long text, rows and opening hours take the whole width
+- After an action for chosen rows the focus stays in the table, and the box at the top says that it chooses the rows of this page
 - Words of parts that you do not use are no longer loaded with those you do
 
 Mended
 
 - `Page` and a `DataTable` with pages on the same screen ruined each other: the page was centred and squeezed, and turned grey under the mouse
 - A day that was typed into a `DateField` and is closed or cannot be read was lost without a word when the form was saved. Now the form leads to it, and a closed day is called closed
+- A `NumberField` read "240,50" in English as 24,050 without a word. Marks of the other kind are now understood while they can only mean one thing; "1,250" stays a thousand and more
+- A `DateField` read the birthday 7.4.88 as 2088. Two digits are now a year of the last century when `max` or good sense say so
 - On phones the bar for thumbs covered the save row of a form, and what the keys led to
 - The chosen day of a calendar could hardly be read while the mouse was on it
 - The CSV file had commas and decimal points in every language. Now it is written as spreadsheets expect it where the language is spoken. Days were those of Greenwich, often one too early; now they are those of the place, with the time if there is one

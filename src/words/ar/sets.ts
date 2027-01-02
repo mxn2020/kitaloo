@@ -31,6 +31,7 @@ export const arSets: Same<typeof enSets> = {
   "filter.found.other": "{n} نتيجة",
   "filter.show": "إظهار النتائج",
   "table.all": "اختيار كل الصفوف",
+  "table.page": "اختيار كل صفوف هذه الصفحة",
   "table.row": "اختيار {name}",
   "table.chosen.one": "اختير {n}",
   "table.chosen.other": "اختير {n}",

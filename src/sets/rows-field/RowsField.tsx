@@ -97,6 +97,7 @@ export function RowsField<Row extends object>(props: RowsFieldProps<Row>) {
   return (
     <Bit
       k="rows-field"
+      data-wide=""
       ref={root}
       role="group"
       aria-label={label}

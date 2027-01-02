@@ -31,6 +31,7 @@ export const deSets: Same<typeof enSets> = {
   "filter.found.other": "{n} Treffer",
   "filter.show": "Treffer zeigen",
   "table.all": "Alle Zeilen auswählen",
+  "table.page": "Alle Zeilen dieser Seite auswählen",
   "table.row": "{name} auswählen",
   "table.chosen.one": "{n} ausgewählt",
   "table.chosen.other": "{n} ausgewählt",

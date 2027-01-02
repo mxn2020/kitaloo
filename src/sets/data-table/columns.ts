@@ -1,11 +1,12 @@
 import type { ReactNode } from "react";
+import { isDay, sayDay } from "../../parts/date-field/days";
 
 /** What a cell holds, for sorting, editing and the CSV file. */
 export type CellValue = string | number | boolean | Date | null | undefined;
 export interface Column<Row> {
   key: string;
   label: string;
-  /** The value behind the cell. */
+  /** The value behind the cell. A day may be a Date or, without any clock, "2027-03-09" as `DateField` gives it. */
   get: (row: Row) => CellValue;
   /** How it is drawn. Default: the value, written as the language writes it. */
   show?: (row: Row) => ReactNode;
@@ -57,6 +58,8 @@ export function writeCell(
       language,
       (format as Intl.DateTimeFormatOptions) ?? { dateStyle: "medium" },
     );
+  if (format && typeof value === "string" && isDay(value))
+    return sayDay(value, language, format as Intl.DateTimeFormatOptions);
   return typeof value === "number"
     ? value.toLocaleString(language, format as Intl.NumberFormatOptions)
     : String(value);

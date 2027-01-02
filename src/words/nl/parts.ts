@@ -33,6 +33,8 @@ export const nlParts: Same<typeof enParts> = {
   "date.today": "Vandaag",
   "date.wrong": "Dit is geen dag die we kunnen lezen",
   "date.closed": "Deze dag kan niet",
+  "date.early": "Niet vóór {day}",
+  "date.late": "Niet na {day}",
   "colour.pick": "Kleur kiezen",
   "colour.wrong": "Schrijf het zoals #2a7f62",
   "file.drop": "Sleep bestanden hierheen of kies ze",

@@ -16,7 +16,7 @@ export interface FormProps<V extends object> {
   more?: ReactNode;
   /** The row with the button stays in sight while a long form scrolls. */
   isSticky?: boolean;
-  /** Fields side by side where there is room. Default 1. */
+  /** Fields side by side where there is room. Long text, rows and hours take the whole width, and so does `<div data-wide>`. Default 1. */
   columns?: 1 | 2;
   className?: string;
   pieces?: Pieces<"root" | "fields" | "foot">;
@@ -43,9 +43,9 @@ export function Form<V extends object>(props: FormProps<V>) {
   const wrong = Object.values(form.faults).filter(Boolean).length;
   const send = async () => {
     // A day that could not be read is not among the values: saving would lose it without a word.
-    const unread = root.current?.querySelector<HTMLElement>("[data-unread]");
-    if (unread) return unread.focus();
-    if (await form.save()) return;
+    const isUnread = root.current?.querySelector("[data-unread]");
+    if (isUnread) form.look();
+    else if (await form.save()) return;
     // The faults are drawn first; then the first one gets the keys.
     requestAnimationFrame(() =>
       root.current

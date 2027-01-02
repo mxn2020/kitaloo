@@ -54,7 +54,14 @@ export function HoursField(props: HoursFieldProps) {
   const canCopy =
     first && open.some((day) => JSON.stringify(hours[day]) !== JSON.stringify(hours[first]));
   return (
-    <Bit k="hours" role="group" aria-label={label} className={className} piece={pieces?.root}>
+    <Bit
+      k="hours"
+      data-wide=""
+      role="group"
+      aria-label={label}
+      className={className}
+      piece={pieces?.root}
+    >
       {!isLabelHidden && <strong data-k="hours-label">{label}</strong>}
       {hint && <p data-k="hours-hint">{hint}</p>}
       {week.map((day) => {

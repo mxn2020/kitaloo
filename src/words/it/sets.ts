@@ -31,6 +31,7 @@ export const itSets: Same<typeof enSets> = {
   "filter.found.other": "{n} risultati",
   "filter.show": "Mostra i risultati",
   "table.all": "Scegli tutte le righe",
+  "table.page": "Scegli tutte le righe di questa pagina",
   "table.row": "Scegli {name}",
   "table.chosen.one": "{n} scelta",
   "table.chosen.other": "{n} scelte",

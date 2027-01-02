@@ -49,7 +49,10 @@
         flex: 1 1 calc(100% - 5rem);
         font-size: var(--k-text-big);
       }
-      > [data-k="table-cell"]:not([data-first]) {
+      > [data-k="table-cell"]:empty {
+        display: none;
+      }
+      > [data-k="table-cell"]:not([data-first], :empty) {
         display: flex;
         flex-wrap: wrap;
         align-items: baseline;
@@ -116,7 +119,10 @@
           flex: 1 1 calc(100% - 5rem);
           font-size: var(--k-text-big);
         }
-        > [data-k="table-cell"]:not([data-first]) {
+        > [data-k="table-cell"]:empty {
+          display: none;
+        }
+        > [data-k="table-cell"]:not([data-first], :empty) {
           display: flex;
           flex-wrap: wrap;
           align-items: baseline;

@@ -37,6 +37,8 @@ export interface FormState<V extends object> {
   /** What went wrong while saving, when it belongs to no field. */
   trouble: string | null;
   save: () => Promise<boolean>;
+  /** Shows what is wrong without saving; true when nothing is. */
+  look: () => boolean;
   /** Puts everything back to what was saved last. */
   reset: () => void;
   /** `reset` was pressed and nothing typed since: `restore` brings back what was there. */
@@ -52,8 +54,18 @@ const isObject = (value: unknown): value is Record<string, unknown> =>
 const isSame = (one: object, two: object) => JSON.stringify(one) === JSON.stringify(two);
 const hasFaults = (faults: object) => Object.values(faults).some(Boolean);
 
+const unsaved = new Set<object>();
 /**
- * Holds the values of a form, checks them, keeps a draft and warns before unsaved work is lost. Faults appear when
+ * Is there a form on the page with something typed that is not saved? The browser asks by itself before the page is
+ * closed; before your own router goes on, or a sheet closes, ask with this.
+ *
+ * @example
+ * <Kit onGo={async (to) => { if (!hasUnsaved() || (await confirm({ title: "Leave without saving?", doLabel: "Leave" }))) go(to); }}>
+ */
+export const hasUnsaved = (): boolean => unsaved.size > 0;
+/**
+ * Holds the values of a form, checks them, keeps a draft and warns before the page is closed with unsaved work; inside
+ * the app `hasUnsaved` tells. Faults appear when
  * somebody tries to save, and disappear while they are being repaired: nobody is scolded in the middle of a word.
  */
 export function useForm<V extends object>(options: FormOptions<V>): FormState<V> {
@@ -83,7 +95,11 @@ export function useForm<V extends object>(options: FormOptions<V>): FormState<V>
     if (!isChanged) return;
     const warn = (event: BeforeUnloadEvent) => event.preventDefault();
     window.addEventListener("beforeunload", warn);
-    return () => window.removeEventListener("beforeunload", warn);
+    unsaved.add(warn);
+    return () => {
+      window.removeEventListener("beforeunload", warn);
+      unsaved.delete(warn);
+    };
   }, [isChanged]);
 
   const set = useCallback((more: Partial<V>) => {
@@ -100,12 +116,14 @@ export function useForm<V extends object>(options: FormOptions<V>): FormState<V>
     ...(hasTried ? options.check?.(values) : undefined),
     ...refused,
   };
-  const save = async () => {
-    if (isBusy.current) return false;
+  const look = () => {
     setHasTried(true);
     setTrouble(null);
     setRefused({});
-    if (hasFaults(latest.current.check?.(values) ?? {})) return false;
+    return !hasFaults(latest.current.check?.(values) ?? {});
+  };
+  const save = async () => {
+    if (isBusy.current || !look()) return false;
     isBusy.current = true;
     setIsSaving(true);
     try {
@@ -142,6 +160,7 @@ export function useForm<V extends object>(options: FormOptions<V>): FormState<V>
     savedAt,
     trouble,
     save,
+    look,
     reset: () => {
       if (isChanged) setUndone(values);
       setValues(base);

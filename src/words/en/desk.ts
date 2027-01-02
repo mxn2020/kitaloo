@@ -29,6 +29,7 @@ export const enDesk = {
   "filter.found.other": "{n} results",
   "filter.show": "Show results",
   "table.all": "Choose all rows",
+  "table.page": "Choose all rows of this page",
   "table.row": "Choose {name}",
   "table.chosen.one": "{n} chosen",
   "table.chosen.other": "{n} chosen",

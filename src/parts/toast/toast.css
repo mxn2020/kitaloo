@@ -12,10 +12,15 @@
     outline: 0;
     pointer-events: none;
   }
-  /* A sheet has its buttons at the foot: there a message comes from above. */
-  body:has([data-k="sheet"]) [data-k="toaster"] {
-    inset-block: max(1rem, env(safe-area-inset-top)) auto;
-    flex-direction: column;
+  /* A sheet has its buttons at the foot and its name at the top: a message goes to the other side, on phones above it. */
+  body:has([data-k="sheet"][data-side="end"]) [data-k="toaster"] {
+    inset-inline: var(--k-toaster-side, 1rem auto);
+  }
+  @media (max-width: 40rem) {
+    body:has([data-k="sheet"][data-side="bottom"]) [data-k="toaster"] {
+      inset-block: max(1rem, env(safe-area-inset-top)) auto;
+      flex-direction: column;
+    }
   }
   [data-k="toast"] {
     border: var(--k-border) solid var(--k-toast-rim, var(--k-ink));

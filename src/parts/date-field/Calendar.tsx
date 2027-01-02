@@ -17,7 +17,7 @@ export interface CalendarProps {
   min?: Day;
   max?: Day;
   /** Days that cannot be chosen: weekends, holidays, sold out. */
-  isClosed?: (day: Day) => boolean;
+  isClosed?: (day: Day) => boolean | string;
   /** Puts the keys on the chosen day when it opens. */
   autoFocus?: boolean;
   pieces?: Pieces<"root" | "day">;
