@@ -4,7 +4,6 @@ import "../parts/spinner/spinner.css";
 import "../parts/button/button.css";
 import "../parts/date-field/date-field.css";
 import "../parts/field/field.css";
-import "../parts/icon-button/icon-button.css";
 import "../parts/icon/icon.css";
 import "../parts/choice/choice.css";
 import "../parts/switch/switch.css";
