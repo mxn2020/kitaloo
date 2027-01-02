@@ -9,6 +9,12 @@
   [data-k="display-settings"] > [data-k="button"] {
     justify-self: start;
   }
+  /* In a narrow place the picture stands above its word, and no word is broken. */
+  [data-k="display-settings"] [data-k="segment"] {
+    flex-wrap: wrap;
+    row-gap: 0;
+    padding: 4px 6px;
+  }
   :root[data-still] *,
   :root[data-still] *::before,
   :root[data-still] *::after {

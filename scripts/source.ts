@@ -89,3 +89,20 @@ const isOwn = (folder: string, file: string) => folder.endsWith(`/${file.replace
 export const fromSrc = (file: string) => relative(src, file);
 export const pascal = (name: string) =>
   name.replace(/(^|-)(\w)/g, (_, __, one: string) => one.toUpperCase());
+/** Every file a module needs to stand in another project: code, types and CSS. */
+export function everyFile(file: string, seen = new Set<string>()): ReadonlySet<string> {
+  if (seen.has(file)) return seen;
+  seen.add(file);
+  if (file.endsWith(".css")) return seen;
+  for (const [, from = ""] of readFileSync(file, "utf8").matchAll(
+    /(?:from|import)\s+"(\.[^"]+)"/g,
+  )) {
+    const base = resolve(dirname(file), from);
+    const found = [base, `${base}.ts`, `${base}.tsx`].find(
+      (one) => /\.\w+$/.test(one) && existsSync(one),
+    );
+    if (!found) throw new Error(`${relative(src, file)}: where is ${from}?`);
+    everyFile(found, seen);
+  }
+  return seen;
+}

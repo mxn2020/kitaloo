@@ -29,6 +29,8 @@ export interface CommandPaletteProps {
   onOpenChange?: (isOpen: boolean) => void;
   /** Keys that open it. Default "mod+k"; null for none. */
   openKeys?: string | null;
+  /** Words in the field each time it opens; for a search that began elsewhere. */
+  start?: string;
   /** Remembers the last used on this device under this name and offers them first. */
   rememberAs?: string;
   /** Finds more elsewhere, for instance on the server, while somebody types. */
@@ -65,6 +67,7 @@ export function CommandPalette(props: CommandPaletteProps) {
     commands,
     onOpenChange,
     openKeys = "mod+k",
+    start,
     rememberAs,
     onType,
     placeholder,
@@ -100,6 +103,12 @@ export function CommandPalette(props: CommandPaletteProps) {
     return () => window.removeEventListener("keydown", press);
   }, [latest]);
 
+  useEffect(() => {
+    if (!isOpen || start === undefined) return;
+    setWords(start);
+    setAt(0);
+  }, [isOpen, start]);
+
   const isAsking = words.trim() !== "";
   const recent = isAsking
     ? []
@@ -107,8 +116,8 @@ export function CommandPalette(props: CommandPaletteProps) {
   const found = isAsking
     ? commands
         .filter((one) => fits({ label: `${one.label} ${one.group ?? ""}`, hint: one.hint }, words))
-        // Labels that begin with what was typed come first.
-        .sort((a, b) => Number(begins(b, words)) - Number(begins(a, words)))
+        // Labels that begin with what was typed come first, then those that hold it, then the rest.
+        .sort((a, b) => rank(b, words) - rank(a, words))
     : commands.filter((one) => !recent.includes(one));
   const rows = [
     ...recent.map((one) => ({ one, group: say("palette.recent") })),
@@ -210,5 +219,7 @@ export function CommandPalette(props: CommandPaletteProps) {
     </Window>
   );
 }
-const begins = (one: Command, words: string) =>
-  one.label.toLocaleLowerCase().startsWith(words.trim().toLocaleLowerCase());
+const rank = ({ label }: Command, words: string) =>
+  label.toLocaleLowerCase().startsWith(words.trim().toLocaleLowerCase())
+    ? 2
+    : Number(fits({ label }, words));

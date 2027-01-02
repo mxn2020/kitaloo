@@ -56,7 +56,7 @@ export const GUIDE: Readonly<
       {
         id: "words",
         title: "Languages",
-        text: "English is built in, German and Dutch come along. Each word can be replaced. Dates and numbers follow the language, and the layout also runs from right to left.",
+        text: "English is built in. German, Dutch, French, Spanish, Italian, Portuguese and Arabic come along. Each word can be replaced. Dates and numbers follow the language, and the layout also runs from right to left.",
       },
       {
         id: "ai",
@@ -112,7 +112,7 @@ export const GUIDE: Readonly<
       {
         id: "words",
         title: "Sprachen",
-        text: "Englisch ist eingebaut, Deutsch und Niederländisch liegen bei. Jedes Wort lässt sich ersetzen. Daten und Zahlen folgen der Sprache, und alles läuft auch von rechts nach links.",
+        text: "Englisch ist eingebaut. Deutsch, Niederländisch, Französisch, Spanisch, Italienisch, Portugiesisch und Arabisch liegen bei. Jedes Wort lässt sich ersetzen. Daten und Zahlen folgen der Sprache, und alles läuft auch von rechts nach links.",
       },
       {
         id: "ai",
@@ -168,7 +168,7 @@ export const GUIDE: Readonly<
       {
         id: "words",
         title: "Talen",
-        text: "Engels is ingebouwd, Duits en Nederlands zitten erbij. Elk woord is te vervangen. Datums en getallen volgen de taal, en alles werkt ook van rechts naar links.",
+        text: "Engels is ingebouwd. Duits, Nederlands, Frans, Spaans, Italiaans, Portugees en Arabisch zitten erbij. Elk woord is te vervangen. Datums en getallen volgen de taal, en alles werkt ook van rechts naar links.",
       },
       {
         id: "ai",

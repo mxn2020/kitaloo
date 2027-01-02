@@ -13,6 +13,10 @@
     grid-template-columns: minmax(0, 1fr);
     gap: var(--k-gap-l) var(--k-gap-xl);
   }
+  [data-k="foot-brand"] {
+    min-width: 0;
+    overflow-wrap: anywhere;
+  }
   [data-k="foot-brand"] > div {
     font-family: var(--k-font-head);
     font-size: var(--k-text-big);

@@ -1,5 +1,7 @@
+import { version } from "../../package.json";
+
 export const GUIDE_CODE: Readonly<Record<string, string>> = {
-  install: `npm install https://github.com/mxn2020/kitaloo/releases/download/v0.2.0/kitaloo-0.2.0.tgz`,
+  install: `npm install https://github.com/mxn2020/kitaloo/releases/download/v${version}/kitaloo-${version}.tgz`,
   start: `import { Kit } from "kitaloo/kit";
 import { Button } from "kitaloo/button";
 import { toast, Toaster } from "kitaloo/toast";
@@ -95,7 +97,9 @@ const name = await ask({ title: "Rename", label: "Name", doLabel: "Save" });`,
   <App />
 </Kit>
 
-<Kit direction="rtl" language="ar" words={mine}>`,
+import { ar } from "kitaloo/words/ar";
+
+<Kit direction="rtl" language="ar" words={ar}>`,
   ai: `Read https://<this site>/llms.txt first.
 Before you use a part, read /parts/<name>.json.
 

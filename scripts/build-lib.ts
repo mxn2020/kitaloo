@@ -14,7 +14,7 @@ import {
 } from "node:fs";
 import { join } from "node:path";
 import { build } from "esbuild";
-import { root, src, units } from "./source";
+import { everyFile, fromSrc, root, src, units } from "./source";
 
 const out = join(root, "dist/lib");
 rmSync(out, { recursive: true, force: true });
@@ -84,6 +84,30 @@ execFileSync(
   ["-p", "tsconfig.lib.json", "--outDir", join(out, "types")],
   { cwd: root, stdio: "inherit" },
 );
+/** The source beside it, and the command that copies single parts of it into an app. */
+await build({
+  entryPoints: [join(root, "cli/kitaloo.ts")],
+  outfile: join(out, "kitaloo.mjs"),
+  format: "esm",
+  platform: "node",
+  target: "node22",
+});
+const docs = JSON.parse(readFileSync(join(root, "public/parts.json"), "utf8")) as {
+  name: string;
+  what: string;
+}[];
+const copied = new Set<string>();
+const map = Object.fromEntries(
+  ["kit", "theme", "looks", ...units.map((one) => one.name)].map((name) => {
+    const files = [...everyFile(join(src, `entry/${name}.ts`))].map(fromSrc);
+    for (const one of files) copied.add(one);
+    const unit = units.find((one) => one.name === name);
+    const what = docs.find((one) => one.name === name)?.what ?? "The ground everything stands on.";
+    return [name, { level: unit?.level ?? "core", what: what.split(/(?<=\.)\s/)[0], files }];
+  }),
+);
+for (const one of copied) cpSync(join(src, one), join(out, "source", one));
+writeFileSync(join(out, "source/units.json"), JSON.stringify(map));
 const own = JSON.parse(readFileSync(join(root, "package.json"), "utf8")) as Record<string, unknown>;
 const exports: Record<string, unknown> = { "./package.json": "./package.json" };
 for (const one of entries) {
@@ -103,7 +127,7 @@ const {
 } = own;
 writeFileSync(
   join(out, "package.json"),
-  `${JSON.stringify({ name, version, description, license, homepage, repository, type: "module", sideEffects: ["**/*.css", "entry/**"], exports, dependencies, peerDependencies }, null, 2)}\n`,
+  `${JSON.stringify({ name, version, description, license, homepage, repository, type: "module", bin: { kitaloo: "./kitaloo.mjs" }, sideEffects: ["**/*.css", "entry/**"], exports, dependencies, peerDependencies }, null, 2)}\n`,
 );
 for (const one of ["LICENSE", "README.md", "CHANGELOG.md"])
   if (existsSync(join(root, one))) cpSync(join(root, one), join(out, one));

@@ -56,6 +56,7 @@
   [data-k="release-title"],
   [data-k="release-lead"] {
     margin: 0;
+    overflow-wrap: anywhere;
   }
   [data-k="release-title"] {
     font-size: var(--k-text-big);

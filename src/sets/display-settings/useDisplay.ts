@@ -11,7 +11,7 @@ export interface Display {
 }
 export const USUAL: Display = { mode: "system", letters: 1, isStill: false };
 export const LETTERS = { least: 0.9, most: 2 } as const;
-const isDisplay = (value: unknown): value is Display => {
+export const isDisplay = (value: unknown): value is Display => {
   if (typeof value !== "object" || value === null) return false;
   const { mode, letters, isStill } = value as Record<string, unknown>;
   return (
@@ -35,6 +35,12 @@ function storeOf(key: string): Store {
   }
   return store;
 }
+/** Puts letters and movement on the page; for an app that keeps the choice itself, for instance in the account. */
+export function applyDisplay({ letters, isStill }: Display): void {
+  const root = document.documentElement;
+  root.style.fontSize = letters === 1 ? "" : `${Math.round(letters * 100)}%`;
+  root.toggleAttribute("data-still", isStill);
+}
 /**
  * Keeps what somebody chose on this device and applies it to the page: the letters through the font size of the root
  * (every size of the kit follows it), less movement as `data-still` there. Give `mode` to your `Kit`.
@@ -56,9 +62,7 @@ export function useDisplay(rememberAs = "kitaloo.display"): [Display, (next: Dis
     () => USUAL,
   );
   useEffect(() => {
-    const root = document.documentElement;
-    root.style.fontSize = value.letters === 1 ? "" : `${Math.round(value.letters * 100)}%`;
-    root.toggleAttribute("data-still", value.isStill);
+    applyDisplay(value);
   }, [value]);
   const set = (next: Display) => {
     const store = storeOf(rememberAs);

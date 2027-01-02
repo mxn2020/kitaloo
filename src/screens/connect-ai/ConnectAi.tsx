@@ -31,6 +31,8 @@ export interface ConnectAiAdapter {
 export interface AssistantDoor {
   /** The address of the MCP server. */
   address: string;
+  /** The sentence above the address. Default: it works here with the rights of the person. */
+  text?: ReactNode;
   /** How to add it in each program; `code` gets a button to copy. */
   clients?: readonly { name: string; text?: ReactNode; code?: string }[];
 }
@@ -80,7 +82,7 @@ export function ConnectAi(props: ConnectAiProps) {
           label: say("ai.assistant"),
           content: (
             <div data-k="ai-way">
-              <p>{say("ai.address.lead")}</p>
+              <p>{assistant.text ?? say("ai.address.lead")}</p>
               <TextField
                 label={say("ai.address")}
                 readOnly

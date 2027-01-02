@@ -2,7 +2,36 @@
 
 Until 1.0 a minor version may rename things; each such change is listed here with what to do.
 
-## 0.2.0
+## 0.3.0 (2027-01-02)
+
+New
+
+- Parts: `secret-field` (a key, hidden until wanted), `before-after`, `timeline`, `tree`
+- Sets: `board` (cards between columns by mouse, finger and keys), `message-thread`, `checklist` (first steps), `display-settings` (light and dark, larger letters, less movement), `share-sheet`
+- Sections: `page-foot`, `answers` (questions with a search), `changelog`, `status-board`
+- Screens: `not-found` with `nearest` for names that are nearly right, `legal-page`, which names every detail nobody filled in, and `connect-ai`
+- Words in French, Spanish, Italian, Portuguese and Arabic, beside English, German and Dutch. They were written by an AI and not yet read by people who grew up with them
+- With the package installed, `npx kitaloo add button` copies the source of single parts into your app, and never writes over what you changed
+- A door for assistants at `/mcp`: search parts, read one, make and check a theme
+- `CommandPalette` takes `start`: the words in the field when it opens
+- Icons: `IconGlobe`, `IconLink`, `IconShare`, `IconLetters`, `IconHalf`, `IconSpark`
+
+Better
+
+- `CommandPalette` puts commands whose label holds the typed words before those that only match by their hint
+
+Mended
+
+- `Kit language="de_AT"` with a low line, or a word that is no language, stopped the whole page. Now it is read as `de-AT`, or as English
+- The hidden file fields of `FileDrop` and `Composer` have a name, so that checkers stop reporting them
+- A very long word in the hint of a field or under the title of a page ran out of its box on phones. Now it breaks
+
+What to do
+
+- Nothing has to be changed: every name of 0.2.0 is still there
+- If you keep your own translation as `const mine: Words`, it needs the new keys (`secret.*`, `board.*`, `thread.*` and so on); TypeScript names them. Given to `Kit` directly, missing words stay English
+
+## 0.2.0 (2027-01-01)
 
 New
 
@@ -27,6 +56,6 @@ What to do
 - CSS of yours for the bare element `dialog` now also reaches the windows of the kit: write `dialog:not([data-window])`
 - Browsers from spring 2024 on are needed (`popover`)
 
-## 0.1.0
+## 0.1.0 (2027-01-01)
 
 First wave: theme engine, eight looks, 50 parts, 9 sets, 5 sections, 3 screens, three languages, website.

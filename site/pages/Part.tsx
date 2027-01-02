@@ -14,6 +14,7 @@ import { LookFrame } from "../show/LookFrame";
 import { Rich } from "../show/Rich";
 import { Props } from "../show/Props";
 import { Seen } from "../show/Seen";
+import { Try } from "../show/Try";
 import { useSite } from "../store";
 import { useSay } from "../words";
 
@@ -79,14 +80,16 @@ export default function Part({ name }: { name: string }) {
           </span>
         }
       />
-      <div
-        className="stage"
-        data-full={isFull || undefined}
-        data-level={info.level}
-        style={{ "--k-app-frame-height": "26rem", ...values } as CSSProperties}
+      <Try
+        stage={{
+          className: "stage",
+          isFull,
+          level: info.level,
+          style: { "--k-app-frame-height": "26rem", ...values } as CSSProperties,
+        }}
       >
         {example}
-      </div>
+      </Try>
       <p className="part-facts">
         {say("part.weight", { js: number(info.size.js), css: number(info.size.css) })}
         {details && details.uses.length > 0 && (

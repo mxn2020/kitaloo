@@ -4,6 +4,7 @@ import { PageCatcher } from "kitaloo/page-catcher";
 import { PageHead } from "kitaloo/page-head";
 import { SearchField } from "kitaloo/search-field";
 import { Skeleton } from "kitaloo/skeleton";
+import { ALSO } from "../also";
 import { examples, LEVELS, partList, type PartInfo } from "../parts";
 import { useSite } from "../store";
 import { useSay } from "../words";
@@ -38,7 +39,9 @@ export default function Parts() {
   const say = useSay();
   const [words, setWords] = useState("");
   const wanted = plain(words);
-  const found = partList.filter((one) => plain(one.title + one.what).includes(wanted));
+  const found = partList.filter((one) =>
+    plain(one.title + (ALSO[one.name] ?? "") + one.what).includes(wanted),
+  );
   return (
     <div className="stack">
       <PageHead title={say("parts.title")} lead={say("parts.lead")} />

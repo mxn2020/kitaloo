@@ -2,6 +2,7 @@ import { type KeyboardEvent, type ReactNode, useRef, useState } from "react";
 import { Bit, type Pieces } from "../../core/Bit";
 import { useValue } from "../../core/useValue";
 import { IconChevronRight } from "../icon/icons";
+import { isLetter, useLetters } from "../popup/letters";
 
 export interface TreeItem {
   id: string;
@@ -59,7 +60,7 @@ export function Tree(props: TreeProps) {
   });
   const [open, setOpen] = useState<ReadonlySet<string>>(() => new Set(props.open));
   const [at, setAt] = useState<string | null>(null);
-  const typed = useRef({ text: "", when: 0 });
+  const letters = useLetters();
   const box = useRef<HTMLDivElement>(null);
   const rows = rowsOf(items, open);
   const has = (id: string | null) => id !== null && rows.some((one) => one.item.id === id);
@@ -82,14 +83,6 @@ export function Tree(props: TreeProps) {
     setAt(item.id);
     setValue(item.id);
   };
-  const jump = (letter: string, from: number) => {
-    const now = Date.now();
-    const text = (now - typed.current.when < 700 ? typed.current.text : "") + letter.toLowerCase();
-    typed.current = { text, when: now };
-    const first = text.length > 1 ? from : from + 1;
-    const turned = [...rows.slice(first), ...rows.slice(0, first)];
-    go(turned.find((one) => one.item.label.toLowerCase().startsWith(text)));
-  };
   const press = (event: KeyboardEvent<HTMLElement>, row: Row, i: number) => {
     if (event.altKey || event.ctrlKey || event.metaKey) return;
     const isRight = getComputedStyle(event.currentTarget).direction === "rtl";
@@ -111,8 +104,17 @@ export function Tree(props: TreeProps) {
     } else if (key === "ArrowLeft") {
       if (item.children && isOpen) turn(item.id, false);
       else go(rows.find((one) => one.item.id === row.parent));
-    } else if (key === "Enter" || key === " ") choose(item);
-    else if (key.length === 1) jump(key, i);
+    } else if (key === "Enter" || (key === " " && !letters.isTyping())) choose(item);
+    else if (isLetter(event))
+      go(
+        rows[
+          letters.find(
+            key,
+            rows.map((one) => one.item.label),
+            i,
+          )
+        ],
+      );
     else return;
     event.preventDefault();
   };

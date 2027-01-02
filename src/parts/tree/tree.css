@@ -59,8 +59,11 @@
     white-space: nowrap;
   }
   [data-k="tree-after"] {
-    flex: none;
+    max-width: 40%;
+    overflow: hidden;
     color: var(--k-soft);
     font-size: var(--k-text-small);
+    text-overflow: ellipsis;
+    white-space: nowrap;
   }
 }

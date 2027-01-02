@@ -1,0 +1,41 @@
+/* Trying a part otherwise. */
+.try {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--k-gap);
+}
+.try-bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  gap: var(--k-gap) var(--k-gap-l);
+}
+.try-bar > [data-k="field"]:first-child {
+  flex: 0 1 12rem;
+}
+/* A phone is as narrow as a phone already. */
+@container k-frame (max-width: 40rem) {
+  .try-bar > :last-child {
+    display: none;
+  }
+}
+.try-kit {
+  min-width: 0;
+  background: none;
+}
+.stage[data-width="phone"] {
+  box-sizing: border-box;
+  width: min(100%, calc(390px + 2 * (9px + clamp(1rem, 4cqi, 2rem))));
+  margin-inline: auto;
+}
+
+/* Questions, changes, law, assistant. */
+.assistant ul {
+  display: grid;
+  gap: var(--k-gap-s);
+  margin: 0;
+  padding-inline-start: 1.2em;
+}
+.ways > li[id] {
+  scroll-margin-block-start: 2rem;
+}
