@@ -67,6 +67,8 @@ export const de: SiteWords = {
   "part.values.lead": "Tippen Sie einen Wert ein, und das Beispiel oben ändert sich sofort.",
   "part.values.none": "Es benutzt nur die Werte der Gestaltungsdatei.",
   "part.props": "Eigenschaften",
+  "part.shapes": "Aufbau der Werte",
+  "part.shapes.lead": "So sehen die Werte aus, die die Props erwarten: Spalten, Auswahl, Filter.",
   "part.pieces": "Einzelstücke",
   "part.pieces.lead":
     "Namen für die Eigenschaft pieces und die data-k-Namen auf der Seite für CSS.",

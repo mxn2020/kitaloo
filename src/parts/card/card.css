@@ -67,6 +67,11 @@
     border-end-start-radius: inherit;
     border-end-end-radius: inherit;
   }
+  /* Lists and tables in it begin where its title begins. */
+  [data-k="card"][data-tight]:not([data-look="bare"]) {
+    --k-item-pad: var(--k-gap) var(--_pad);
+    --k-table-edge: var(--_pad);
+  }
   [data-k="card-foot"] {
     display: flex;
     flex-wrap: wrap;

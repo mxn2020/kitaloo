@@ -37,7 +37,11 @@ export interface FormState<V extends object> {
   /** What went wrong while saving, when it belongs to no field. */
   trouble: string | null;
   save: () => Promise<boolean>;
+  /** Puts everything back to what was saved last. */
   reset: () => void;
+  /** `reset` was pressed and nothing typed since: `restore` brings back what was there. */
+  canRestore: boolean;
+  restore: () => void;
   /** There is an older draft; take it or drop it. */
   hasDraft: boolean;
   takeDraft: () => void;
@@ -62,6 +66,7 @@ export function useForm<V extends object>(options: FormOptions<V>): FormState<V>
   const [isSaving, setIsSaving] = useState(false);
   const [savedAt, setSavedAt] = useState<Date | null>(null);
   const [trouble, setTrouble] = useState<string | null>(null);
+  const [undone, setUndone] = useState<V | null>(null);
   const key = draft && `kitaloo.draft.${draft}`;
   const [found, setFound] = useState<Record<string, unknown> | undefined>(() =>
     key && typeof window !== "undefined" ? recall(key, isObject) : undefined,
@@ -89,6 +94,7 @@ export function useForm<V extends object>(options: FormOptions<V>): FormState<V>
       return left;
     });
     setTrouble(null);
+    setUndone(null);
   }, []);
   const faults: Faults<V> = {
     ...(hasTried ? options.check?.(values) : undefined),
@@ -137,10 +143,15 @@ export function useForm<V extends object>(options: FormOptions<V>): FormState<V>
     trouble,
     save,
     reset: () => {
+      if (isChanged) setUndone(values);
       setValues(base);
       setHasTried(false);
       setRefused({});
       setTrouble(null);
+    },
+    canRestore: undone !== null,
+    restore: () => {
+      if (undone) set(undone);
     },
     hasDraft: found !== undefined,
     takeDraft: () => {

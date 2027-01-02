@@ -1,0 +1,81 @@
+@layer kitaloo.sets {
+  [data-k="rows-field"] {
+    container: k-rows / inline-size;
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: var(--k-gap-s);
+    width: 100%;
+    min-width: 0;
+  }
+  [data-k="rows-hint"] {
+    margin: 0;
+    color: var(--k-soft);
+    font-size: var(--k-text-small);
+  }
+  [data-k="rows"] {
+    display: grid;
+    gap: var(--k-rows-gap, var(--k-gap));
+  }
+  [data-k="rows-row"] {
+    display: flex;
+    align-items: flex-start;
+    gap: var(--k-gap-s);
+    min-width: 0;
+    padding-block-end: var(--k-rows-gap, var(--k-gap));
+    border-block-end: max(1px, var(--k-border)) var(--k-border-style) var(--k-line);
+  }
+  [data-k="rows-cells"] {
+    display: flex;
+    flex: 1;
+    flex-wrap: wrap;
+    align-items: flex-start;
+    gap: var(--k-gap-s) var(--k-gap);
+    min-width: 0;
+  }
+  [data-k="rows-cells"] > * {
+    flex: 1 1 var(--k-rows-least, 8rem);
+    min-width: 0;
+  }
+  [data-k="rows-cells"] > :first-child {
+    flex-basis: 100%;
+  }
+  /* The button stands beside the boxes, not beside the names above them. */
+  [data-k="rows-row"] > [data-k="button"] {
+    --_name: calc(
+      1.35 * var(--k-field-label-text, var(--k-text-small)) +
+        var(--k-field-gap, calc(var(--k-unit) * 1.5))
+    );
+    margin-block-start: var(--_name);
+  }
+  [data-k="rows-foot"] {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: var(--k-gap-s);
+  }
+  [data-k="rows-state"] {
+    color: var(--k-soft);
+    font-size: var(--k-text-small);
+  }
+  /* With room it reads like a table: one line for each row, and the names only above the first. */
+  @container k-rows (min-width: 36rem) {
+    [data-k="rows-field"][data-columns] > [data-k="rows"] > [data-k="rows-row"] {
+      > [data-k="rows-cells"] {
+        display: grid;
+        grid-template-columns: var(--_widths);
+      }
+      &:not(:first-child) {
+        > [data-k="button"] {
+          margin-block-start: 0;
+        }
+        > [data-k="rows-cells"] > [data-k="field"] > [data-k="field-label"] {
+          position: absolute;
+          width: 1px;
+          height: 1px;
+          overflow: hidden;
+          clip-path: inset(50%);
+        }
+      }
+    }
+  }
+}

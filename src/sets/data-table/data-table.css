@@ -85,6 +85,7 @@
     background: var(--k-tint);
   }
   [data-k="table-cell"] {
+    hyphens: auto;
     overflow-wrap: anywhere;
   }
   /* An amount stays in one piece as long as there is any room. */

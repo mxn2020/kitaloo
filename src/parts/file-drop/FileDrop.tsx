@@ -2,7 +2,7 @@ import { type ReactNode, useRef, useState } from "react";
 import { Bit, type Pieces } from "../../core/Bit";
 import { useKit } from "../../core/context";
 import { useValue } from "../../core/useValue";
-import { enParts } from "../../words/en/parts";
+import { enFew } from "../../words/en/few";
 import { useWords } from "../../words/useWords";
 import { Field, type FieldPiece, type FieldShared } from "../field/Field";
 import { IconButton } from "../icon-button/IconButton";
@@ -50,7 +50,7 @@ function isTaken(file: File, accept: string | undefined): boolean {
  */
 export function FileDrop(props: FileDropProps) {
   const { value, onChange, accept, mostBytes, most = 1, children, pieces } = props;
-  const say = useWords(enParts);
+  const say = useWords(enFew);
   const { language } = useKit();
   const input = useRef<HTMLInputElement>(null);
   const [files, setFiles] = useValue(value, NONE, onChange);

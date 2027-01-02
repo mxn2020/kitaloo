@@ -5,6 +5,8 @@ import { CHOICE } from "../choice/choice";
 
 export interface SwitchProps {
   label: ReactNode;
+  /** For rows whose name already stands beside it. Screen readers still read it. */
+  isLabelHidden?: boolean;
   hint?: ReactNode;
   value?: boolean;
   start?: boolean;
@@ -24,6 +26,7 @@ export interface SwitchProps {
  */
 export function Switch({
   label,
+  isLabelHidden,
   hint,
   value,
   start,
@@ -53,7 +56,12 @@ export function Switch({
       >
         <Base.Thumb {...bit("switch-knob", pieces?.knob)} />
       </Base.Root>
-      <Bit as="span" k="choice-label" piece={pieces?.label}>
+      <Bit
+        as="span"
+        k="choice-label"
+        data-hidden={isLabelHidden || undefined}
+        piece={pieces?.label}
+      >
         {label}
         {hint && (
           <Bit as="small" k="choice-hint" piece={pieces?.hint}>

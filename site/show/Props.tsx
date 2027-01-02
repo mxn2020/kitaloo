@@ -1,5 +1,6 @@
 import { Badge } from "kitaloo/badge";
 import type { PartDetails } from "../what";
+import { Code } from "./Code";
 import { Rich } from "./Rich";
 import { useSay } from "../words";
 
@@ -59,6 +60,13 @@ export function Props({ details }: { details: PartDetails }) {
               </div>
             ))}
           </dl>
+        </section>
+      )}
+      {details.shapes && details.shapes.length > 0 && (
+        <section>
+          <h2>{say("part.shapes")}</h2>
+          <p>{say("part.shapes.lead")}</p>
+          <Code code={details.shapes.map((one) => one.text.replace(/^export /, "")).join("\n\n")} />
         </section>
       )}
       <section>

@@ -8,7 +8,7 @@ import {
 } from "react";
 import { Bit, type Pieces } from "../../core/Bit";
 import { IconGrip } from "../../parts/icon/icons";
-import { enSets } from "../../words/en/sets";
+import { enTalk } from "../../words/en/talk";
 import { useWords } from "../../words/useWords";
 
 export interface SortableListProps<T> {
@@ -48,7 +48,7 @@ const moved = <T,>(items: readonly T[], from: number, to: number): T[] => {
  */
 export function SortableList<T>(props: SortableListProps<T>) {
   const { items, onChange, idOf, nameOf, children, label, className, pieces } = props;
-  const say = useWords(enSets);
+  const say = useWords(enTalk);
   const help = useId();
   const list = useRef<HTMLUListElement>(null);
   const middles = useRef<readonly number[]>([]);

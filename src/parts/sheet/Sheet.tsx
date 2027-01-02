@@ -1,7 +1,7 @@
 import { type ReactElement, type ReactNode, useId, useSyncExternalStore } from "react";
 import { Bit, type Pieces } from "../../core/Bit";
 import { fit } from "../../core/fit";
-import { enParts } from "../../words/en/parts";
+import { enBasic } from "../../words/en/basic";
 import { useWords } from "../../words/useWords";
 import { useTrigger } from "../dialog/useTrigger";
 import { Window } from "../dialog/Window";
@@ -40,7 +40,7 @@ const useIsPhone = () => useSyncExternalStore(phone.on, phone.now, () => false);
  */
 export function Sheet(props: SheetProps) {
   const { title, children, actions, isBeside, pieces } = props;
-  const say = useWords(enParts);
+  const say = useWords(enBasic);
   const isPhone = useIsPhone();
   const side = props.side === "auto" ? (isPhone ? "bottom" : "end") : (props.side ?? "end");
   const id = useId();

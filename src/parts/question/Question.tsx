@@ -3,7 +3,7 @@ import type { Pieces } from "../../core/Bit";
 import { fit } from "../../core/fit";
 import { useFirst } from "../../core/place";
 import { trouble } from "../../core/save";
-import { enParts } from "../../words/en/parts";
+import { enBasic } from "../../words/en/basic";
 import { useWords } from "../../words/useWords";
 import { Button } from "../button/Button";
 import { Window } from "../dialog/Window";
@@ -37,7 +37,7 @@ interface QuestionProps extends Waiting {
 }
 function Question({ kind, options, answer, isOpen, piece }: QuestionProps) {
   const { title, lead, doLabel, cancelLabel, isDanger, start = "", isOptional, check } = options;
-  const say = useWords(enParts);
+  const say = useWords(enBasic);
   const box = useRef<HTMLDialogElement>(null);
   const [words, setWords] = useState(start);
   const [isBusy, setIsBusy] = useState(false);

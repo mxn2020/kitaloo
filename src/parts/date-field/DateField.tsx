@@ -4,7 +4,7 @@ import { type ReactNode, useEffect, useRef, useState } from "react";
 import { bit, type Pieces } from "../../core/Bit";
 import { useKit, useLook, usePortal } from "../../core/context";
 import { useValue } from "../../core/useValue";
-import { enParts } from "../../words/en/parts";
+import { enDate } from "../../words/en/date";
 import { useWords } from "../../words/useWords";
 import { Field, type FieldPiece, type FieldShared } from "../field/Field";
 import { IconButton } from "../icon-button/IconButton";
@@ -44,7 +44,7 @@ function Sheet({ children, piece }: { children: ReactNode; piece?: Pieces<"popup
  */
 export function DateField(props: DateFieldProps) {
   const { value, start = null, onChange, min, max, isClosed, pieces } = props;
-  const say = useWords(enParts);
+  const say = useWords(enDate);
   const { language } = useKit();
   const look = useLook("field", props.look, "box");
   const box = useRef<HTMLDivElement>(null);
@@ -124,7 +124,7 @@ export interface DateRangeFieldProps extends Shared {
  */
 export function DateRangeField(props: DateRangeFieldProps) {
   const { value, start = null, onChange, min, max, isClosed, pieces } = props;
-  const say = useWords(enParts);
+  const say = useWords(enDate);
   const { language } = useKit();
   const look = useLook("field", props.look, "box");
   const [range, setRange] = useValue(value, start, onChange as (range: DayRange | null) => void);

@@ -17,7 +17,7 @@ import type { MenuItem } from "../../parts/menu/items";
 import { Pages } from "../../parts/pages/Pages";
 import { Skeleton } from "../../parts/skeleton/Skeleton";
 import type { PartLooks } from "../../theme/types";
-import { enSets } from "../../words/en/sets";
+import { enDesk } from "../../words/en/desk";
 import { useWords } from "../../words/useWords";
 import { EditCell } from "./Cell";
 import { type Column, download, type Sorting, sortRows, toCsv, writeCell } from "./columns";
@@ -45,6 +45,8 @@ export interface DataTableProps<Row> {
   pageSize?: number;
   /** A file name: then the table can be downloaded as CSV, all rows or the chosen ones. */
   exportAs?: string;
+  /** In place of "200 rows": your own words, or null for nothing. */
+  count?: ReactNode;
   /** While the first rows are on their way. */
   isLoading?: boolean;
   /** Shown when there are no rows. */
@@ -65,14 +67,16 @@ export interface DataTableProps<Row> {
 export function DataTable<Row>(props: DataTableProps<Row>) {
   const { label, isLabelShown, rows, columns, idOf, bulk, actions, onOpen, pageSize } = props;
   const { exportAs, isLoading, empty, className, pieces } = props;
-  const say = useWords(enSets);
+  const say = useWords(enDesk);
   const { language } = useKit();
   const look = useLook("table", props.look, "lines");
   const [sorting, setSorting] = useValue(props.sorting, null, props.onSort);
   const [picked, setPicked] = useState<ReadonlySet<string>>(new Set());
   const [page, setPage] = useState(1);
   const first = columns[0];
-  const nameOf = props.nameOf ?? ((row: Row) => (first ? writeCell(first.get(row), language) : ""));
+  const nameOf =
+    props.nameOf ??
+    ((row: Row) => (first ? writeCell(first.get(row), language, first.format) : ""));
   const sorted = useMemo(
     () => sortRows(rows, columns, sorting, language),
     [rows, columns, sorting, language],
@@ -97,10 +101,12 @@ export function DataTable<Row>(props: DataTableProps<Row>) {
   const sortable = columns.filter((one) => one.canSort !== false);
   const isAll = shown.length > 0 && shown.every((row) => picked.has(idOf(row)));
   const save = () =>
-    exportAs && download(exportAs, toCsv(chosen.length ? chosen : sorted, columns));
+    exportAs && download(exportAs, toCsv(chosen.length ? chosen : sorted, columns, language));
   const cellOf = (row: Row, column: Column<Row>, i: number) => {
     if (column.onEdit) return <EditCell {...{ row, column, language }} name={nameOf(row)} />;
-    const inside = column.show ? column.show(row) : writeCell(column.get(row), language);
+    const inside = column.show
+      ? column.show(row)
+      : writeCell(column.get(row), language, column.format);
     if (i > 0 || !onOpen) return inside;
     return (
       <button type="button" data-k="table-open" onClick={() => onOpen(row)}>
@@ -128,26 +134,32 @@ export function DataTable<Row>(props: DataTableProps<Row>) {
         ) : (
           <>
             {isLabelShown && <strong data-k="table-label">{label}</strong>}
-            <span data-k="table-count">{say("table.rows", { n: rows.length })}</span>
+            {props.count !== null && (
+              <span data-k="table-count">
+                {props.count ?? say("table.rows", { n: rows.length })}
+              </span>
+            )}
           </>
         )}
-        <Menu
-          align="end"
-          trigger={
-            <Button size="small" kind="quiet" icon={<IconSort />} data-table-sort="">
-              {say("table.sort")}
-            </Button>
-          }
-          items={sortable.map((one) => ({
-            label: one.label,
-            isOn: sorting?.key === one.key,
-            hint:
-              sorting?.key === one.key
-                ? say(sorting.isDown ? "table.down" : "table.up")
-                : undefined,
-            onChoose: () => turn(one),
-          }))}
-        />
+        {sortable.length > 0 && (
+          <Menu
+            align="end"
+            trigger={
+              <Button size="small" kind="quiet" icon={<IconSort />} data-table-sort="">
+                {say("table.sort")}
+              </Button>
+            }
+            items={sortable.map((one) => ({
+              label: one.label,
+              isOn: sorting?.key === one.key,
+              hint:
+                sorting?.key === one.key
+                  ? say(sorting.isDown ? "table.down" : "table.up")
+                  : undefined,
+              onChoose: () => turn(one),
+            }))}
+          />
+        )}
         {exportAs && (
           <Button size="small" kind="quiet" icon={<IconDownload />} onClick={save}>
             {say("table.export")}

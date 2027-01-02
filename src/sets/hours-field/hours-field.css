@@ -1,0 +1,66 @@
+@layer kitaloo.sets {
+  [data-k="hours"] {
+    container: k-hours / inline-size;
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    justify-items: start;
+    min-width: 0;
+  }
+  [data-k="hours-hint"],
+  [data-k="hours-fault"] {
+    margin: 0;
+    color: var(--k-soft);
+    font-size: var(--k-text-small);
+  }
+  [data-k="hours-fault"] {
+    padding-block: var(--k-gap-s);
+    color: var(--k-bad-ink);
+    font-weight: var(--k-weight-strong);
+  }
+  [data-k="hours-day"] {
+    width: 100%;
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    align-items: start;
+    gap: var(--k-unit) var(--k-gap);
+    padding-block: var(--k-hours-pad, var(--k-gap-s));
+    border-block-end: max(1px, var(--k-border)) var(--k-border-style) var(--k-line);
+  }
+  [data-k="hours-day"] > [data-k="choice"] {
+    align-items: center;
+    min-height: max(var(--k-control), var(--k-touch));
+  }
+  [data-k="hours-spans"] {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: var(--k-gap-s) var(--k-gap);
+    min-width: 0;
+    min-height: max(var(--k-control), var(--k-touch));
+  }
+  [data-k="hours-day"]:has([data-k="hours-closed"]) {
+    grid-template-columns: minmax(0, 1fr) auto;
+  }
+  [data-k="hours-span"] {
+    display: flex;
+    align-items: center;
+    gap: var(--k-gap-s);
+    min-width: 0;
+  }
+  [data-k="hours-span"] > [data-k="field"] {
+    flex: 0 1 var(--k-hours-field, 9.25rem);
+  }
+  [data-k="hours-closed"] {
+    color: var(--k-soft);
+  }
+  [data-k="hours"] > [data-k="button"] {
+    margin-block-start: var(--k-gap-s);
+    text-align: start;
+  }
+  @container k-hours (min-width: 34rem) {
+    [data-k="hours-day"],
+    [data-k="hours-day"]:has([data-k="hours-closed"]) {
+      grid-template-columns: var(--k-hours-name, 10rem) minmax(0, 1fr);
+    }
+  }
+}

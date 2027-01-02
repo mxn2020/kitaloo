@@ -1,6 +1,6 @@
 import { useMemo, useState } from "react";
 import { Bit, type Pieces } from "../../core/Bit";
-import { enSets } from "../../words/en/sets";
+import { enTalk } from "../../words/en/talk";
 import { useWords } from "../../words/useWords";
 import { type Change, compareLines, compareWords } from "./compare";
 
@@ -24,7 +24,7 @@ export interface DiffProps {
  * <Diff before={saved} after={proposed} />
  */
 export function Diff({ before, after, kind = "words", around = 3, className, pieces }: DiffProps) {
-  const say = useWords(enSets);
+  const say = useWords(enTalk);
   if (before === after)
     return (
       <p data-k="diff-same" className={className}>
@@ -80,7 +80,7 @@ interface Row extends Change {
   now?: number;
 }
 function Lines({ before, after, around = 3, className, pieces }: DiffProps) {
-  const say = useWords(enSets);
+  const say = useWords(enTalk);
   const [open, setOpen] = useState<ReadonlySet<number>>(new Set());
   const rows = useMemo(() => {
     let old = 0;

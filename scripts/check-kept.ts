@@ -38,7 +38,12 @@ if (process.argv.includes("--keep")) {
 } else {
   const kept = existsSync(file) ? (JSON.parse(readFileSync(file, "utf8")) as Kept) : {};
   const gone = Object.entries(kept).flatMap(([unit, names]) =>
-    names.filter((name) => !now[unit]?.includes(name)).map((name) => `${unit}: ${name} is gone`),
+    names
+      // What was listed as a function once may be listed as the component it is.
+      .filter(
+        (name) => !now[unit]?.includes(name) && !now[unit]?.includes(`<${name.slice(0, -2)}>`),
+      )
+      .map((name) => `${unit}: ${name} is gone`),
   );
   for (const one of gone) console.error(one);
   const all = Object.values(kept).reduce((sum, names) => sum + names.length, 0);

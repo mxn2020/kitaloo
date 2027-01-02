@@ -1,0 +1,68 @@
+@layer kitaloo.parts {
+  [data-k="facts"] {
+    display: grid;
+    gap: var(--k-facts-gap, var(--k-gap-s));
+    width: 100%;
+    min-width: 0;
+    margin: 0;
+  }
+  [data-k="fact"] {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 0 var(--k-gap);
+    min-width: 0;
+  }
+  [data-k="fact-label"] {
+    min-width: 0;
+    color: var(--k-soft);
+    overflow-wrap: anywhere;
+    hyphens: auto;
+  }
+  [data-k="fact-value"] {
+    min-width: 0;
+    margin: 0;
+    font-weight: var(--k-fact-weight, var(--k-weight-strong));
+    font-variant-numeric: var(--k-numbers, tabular-nums);
+    overflow-wrap: anywhere;
+  }
+  [data-k="fact-hint"] {
+    display: block;
+    color: var(--k-soft);
+    font-size: var(--k-text-small);
+    font-weight: var(--k-weight);
+  }
+  [data-kind="spread"] > [data-k="fact"] > [data-k="fact-value"] {
+    margin-inline-start: auto;
+    text-align: end;
+  }
+  [data-k="fact"][data-total] {
+    padding-block-start: var(--k-gap-s);
+    border-block-start: max(1px, var(--k-border)) var(--k-border-style) var(--k-line);
+    font-size: var(--k-text-big);
+  }
+  [data-k="fact"][data-total] > [data-k="fact-label"] {
+    color: inherit;
+  }
+  [data-k="facts"][data-kind="columns"] > [data-k="fact"] {
+    justify-content: flex-start;
+  }
+  [data-k="facts"][data-kind="columns"] > [data-k="fact"] > [data-k="fact-label"] {
+    flex: 0 1 var(--k-facts-label, 11rem);
+  }
+  [data-k="facts"][data-kind="columns"] > [data-k="fact"] > [data-k="fact-value"] {
+    flex: 1 1 12rem;
+  }
+  [data-k="facts"][data-kind="tiles"] {
+    grid-template-columns: repeat(auto-fill, minmax(min(100%, var(--k-facts-least, 11rem)), 1fr));
+    gap: var(--k-facts-gap, var(--k-gap-l));
+  }
+  [data-k="facts"][data-kind="tiles"] > [data-k="fact"] {
+    flex-direction: column;
+    justify-content: flex-start;
+  }
+  [data-k="facts"][data-kind="tiles"] > [data-k="fact"] > [data-k="fact-label"] {
+    font-size: var(--k-text-small);
+  }
+}

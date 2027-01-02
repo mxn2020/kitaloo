@@ -60,6 +60,17 @@ const online = {
 /** Is there a network? */
 export const useOnline = (): boolean => useSyncExternalStore(online.on, online.now, online.server);
 
+/** Tells the page how high the bar for thumbs is (0 where there is none), so that nothing hides behind it. */
+function measure(bar: HTMLElement | null) {
+  const frame = bar?.parentElement;
+  if (!bar || !frame) return;
+  const watch = new ResizeObserver(() =>
+    frame.style.setProperty("--k-app-frame-below", `${bar.offsetHeight}px`),
+  );
+  watch.observe(bar);
+  return () => watch.disconnect();
+}
+
 /**
  * What stays while pages change: a side bar, a narrow rail, a bar above or a centred page, as the theme wants it. On
  * phones the first four places lie in reach of the thumb and the rest in a sheet. Says when the network is gone.
@@ -149,7 +160,13 @@ export function AppFrame(props: AppFrameProps) {
           </Bit>
           {foot && <footer data-k="frame-foot">{foot}</footer>}
         </div>
-        <Bit as="nav" k="frame-phone" aria-label={say("frame.places")} piece={pieces?.phone}>
+        <Bit
+          as="nav"
+          k="frame-phone"
+          ref={measure}
+          aria-label={say("frame.places")}
+          piece={pieces?.phone}
+        >
           {near.map((one) => link(one, true))}
           {!isFew && (
             <Sheet

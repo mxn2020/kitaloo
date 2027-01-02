@@ -67,6 +67,9 @@ export const nl: SiteWords = {
   "part.values.lead": "Typ een waarde en het voorbeeld hierboven verandert meteen.",
   "part.values.none": "Het gebruikt alleen de waarden van het thema.",
   "part.props": "Props",
+  "part.shapes": "Vorm van de waarden",
+  "part.shapes.lead":
+    "Zo zien de waarden eruit die de props verwachten: kolommen, keuzes, filters.",
   "part.pieces": "Stukjes",
   "part.pieces.lead": "Namen voor de prop pieces, en de data-k-namen op de pagina voor CSS.",
   "part.functions": "Functies",

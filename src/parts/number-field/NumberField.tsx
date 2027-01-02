@@ -2,7 +2,7 @@ import { NumberField as Base } from "@base-ui/react/number-field";
 import type { ReactNode } from "react";
 import { bit, type Pieces } from "../../core/Bit";
 import { useKit, useLook } from "../../core/context";
-import { enParts } from "../../words/en/parts";
+import { enBasic } from "../../words/en/basic";
 import { useWords } from "../../words/useWords";
 import { Field, type FieldPiece, type FieldShared } from "../field/Field";
 import { IconMinus, IconPlus } from "../icon/icons";
@@ -30,7 +30,7 @@ export interface NumberFieldProps extends FieldShared {
  */
 export function NumberField(props: NumberFieldProps) {
   const { value, start, onChange, min, max, step, format, before, placeholder, pieces } = props;
-  const say = useWords(enParts);
+  const say = useWords(enBasic);
   const { language } = useKit();
   const look = useLook("field", props.look, "box");
   return (

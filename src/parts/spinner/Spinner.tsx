@@ -1,5 +1,5 @@
 import { useWords } from "../../words/useWords";
-import { enParts } from "../../words/en/parts";
+import { enBasic } from "../../words/en/basic";
 
 export interface SpinnerProps {
   /** Any CSS length. Default: as high as the writing. */
@@ -16,7 +16,7 @@ export interface SpinnerProps {
  * <Spinner label="Fetching invoices" />
  */
 export function Spinner({ size = "1.25em", label, className }: SpinnerProps) {
-  const say = useWords(enParts);
+  const say = useWords(enBasic);
   const text = label ?? say("loading");
   return (
     <span

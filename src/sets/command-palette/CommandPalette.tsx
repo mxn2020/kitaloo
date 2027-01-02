@@ -8,7 +8,7 @@ import { fits } from "../../parts/combobox/Combobox";
 import { IconSearch } from "../../parts/icon/icons";
 import { Kbd } from "../../parts/kbd/Kbd";
 import { OPTION } from "../../parts/popup/popup";
-import { enSets } from "../../words/en/sets";
+import { enTalk } from "../../words/en/talk";
 import { useWords } from "../../words/useWords";
 
 export interface Command {
@@ -73,7 +73,7 @@ export function CommandPalette(props: CommandPaletteProps) {
     placeholder,
     pieces,
   } = props;
-  const say = useWords(enSets);
+  const say = useWords(enTalk);
   const id = useId();
   const list = useRef<HTMLDivElement>(null);
   const [isOpen, setIsOpen] = useValue(props.isOpen, false, onOpenChange);

@@ -3,7 +3,7 @@ import type { ReactNode } from "react";
 import { bit, Bit, type Pieces } from "../../core/Bit";
 import { useLook } from "../../core/context";
 import type { PartLooks } from "../../theme/types";
-import { enParts } from "../../words/en/parts";
+import { enBasic } from "../../words/en/basic";
 import { useWords } from "../../words/useWords";
 
 /** What every part with a value understands. */
@@ -54,7 +54,7 @@ export function Field({
   pieces,
   isGroup,
 }: FieldProps) {
-  const say = useWords(enParts);
+  const say = useWords(enBasic);
   const words = (
     <>
       {label}

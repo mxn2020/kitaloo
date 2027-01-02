@@ -8,7 +8,7 @@ export const deParts: Same<typeof enParts> = {
   clear: "Leeren",
   remove: "{name} entfernen",
   more: "Mehr",
-  optional: "freiwillig",
+  optional: "optional",
   required: "Pflichtfeld",
   increase: "Mehr",
   decrease: "Weniger",

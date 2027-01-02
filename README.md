@@ -2,13 +2,13 @@
 
 React 19 parts, sets and whole screens with one theme engine. Change a few values and everything follows, in light and dark.
 
-- **87 units**: 57 parts, 15 sets (form, filter bar, item list, table, board, command palette, composer, message thread, wizard, share sheet …), 9 sections (app frame, page foot, plan cards, questions, changelog, status …) and 6 screens (sign-in, account, plans, connect an AI, legal page, not found)
+- **93 units**: 61 parts, 17 sets (form, filter bar, item list, table, board, command palette, composer, message thread, wizard, share sheet …), 9 sections (app frame, page foot, plan cards, questions, changelog, status …) and 6 screens (sign-in, account, plans, connect an AI, legal page, not found)
 - **Eight looks** that share no layout, and an engine that makes yours from one colour, a typeface and "calm" or "loud"
 - **Readable always**: the engine moves every colour until writing on it has 4.5:1, normal text 7:1
 - **Plain CSS** in cascade layers; no Tailwind, no runtime styling
 - Keyboard and screen reader behaviour from [Base UI](https://base-ui.com) (MIT)
 - English, German, Dutch, French, Spanish, Italian, Portuguese and Arabic; right to left works
-- Assistants look things up by themselves: an MCP server at `https://kitaloo.avs-media.com/mcp`
+- Assistants look things up by themselves: an MCP server at `https://kitaloo.avs-media.com/mcp`, and [llms.txt](https://kitaloo.avs-media.com/llms.txt), which also lies in the package. Every part has a page and a JSON file with its props and the shapes of what they take, for instance [/parts/data-table](https://kitaloo.avs-media.com/parts/data-table)
 
 Not on npm yet, and names may still change until 1.0; [CHANGELOG.md](CHANGELOG.md) says what to do each time.
 
@@ -24,7 +24,7 @@ These steps are followed word by word on GitHub at every change, in a fresh fold
 npm create vite@latest harbour -- --template react-ts --no-interactive
 cd harbour
 npm install
-npm install https://github.com/mxn2020/kitaloo/releases/download/v0.5.0/kitaloo-0.5.0.tgz
+npm install https://github.com/mxn2020/kitaloo/releases/download/v0.6.0/kitaloo-0.6.0.tgz
 npm install @fontsource-variable/archivo
 ```
 
@@ -118,7 +118,7 @@ With Next.js. The look is worked out on the server; the parts say themselves tha
 ```sh
 npx create-next-app@latest harbour-next --yes --ts --app --no-src-dir --no-tailwind --no-eslint --use-npm
 cd harbour-next
-npm install https://github.com/mxn2020/kitaloo/releases/download/v0.5.0/kitaloo-0.5.0.tgz
+npm install https://github.com/mxn2020/kitaloo/releases/download/v0.6.0/kitaloo-0.6.0.tgz
 ```
 
 ```tsx
@@ -195,7 +195,27 @@ if (await confirm({ title: "Delete 3 invoices?", doLabel: "Delete invoices", isD
   remove();
 ```
 
+In German, with `1.250,50 €`, days as `9.3.2027` and a CSV file that Excel there opens without asking:
+
+```tsx
+import { de } from "kitaloo/words/de"; // also nl, fr, es, it, pt, ar
+
+<Kit theme={look} mode="system" language="de" words={de}>
+```
+
 A page needs no layout CSS of its own: `Page`, `Stack`, `Row` and `Grid` from `kitaloo/stack`, `Text` and `Title` from `kitaloo/text`. `<Kit onGo={navigate}>` hands every link to your router.
+
+| You want                                    | Take                                      |
+| ------------------------------------------- | ----------------------------------------- |
+| a form with its summary beside it, in sight | `<Beside isInSight side={…}>`             |
+| label and value: details, a sum             | `Facts`                                   |
+| the numbers of the day with their change    | `Figures`                                 |
+| free times, sizes, amounts to choose from   | `SlotField`                               |
+| a form that checks, keeps a draft, can undo | `Form` with `useForm`                     |
+| order lines, children, prices inside a form | `RowsField`                               |
+| opening hours of a week                     | `HoursField`                              |
+| a table with pages, choice, CSV             | `DataTable`, above it `FilterBar`         |
+| another frame than the theme chose          | `<AppFrame look="top">`: side, rail, page |
 
 The folder [example](example) is a complete small app made only from the kit: start page, sign-in, a list with filters in the address, settings, and what is shown when something is empty or broken. Copy it to begin.
 

@@ -1,7 +1,7 @@
 import { OTPField } from "@base-ui/react/otp-field";
 import { useLook } from "../../core/context";
 import { bit, type Pieces } from "../../core/Bit";
-import { enParts } from "../../words/en/parts";
+import { enFew } from "../../words/en/few";
 import { useWords } from "../../words/useWords";
 import { Field, type FieldPiece, type FieldShared } from "../field/Field";
 
@@ -37,7 +37,7 @@ export function CodeInput(props: CodeInputProps) {
     autoFocus,
     pieces,
   } = props;
-  const say = useWords(enParts);
+  const say = useWords(enFew);
   const look = useLook("field", props.look, "box");
   return (
     <Field {...props}>

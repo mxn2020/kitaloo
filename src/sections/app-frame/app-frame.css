@@ -90,6 +90,10 @@
     padding: var(--k-gap-l) var(--k-app-frame-pad, clamp(1rem, 4cqi, 2.75rem)) var(--k-gap-xl);
     outline: 0;
   }
+  /* What gets the focus comes into sight above the bar for thumbs. */
+  [data-k="frame-main"] :is(a, button, input, textarea, [tabindex]) {
+    scroll-margin-block: 1rem calc(var(--k-app-frame-below, 0px) + 1rem);
+  }
   [data-k="frame-foot"] {
     padding: var(--k-gap-l) var(--k-app-frame-pad, clamp(1rem, 4cqi, 2.75rem));
   }

@@ -2,7 +2,7 @@ import { type ReactElement, type ReactNode, useId, useState } from "react";
 import type { Pieces } from "../../core/Bit";
 import { fit } from "../../core/fit";
 import { trouble } from "../../core/save";
-import { enParts } from "../../words/en/parts";
+import { enBasic } from "../../words/en/basic";
 import { useWords } from "../../words/useWords";
 import { Button } from "../button/Button";
 import { useTrigger } from "./useTrigger";
@@ -31,7 +31,7 @@ export interface ConfirmProps {
  */
 export function Confirm(props: ConfirmProps) {
   const { title, lead, doLabel, onDo, isDanger, pieces } = props;
-  const say = useWords(enParts);
+  const say = useWords(enBasic);
   const id = useId();
   const { isOpen, change, button, opener } = useTrigger(props);
   const [isBusy, setIsBusy] = useState(false);

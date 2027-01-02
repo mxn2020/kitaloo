@@ -1,6 +1,7 @@
 @layer kitaloo.parts {
   [data-k="field-box"][data-number] {
     gap: 0;
+    max-width: var(--k-number-field-width, 20rem);
     padding-inline: 0;
     overflow: hidden;
   }

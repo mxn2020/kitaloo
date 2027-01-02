@@ -1,7 +1,7 @@
 import { useState } from "react";
 import { trouble } from "../../core/save";
 import { IconPencil } from "../../parts/icon/icons";
-import { enSets } from "../../words/en/sets";
+import { enDesk } from "../../words/en/desk";
 import { useWords } from "../../words/useWords";
 import { type Column, writeCell } from "./columns";
 
@@ -13,7 +13,7 @@ interface EditCellProps<Row> {
 }
 /** A cell that turns into a field. Enter saves, Escape puts the old value back, leaving saves too. */
 export function EditCell<Row>({ row, column, name, language }: EditCellProps<Row>) {
-  const say = useWords(enSets);
+  const say = useWords(enDesk);
   const [text, setText] = useState<string | null>(null);
   const [fault, setFault] = useState<string>();
   const value = column.get(row);
@@ -30,13 +30,13 @@ export function EditCell<Row>({ row, column, name, language }: EditCellProps<Row
       <button
         type="button"
         data-k="table-edit"
-        aria-label={`${label}: ${writeCell(value, language)}`}
+        aria-label={`${label}: ${writeCell(value, language, column.format)}`}
         onClick={() => {
           setFault(undefined);
           setText(String(value ?? ""));
         }}
       >
-        <span>{column.show ? column.show(row) : writeCell(value, language)}</span>
+        <span>{column.show ? column.show(row) : writeCell(value, language, column.format)}</span>
         <IconPencil size="1em" />
       </button>
     );

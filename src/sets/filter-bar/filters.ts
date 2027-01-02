@@ -3,7 +3,7 @@ import { fits } from "../../parts/combobox/Combobox";
 import type { DayRange } from "../../parts/date-field/DateField";
 import type { Option } from "../../parts/select/Select";
 
-/** What one filter holds: a choice, several, a range of days, or on. */
+/** What one filter holds: a choice, several, a range of days, on, or an amount as "10..50" ("10.." from, "..50" to). */
 export type FilterValue = string | readonly string[] | DayRange | boolean;
 /** All filters that are set, by key; `search` holds the words. */
 export type Filters = Readonly<Record<string, FilterValue | undefined>>;
@@ -13,11 +13,23 @@ export type FilterKind<Row = never> = {
   key: string;
   label: string;
   icon?: ReactNode;
-  get?: (row: Row) => string | boolean | null | undefined;
-} & ({ kind: "one" | "many"; options: readonly Option[] } | { kind: "days" } | { kind: "switch" });
+  get?: (row: Row) => string | number | boolean | null | undefined;
+} & (
+  | { kind: "one" | "many"; options: readonly Option[] }
+  | { kind: "days" }
+  | { kind: "switch" }
+  /** From one number to another; either end may stay open. `format` writes it: `{ style: "currency", currency: "EUR" }`. */
+  | { kind: "amount"; format?: Intl.NumberFormatOptions }
+);
 export interface SavedView {
   name: string;
   filters: Filters;
+}
+const AMOUNT = /^(-?\d+(?:\.\d+)?)?\.\.(-?\d+(?:\.\d+)?)?$/;
+/** "10..50" as its two ends; an open one is undefined. */
+export function endsOf(value: FilterValue | undefined): [from?: number, to?: number] {
+  const [, from, to] = (typeof value === "string" && AMOUNT.exec(value)) || [];
+  return [from ? Number(from) : undefined, to ? Number(to) : undefined];
 }
 export const isSet = (value: FilterValue | undefined): boolean =>
   Array.isArray(value) ? value.length > 0 : Boolean(value);
@@ -52,6 +64,10 @@ export function filterRows<Row>(
       const has = one.get(row);
       if (one.kind === "switch") return Boolean(has);
       if (one.kind === "one") return has === wanted;
+      if (one.kind === "amount") {
+        const [from = -Infinity, to = Infinity] = endsOf(wanted);
+        return typeof has === "number" && has >= from && has <= to;
+      }
       if (!Array.isArray(wanted) || typeof has !== "string") return false;
       if (one.kind === "many") return wanted.includes(has);
       const [from, to] = wanted as readonly string[];
@@ -93,7 +109,9 @@ export function readFilters<Row>(search: string, kinds: readonly FilterKind<Row>
     else if (one.kind === "days") {
       const [from = "", to = ""] = given.getAll(one.key);
       if (DAY.test(from) && DAY.test(to) && from <= to) out[one.key] = [from, to];
-    } else {
+    } else if (one.kind === "amount")
+      out[one.key] = endsOf(all[0]).some((end) => end !== undefined) ? all[0] : undefined;
+    else {
       const known = all.filter((value) => one.options.some((option) => option.value === value));
       out[one.key] = one.kind === "many" ? known : known[0];
     }

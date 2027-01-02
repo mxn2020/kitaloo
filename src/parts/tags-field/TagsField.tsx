@@ -1,7 +1,7 @@
 import { type KeyboardEvent, useId, useRef, useState } from "react";
 import { bit, Bit, type Pieces } from "../../core/Bit";
 import { useValue } from "../../core/useValue";
-import { enParts } from "../../words/en/parts";
+import { enFew } from "../../words/en/few";
 import { useWords } from "../../words/useWords";
 import { Input } from "@base-ui/react/input";
 import { Field, FieldBox, type FieldPiece, type FieldShared } from "../field/Field";
@@ -32,7 +32,7 @@ const NONE: readonly string[] = [];
 export function TagsField(props: TagsFieldProps) {
   const { value, start = NONE, onChange, suggestions, most = 50, placeholder, pieces } = props;
   const { clean = (words) => words.trim() } = props;
-  const say = useWords(enParts);
+  const say = useWords(enFew);
   const id = useId();
   const input = useRef<HTMLInputElement>(null);
   const [tags, setTags] = useValue(value, start, onChange);

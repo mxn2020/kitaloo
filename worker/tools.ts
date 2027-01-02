@@ -43,10 +43,14 @@ export const TOOLS = [
     name: "get_part",
     title: "Read one part",
     description:
-      "Everything about one unit: import, props with types and usual values, pieces, data-k names, CSS variables and a full example. Read it before you write code with the unit.",
+      "Everything about one unit: import, props with types and usual values, the shapes of what they take, pieces, data-k names, CSS variables and a full example. Read it before you write code with the unit.",
     inputSchema: {
       type: "object",
-      properties: { name: text("The name as search_parts gives it, for instance data-table") },
+      properties: {
+        name: text(
+          "The name as search_parts gives it, for instance data-table; also kit and theme",
+        ),
+      },
       required: ["name"],
       additionalProperties: false,
     },
@@ -134,8 +138,10 @@ async function read({ name }: Given, env: Env): Promise<ToolAnswer> {
   const part = parts.find(
     (one) => one.name === wanted || one.name.replaceAll("-", "") === squeezed,
   );
-  if (!part) return { body: "No such part. Use search_parts to find its name.", isBad: true };
-  const answer = await env.ASSETS.fetch(new Request(`${SITE}/parts/${part.name}.json`));
+  const ground = ["kit", "theme"].find((one) => one === wanted);
+  if (!part && !ground)
+    return { body: "No such part. Use search_parts to find its name.", isBad: true };
+  const answer = await env.ASSETS.fetch(new Request(`${SITE}/parts/${part?.name ?? ground}.json`));
   if (!answer.ok) return { body: "This part cannot be read right now", isBad: true };
   return { body: await answer.text() };
 }

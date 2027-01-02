@@ -17,7 +17,8 @@ export interface RadioGroupProps<V extends string = string> extends FieldShared 
   pieces?: Pieces<FieldPiece | "group" | "option" | "dot">;
 }
 /**
- * One out of a few, all in sight. As cards each choice has room for a sentence, an icon or a price.
+ * One out of a few, all in sight. As cards each choice has room for a sentence, an icon or a price: `icon`
+ * takes any element and stands at the end, also `<strong>€9</strong>`. For many short choices take `SlotField`.
  *
  * @example
  * <RadioGroup label="Delivery" kind="cards" options={ways} value={way} onChange={setWay} />

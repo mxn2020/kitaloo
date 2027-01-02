@@ -90,7 +90,7 @@
   }
   [data-k="field-box"]:is(:focus-within, [data-popup-open], :focus-visible) {
     --_rim: var(--k-accent-ink);
-    outline: var(--k-focus-width, 2px) solid var(--k-accent-ink);
+    outline: var(--k-focus-width, 2px) solid var(--_rim);
     outline-offset: calc(var(--k-border) * -1);
   }
   [data-k="field-box"][data-look="fill"] {

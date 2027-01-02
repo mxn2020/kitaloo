@@ -1,7 +1,7 @@
 import { type KeyboardEvent, useEffect, useRef, useState } from "react";
 import { bit, Bit, type Pieces } from "../../core/Bit";
 import { useKit } from "../../core/context";
-import { enParts } from "../../words/en/parts";
+import { enDate } from "../../words/en/date";
 import { useWords } from "../../words/useWords";
 import { Button } from "../button/Button";
 import { IconButton } from "../icon-button/IconButton";
@@ -41,7 +41,7 @@ export function Calendar({
   autoFocus,
   pieces,
 }: CalendarProps) {
-  const say = useWords(enParts);
+  const say = useWords(enDate);
   const { language } = useKit();
   const [at, setAt] = useState<Day>(from ?? (min && min > today() ? min : today()));
   const grid = useRef<HTMLTableElement>(null);
@@ -106,9 +106,10 @@ export function Calendar({
                       aria-pressed={isEnd}
                       aria-current={day === today() ? "date" : undefined}
                       data-outside={!day.startsWith(month) || undefined}
-                      disabled={isShut(day)}
+                      aria-disabled={isShut(day) || undefined}
                       onClick={() => {
                         setAt(day);
+                        if (isShut(day)) return;
                         onPick(day);
                       }}
                     >

@@ -24,6 +24,7 @@ export interface PartDetails extends PartInfo {
     alsoTakes?: string;
   }[];
   functions: readonly { name: string; signature: string; what: string }[];
+  shapes?: readonly { name: string; from?: string; text: string }[];
   pieces: readonly string[];
   names: readonly string[];
   variables: readonly { name: string; fallback: string }[];

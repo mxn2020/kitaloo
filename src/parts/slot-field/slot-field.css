@@ -1,0 +1,53 @@
+@layer kitaloo.parts {
+  [data-k="slots"] {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(min(100%, var(--k-slot-least, 5em)), 1fr));
+    gap: var(--k-slots-gap, var(--k-gap-s));
+  }
+  [data-k="slot"] {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    min-width: 0;
+    min-height: max(var(--k-control), var(--k-touch));
+    padding: calc(var(--k-unit) * 1) calc(var(--k-unit) * 1.5);
+    border: var(--k-border) var(--k-border-style) var(--k-edge);
+    border-radius: min(var(--k-slot-corner, var(--k-corner)), 2rem);
+    background: var(--k-slot-ground, var(--k-paper));
+    color: var(--k-ink);
+    font-variant-numeric: var(--k-numbers, tabular-nums);
+    font-weight: var(--k-weight-strong);
+    line-height: 1.25;
+    text-align: center;
+    overflow-wrap: anywhere;
+    cursor: pointer;
+    user-select: none;
+  }
+  [data-k="slot"] > small {
+    color: var(--k-soft);
+    font-size: var(--k-text-tiny);
+    font-weight: var(--k-weight);
+  }
+  [data-k="slot"]:hover {
+    border-color: var(--k-ink);
+  }
+  [data-k="slot"][data-checked] {
+    border-color: var(--k-accent-edge);
+    background: var(--k-slot-on-ground, var(--k-accent));
+    color: var(--k-slot-on-ink, var(--k-on-accent));
+  }
+  [data-k="slot"][data-checked] > small {
+    color: inherit;
+  }
+  [data-k="slot"][data-disabled] {
+    border-color: var(--k-line);
+    background: none;
+    color: var(--k-soft);
+    font-weight: var(--k-weight);
+    cursor: not-allowed;
+  }
+  [data-k="slot"][data-disabled] > span {
+    text-decoration: line-through;
+  }
+}

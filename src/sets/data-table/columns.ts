@@ -11,6 +11,8 @@ export interface Column<Row> {
   show?: (row: Row) => ReactNode;
   /** Numbers stand at the end, so that their digits line up. */
   align?: "start" | "end";
+  /** How numbers and days are written: `{ style: "currency", currency: "EUR" }`, `{ dateStyle: "short", timeStyle: "short" }`. */
+  format?: Intl.NumberFormatOptions | Intl.DateTimeFormatOptions;
   /** Any CSS length. */
   width?: string;
   canSort?: boolean;
@@ -44,15 +46,42 @@ export function sortRows<Row>(
     return way * (Number(one) - Number(two));
   });
 }
-export function writeCell(value: CellValue, language: string): string {
+export function writeCell(
+  value: CellValue,
+  language: string,
+  format?: Column<never>["format"],
+): string {
   if (value === null || value === undefined) return "";
-  if (value instanceof Date) return value.toLocaleDateString(language, { dateStyle: "medium" });
-  return typeof value === "number" ? value.toLocaleString(language) : String(value);
+  if (value instanceof Date)
+    return value.toLocaleString(
+      language,
+      (format as Intl.DateTimeFormatOptions) ?? { dateStyle: "medium" },
+    );
+  return typeof value === "number"
+    ? value.toLocaleString(language, format as Intl.NumberFormatOptions)
+    : String(value);
 }
-/** A CSV file that spreadsheets open without asking. Cells that a spreadsheet would run as a formula are defused. */
-export function toCsv<Row>(rows: readonly Row[], columns: readonly Column<Row>[]): string {
+const two = (n: number) => String(n).padStart(2, "0");
+/** The day where one is, not in Greenwich; with the time, if there is one. */
+const stamp = (at: Date): string => {
+  if (Number.isNaN(at.getTime())) return "";
+  const day = `${at.getFullYear()}-${two(at.getMonth() + 1)}-${two(at.getDate())}`;
+  const time = `${two(at.getHours())}:${two(at.getMinutes())}`;
+  return time === "00:00" ? day : `${day} ${time}`;
+};
+/**
+ * A CSV file that spreadsheets open without asking, as they expect it where `language` is spoken: with a decimal comma
+ * the cells are parted by semicolons. Cells that a spreadsheet would run as a formula are defused.
+ */
+export function toCsv<Row>(
+  rows: readonly Row[],
+  columns: readonly Column<Row>[],
+  language = "en",
+): string {
+  const point = (1.5).toLocaleString(language, { numberingSystem: "latn" })[1] ?? ".";
   const cell = (value: CellValue) => {
-    const raw = value instanceof Date ? value.toISOString().slice(0, 10) : String(value ?? "");
+    if (typeof value === "number") return String(value).replace(".", point);
+    const raw = value instanceof Date ? stamp(value) : String(value ?? "");
     const text = typeof value === "string" && /^[=+\-@\t\r]/.test(raw) ? `'${raw}` : raw;
     return /[",\n\r;]/.test(text) ? `"${text.replaceAll('"', '""')}"` : text;
   };
@@ -60,7 +89,8 @@ export function toCsv<Row>(rows: readonly Row[], columns: readonly Column<Row>[]
     columns.map((one) => cell(one.label)),
     ...rows.map((row) => columns.map((one) => cell(one.get(row)))),
   ];
-  return `\uFEFF${lines.map((line) => line.join(",")).join("\r\n")}\r\n`;
+  const between = point === "," ? ";" : ",";
+  return `\uFEFF${lines.map((line) => line.join(between)).join("\r\n")}\r\n`;
 }
 /** Gives the page's visitor a file. */
 export function download(name: string, text: string, type = "text/csv"): void {

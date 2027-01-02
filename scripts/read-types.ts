@@ -2,7 +2,7 @@
 import { dirname } from "node:path";
 import ts from "typescript";
 import { join } from "node:path";
-import { root, type Unit } from "./source";
+import { units as allUnits, root, type Unit } from "./source";
 
 export interface PropDoc {
   name: string;
@@ -26,6 +26,13 @@ export interface FunctionDoc {
   what: string;
   short: string[];
 }
+/** A type as it is written in the source, with its comments: what the value of a prop has to look like. */
+export interface ShapeDoc {
+  name: string;
+  /** The unit to import it from, when it is another one. */
+  from?: string;
+  text: string;
+}
 const config = ts.parseJsonConfigFileContent(
   ts.readConfigFile(join(root, "tsconfig.json"), ts.sys.readFile).config,
   ts.sys,
@@ -46,7 +53,7 @@ const ours = (symbol: ts.Symbol) =>
   symbol.declarations?.some((one) => !one.getSourceFile().fileName.includes("node_modules")) ??
   false;
 
-function defaultsOf(node: ts.FunctionDeclaration): Map<string, string> {
+function defaultsOf(node: ts.FunctionDeclaration | ts.ArrowFunction): Map<string, string> {
   const out = new Map<string, string>();
   const take = (pattern: ts.BindingName | undefined) => {
     if (!pattern || !ts.isObjectBindingPattern(pattern)) return;
@@ -56,7 +63,7 @@ function defaultsOf(node: ts.FunctionDeclaration): Map<string, string> {
   };
   take(node.parameters[0]?.name);
   // Long components open their props in the first lines of the body.
-  for (const line of node.body?.statements ?? [])
+  for (const line of node.body && ts.isBlock(node.body) ? node.body.statements : [])
     if (ts.isVariableStatement(line))
       for (const one of line.declarationList.declarations)
         if (one.initializer?.getText() === "props") take(one.name);
@@ -73,7 +80,10 @@ function typeOf(symbol: ts.Symbol, at: ts.Node): string {
   const type = checker.getNonNullableType(checker.getTypeOfSymbolAtLocation(symbol, at));
   return clean(checker.typeToString(type, at, FORMAT));
 }
-function propsOf(node: ts.FunctionDeclaration): { props: PropDoc[]; alsoTakes?: string } {
+function propsOf(node: ts.FunctionDeclaration | ts.ArrowFunction): {
+  props: PropDoc[];
+  alsoTakes?: string;
+} {
   const parameter = node.parameters[0];
   if (!parameter) return { props: [] };
   const type = checker.getTypeAtLocation(parameter);
@@ -105,7 +115,18 @@ const elementOf = (name = "") =>
           ? "button"
           : "input";
 
-export function read(unit: Unit): { parts: PartDoc[]; functions: FunctionDoc[]; types: string[] } {
+/** `function Row()` and `const Row = () =>` are both components. */
+const partIn = (node: ts.Node): ts.FunctionDeclaration | ts.ArrowFunction | undefined =>
+  ts.isFunctionDeclaration(node)
+    ? node
+    : ts.isVariableDeclaration(node) && node.initializer && ts.isArrowFunction(node.initializer)
+      ? node.initializer
+      : undefined;
+export function read(unit: Pick<Unit, "files">): {
+  parts: PartDoc[];
+  functions: FunctionDoc[];
+  types: string[];
+} {
   const parts: PartDoc[] = [];
   const functions: FunctionDoc[] = [];
   const types: string[] = [];
@@ -133,11 +154,11 @@ export function read(unit: Unit): { parts: PartDoc[]; functions: FunctionDoc[]; 
             what: textOf(p),
           })),
         });
-      } else if (ts.isFunctionDeclaration(node) && isPart)
+      } else if (isPart && partIn(node))
         parts.push({
           ...shared,
           short: tags.map((tag) => ts.displayPartsToString(tag.text)),
-          ...propsOf(node),
+          ...propsOf(partIn(node) as ts.ArrowFunction),
         });
       else if (ts.isFunctionDeclaration(node) || ts.isVariableDeclaration(node)) {
         const type = checker.getTypeOfSymbolAtLocation(one, node);
@@ -150,4 +171,44 @@ export function read(unit: Unit): { parts: PartDoc[]; functions: FunctionDoc[]; 
     }
   }
   return { parts, functions, types };
+}
+
+/** Every type that the units give away, by name. */
+const given = new Map<string, { unit: string; text: string }>();
+for (const unit of allUnits)
+  for (const file of unit.files) {
+    const source = program.getSourceFile(file);
+    const symbol = source && checker.getSymbolAtLocation(source);
+    if (!symbol) continue;
+    for (const raw of checker.getExportsOfModule(symbol)) {
+      const one = raw.flags & ts.SymbolFlags.Alias ? checker.getAliasedSymbol(raw) : raw;
+      const node = one.declarations?.[0];
+      if (!node || !(ts.isInterfaceDeclaration(node) || ts.isTypeAliasDeclaration(node))) continue;
+      const isOwn = dirname(node.getSourceFile().fileName) === dirname(file);
+      if (given.has(one.name) && !isOwn) continue;
+      given.set(one.name, { unit: unit.name, text: clean(node.getText()) });
+    }
+  }
+/** Props stand in their own list, and these say nothing about what to write. */
+const KNOWN = /Props$|^(Piece|Pieces|FieldPiece|FieldShared|PartLooks|Theme)$/;
+const wordsIn = (text: string) => text.match(/\b[A-Z]\w+\b/g) ?? [];
+/** The shapes that one needs to fill these props and call these functions, and those inside them. */
+export function shapesOf(name: string, { parts, functions, types }: ReturnType<typeof read>) {
+  const out = new Map<string, ShapeDoc>();
+  const left = [
+    ...types,
+    ...parts.flatMap((part) => part.props.flatMap((prop) => wordsIn(prop.type))),
+    ...functions.flatMap((one) => wordsIn(one.signature)),
+  ];
+  for (let one = left.shift(); one !== undefined; one = left.shift()) {
+    const found = given.get(one);
+    if (!found || out.has(one) || KNOWN.test(one)) continue;
+    out.set(one, {
+      name: one,
+      ...(found.unit === name ? {} : { from: found.unit }),
+      text: found.text,
+    });
+    left.push(...wordsIn(found.text));
+  }
+  return [...out.values()];
 }

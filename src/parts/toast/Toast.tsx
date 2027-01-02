@@ -4,7 +4,7 @@ import { bit, type Pieces } from "../../core/Bit";
 import { usePortal } from "../../core/context";
 import { makePlace, useFirst } from "../../core/place";
 import { useTopWindow } from "../../core/windows";
-import { enParts } from "../../words/en/parts";
+import { enBasic } from "../../words/en/basic";
 import { useWords } from "../../words/useWords";
 import { IconButton } from "../icon-button/IconButton";
 import { IconClose, IconDone, IconInfo, IconWarning, IconWrong } from "../icon/icons";
@@ -76,7 +76,7 @@ export function Toaster({ most = 3, pieces }: ToasterProps) {
 }
 const ICONS = { info: IconInfo, good: IconDone, warn: IconWarning, bad: IconWrong } as const;
 function List({ pieces }: Pick<ToasterProps, "pieces">) {
-  const say = useWords(enParts);
+  const say = useWords(enBasic);
   const { toasts } = Base.useToastManager<Data>();
   return (
     <Base.Viewport {...bit("toaster", pieces?.area)} aria-label={say("toast.area")}>

@@ -1,5 +1,5 @@
 import { useValue } from "../../core/useValue";
-import { enParts } from "../../words/en/parts";
+import { enBasic } from "../../words/en/basic";
 import { useWords } from "../../words/useWords";
 import { IconButton } from "../icon-button/IconButton";
 import { IconClose, IconSearch } from "../icon/icons";
@@ -25,7 +25,7 @@ export function SearchField({
   onKeyDown,
   ...rest
 }: SearchFieldProps) {
-  const say = useWords(enParts);
+  const say = useWords(enBasic);
   const [text, setText] = useValue(value, start, onChange);
   const name = label ?? say("search.label");
   return (

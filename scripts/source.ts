@@ -24,6 +24,8 @@ const INSIDE = new Set([
   "Bubble.tsx",
   "useCarry.ts",
   "KeyForm.tsx",
+  "Control.tsx",
+  "Course.tsx",
 ]);
 
 export interface Unit {

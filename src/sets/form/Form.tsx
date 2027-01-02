@@ -2,7 +2,7 @@ import { type ReactNode, useRef } from "react";
 import { Bit, type Pieces } from "../../core/Bit";
 import { Banner } from "../../parts/banner/Banner";
 import { Button } from "../../parts/button/Button";
-import { enSets } from "../../words/en/sets";
+import { enDesk } from "../../words/en/desk";
 import { useWords } from "../../words/useWords";
 import type { FormState } from "./useForm";
 
@@ -38,7 +38,7 @@ export interface FormProps<V extends object> {
  */
 export function Form<V extends object>(props: FormProps<V>) {
   const { form, children, saveLabel, more, isSticky, columns = 1, className, pieces } = props;
-  const say = useWords(enSets);
+  const say = useWords(enDesk);
   const root = useRef<HTMLFormElement>(null);
   const wrong = Object.values(form.faults).filter(Boolean).length;
   const send = async () => {
@@ -91,9 +91,9 @@ export function Form<V extends object>(props: FormProps<V>) {
           {saveLabel ?? say("save")}
         </Button>
         {more}
-        {form.isChanged && !form.isSaving && (
-          <Button kind="quiet" onClick={form.reset}>
-            {say("form.undo")}
+        {(form.isChanged || form.canRestore) && !form.isSaving && (
+          <Button kind="quiet" onClick={form.canRestore ? form.restore : form.reset}>
+            {say(form.canRestore ? "form.redo" : "form.undo")}
           </Button>
         )}
         <span data-k="form-state" role="status" data-wrong={wrong > 0 || undefined}>
