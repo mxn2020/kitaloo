@@ -24,6 +24,7 @@ Mended
 
 - `Kit language="de_AT"` with a low line, or a word that is no language, stopped the whole page. Now it is read as `de-AT`, or as English
 - The hidden file fields of `FileDrop` and `Composer` have a name, so that checkers stop reporting them
+- With larger letters the tools in the bar of `AppFrame` ran off the screen of a phone. Now they go below the name
 - A very long word in the hint of a field or under the title of a page ran out of its box on phones. Now it breaks
 
 What to do
