@@ -87,6 +87,10 @@
   [data-k="table-cell"] {
     overflow-wrap: anywhere;
   }
+  /* An amount stays in one piece as long as there is any room. */
+  [data-k="table-cell"][data-align="end"] {
+    overflow-wrap: break-word;
+  }
   [data-k="table-cell"][data-first] {
     font-weight: var(--k-weight-strong);
   }

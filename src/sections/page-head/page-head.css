@@ -16,8 +16,15 @@
     gap: var(--k-gap) var(--k-gap-l);
   }
   [data-k="page-head-text"] {
-    flex: 1 1 18rem;
+    flex: 1 1 min-content;
     min-width: 0;
+  }
+  /* As wide as the longest word of the title, and 18rem at the least: else the buttons go below it. */
+  [data-k="page-head-text"]::before {
+    content: "";
+    display: block;
+    width: 18rem;
+    max-width: 100%;
   }
   [data-k="page-title"] {
     margin: 0;

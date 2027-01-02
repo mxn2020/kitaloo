@@ -6,12 +6,12 @@ const VOWEL = /^[aeiouyäöüáàâéèêëíìîïóòôúùûýõã]/i;
 
 /**
  * Where a long word may be parted when it has to: before a sound that a vowel follows, as near the middle as there is
- * one, and with four letters at the least on either side. So "Ersatzteillager" becomes "Ersatz-teillager" and never
+ * one, with four letters at the least before it and three behind it. So "Ersatzteillager" becomes "Ersatz-teillager" and never
  * "Ersatzteillage-r". -1: there is no such place.
  */
 export function partOf(word: string): number {
   let best = -1;
-  for (let at = 1; at <= word.length - 4;) {
+  for (let at = 1; at <= word.length - 3;) {
     const sound = SOUND.exec(word.slice(at))?.[0] ?? " ";
     const isPlace =
       at >= 4 && !VOWEL.test(sound) && sound !== " " && VOWEL.test(word.slice(at + sound.length));
@@ -20,7 +20,7 @@ export function partOf(word: string): number {
   }
   return best;
 }
-/** All the pieces a word may fall into, each of four letters or more. */
+/** All the pieces a word may fall into, each of three letters or more. */
 export function piecesOf(word: string): string[] {
   const at = word.length < 8 ? -1 : partOf(word);
   return at < 0 ? [word] : [...piecesOf(word.slice(0, at)), ...piecesOf(word.slice(at))];

@@ -1,4 +1,4 @@
-import { type Lch, toHex, toLch } from "./colour";
+import { isHex, type Lch, toHex, toLch } from "./colour";
 import type { Theme } from "./types";
 
 /** What somebody brings who has no designer at hand. */
@@ -40,9 +40,13 @@ const END: Readonly<Record<Kind, string>> = {
   round: "system-ui, sans-serif",
   mono: "ui-monospace, monospace",
 };
-/** "Lora" becomes a whole stack; what is one already stays as it is. */
-const stackOf = (font: string) =>
-  font.includes(",") ? font : `"${font} Variable", "${font}", ${END[kindOf(font)]}`;
+/** "Lora" becomes a whole stack; what is one already stays as it is. Nothing in a name may end the CSS around it. */
+const stackOf = (given: string): string => {
+  const font = given.replace(/[;{}<>\\]/g, "").trim();
+  if (font.includes(",")) return font;
+  const name = font.replace(/["']/g, "");
+  return `"${name} Variable", "${name}", ${END[kindOf(name)]}`;
+};
 
 /** Ten ways to hold oneself: five kinds of letters, each of them calm and loud. */
 const BODIES: Readonly<Record<Kind, Readonly<Record<Voice, Body>>>> = {
@@ -173,6 +177,8 @@ function frameOf(kind: Kind, voice: Voice, { l }: Lch): NonNullable<Theme["looks
  */
 export function brandTheme(brand: Brand): Theme {
   const { name = "Mine", colour, second, font, headFont, voice = "calm" } = brand;
+  for (const one of [colour, second ?? colour])
+    if (!isHex(one)) throw new Error(`brandTheme: "${one}" is no colour like #0b5468`);
   const kind = kindOf(headFont ?? font ?? "");
   const { ground, ...body } = BODIES[kind][voice];
   const own = toLch(colour);

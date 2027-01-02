@@ -36,6 +36,25 @@ export async function lookForRoom(bench: Bench): Promise<string[]> {
               faults.push(`breaks inside "${word[0]}" of ${head.outerHTML.slice(0, 120)}`);
           }
       }
+      // A label in the bar of a phone may be parted, but one or two letters never stand alone.
+      for (const label of document.querySelectorAll<HTMLElement>('[data-k="place-label"]')) {
+        if (!label.offsetParent) continue;
+        const lines = new Map<number, string>();
+        const walker = document.createTreeWalker(label, NodeFilter.SHOW_TEXT);
+        for (let node = walker.nextNode(); node; node = walker.nextNode())
+          for (let at = 0; at < (node.textContent ?? "").length; at++) {
+            const range = document.createRange();
+            range.setStart(node, at);
+            range.setEnd(node, at + 1);
+            const top = Math.round(range.getClientRects()[0]?.top ?? 0);
+            lines.set(top, (lines.get(top) ?? "") + (node.textContent?.[at] ?? ""));
+          }
+        const all = [...lines.values()].map((line) => line.trim());
+        if (all.length > 1 && all.some((line) => line.length < 3))
+          faults.push(`letters stand alone: ${all.join(" / ")}`);
+        if (label.scrollWidth > label.clientWidth + 1)
+          faults.push(`a label is cut off: ${all.join(" / ")}`);
+      }
       return [...new Set(faults)];
     });
     out.push(...found.map((fault) => `${part}: ${fault} [${look}]`));

@@ -92,7 +92,7 @@ export default function App() {
               </Button>
             }
           />
-          <ItemList label="Boats" kind="tiles">
+          <ItemList label="Boats">
             <Item title="Marie" note="Berth 2" badge={<Badge kind="good">In</Badge>} />
             <Item title="Seeadler" note="Berth 7" badge={<Badge kind="good">In</Badge>} />
             <Item title="Oleander" note="Back on Friday" badge={<Badge kind="warn">Out</Badge>} />
@@ -205,10 +205,10 @@ The folder [example](example) is a complete small app made only from the kit: st
 
 | units | script | style |
 | ----- | ------ | ----- |
-| 1     | 6.0    | 2.6   |
-| 5     | 45.3   | 4.9   |
-| 20    | 89.1   | 10.0  |
-| 87    | 158.5  | 20.4  |
+| 1     | 6.7    | 2.8   |
+| 5     | 46.0   | 5.2   |
+| 20    | 90.2   | 10.3  |
+| 87    | 159.5  | 20.8  |
 
 <!-- /weights -->
 

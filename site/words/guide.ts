@@ -19,14 +19,14 @@ export const GUIDE: Readonly<
         text: "A new app with Vite, then one file with the built package. Nothing is built on your side, and your lock file keeps its checksum. The last line is the typeface of this example; take any you like.",
       },
       {
-        id: "start",
-        title: "Put it in",
-        text: "Two files of the new app get these contents. One Kit goes around everything; each part brings its own CSS along, and nothing else is loaded. index.css of the template is left out on purpose: its rules would be stronger than the kit.",
-      },
-      {
         id: "brand",
         title: "Your look from what you have",
         text: "The colour of your brand, the name of your typeface, and calm or loud. Everything else is worked out from these three, for light and for dark. What comes back is a plain theme that you can change further.",
+      },
+      {
+        id: "start",
+        title: "Put it in",
+        text: "Two files of the new app get these contents. One Kit goes around everything; each part brings its own CSS along, and nothing else is loaded. index.css of the template is left out on purpose: its rules would be stronger than the kit.",
       },
       {
         id: "theme",
@@ -95,14 +95,14 @@ export const GUIDE: Readonly<
         text: "Eine neue App mit Vite, dann eine Datei mit dem fertigen Paket. Bei Ihnen wird nichts gebaut, und Ihre Lock-Datei behält die Prüfsumme. Die letzte Zeile ist die Schrift dieses Beispiels; nehmen Sie eine, die Ihnen gefällt.",
       },
       {
-        id: "start",
-        title: "Einbauen",
-        text: "Zwei Dateien der neuen App bekommen diesen Inhalt. Um alles kommt ein Kit; jedes Bauteil bringt sein CSS mit, und sonst wird nichts geladen. index.css der Vorlage fehlt mit Absicht: Ihre Regeln wären stärker als der Baukasten.",
-      },
-      {
         id: "brand",
         title: "Ihr Aussehen aus dem, was Sie haben",
         text: "Die Farbe Ihrer Marke, der Name Ihrer Schrift und ruhig (calm) oder laut (loud). Aus diesen dreien wird alles andere berechnet, hell und dunkel. Heraus kommt eine gewöhnliche Gestaltungsdatei, die Sie weiter ändern können.",
+      },
+      {
+        id: "start",
+        title: "Einbauen",
+        text: "Zwei Dateien der neuen App bekommen diesen Inhalt. Um alles kommt ein Kit; jedes Bauteil bringt sein CSS mit, und sonst wird nichts geladen. index.css der Vorlage fehlt mit Absicht: Ihre Regeln wären stärker als der Baukasten.",
       },
       {
         id: "theme",
@@ -171,14 +171,14 @@ export const GUIDE: Readonly<
         text: "Een nieuwe app met Vite, dan één bestand met het gebouwde pakket. Bij jou hoeft niets gebouwd te worden, en je lockbestand bewaart de controlesom. De laatste regel is het lettertype van dit voorbeeld; neem er een dat je mooi vindt.",
       },
       {
-        id: "start",
-        title: "Inbouwen",
-        text: "Twee bestanden van de nieuwe app krijgen deze inhoud. Om alles komt één Kit; elk onderdeel brengt zijn eigen CSS mee en verder wordt er niets geladen. index.css van het sjabloon ontbreekt met opzet: die regels zouden sterker zijn dan de bouwdoos.",
-      },
-      {
         id: "brand",
         title: "Je uiterlijk uit wat je al hebt",
         text: "De kleur van je merk, de naam van je lettertype, en rustig (calm) of luid (loud). Uit deze drie wordt al het andere berekend, voor licht en donker. Wat je terugkrijgt is een gewoon thema dat je verder kunt veranderen.",
+      },
+      {
+        id: "start",
+        title: "Inbouwen",
+        text: "Twee bestanden van de nieuwe app krijgen deze inhoud. Om alles komt één Kit; elk onderdeel brengt zijn eigen CSS mee en verder wordt er niets geladen. index.css van het sjabloon ontbreekt met opzet: die regels zouden sterker zijn dan de bouwdoos.",
       },
       {
         id: "theme",

@@ -5,7 +5,7 @@ type Loose = Record<string, unknown>;
 const isObject = (value: unknown): value is Loose =>
   typeof value === "object" && value !== null && !Array.isArray(value);
 /** Letters, numbers and the signs CSS values need; nothing that could load a file or end the declaration. */
-const isSafe = (value: unknown, most = 200): value is string =>
+const isSafe = (value: unknown, most = 400): value is string =>
   typeof value === "string" &&
   value.length <= most &&
   /^[\w\s"'.,()#%+*/-]*$/.test(value) &&

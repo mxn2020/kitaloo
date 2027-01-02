@@ -160,7 +160,7 @@
     border-color: var(--_rim);
   }
   [data-k="button"][data-on][data-only-icon] svg {
-    fill: color-mix(in srgb, currentColor 45%, transparent);
+    fill: var(--k-accent);
   }
   [data-k="button"]:is(:disabled, [aria-disabled="true"]) {
     opacity: 0.55;

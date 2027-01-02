@@ -158,7 +158,7 @@
     min-width: 0;
     min-height: 3.25rem;
     padding: 4px 2px;
-    font-size: min(clamp(0.66rem, 3cqi, 0.78rem), 4.2cqi);
+    font-size: min(clamp(0.66rem, 3cqi, 0.78rem), 3.8cqi);
     line-height: 1.15;
     text-align: center;
   }

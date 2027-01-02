@@ -2,7 +2,7 @@ import type { ReactNode } from "react";
 import { CopyButton } from "kitaloo/copy-button";
 
 const KINDS =
-  /(\/\/[^\n]*|\/\*[\s\S]*?\*\/|\{\/\*[\s\S]*?\*\/\})|("(?:[^"\\\n]|\\.)*"|`(?:[^`\\]|\\.)*`)|\b(import|from|export|default|function|const|return|type|interface|async|await|new|throw|if)\b|(<\/?[A-Z]\w*)/g;
+  /((?<!:)\/\/[^\n]*|\/\*[\s\S]*?\*\/|\{\/\*[\s\S]*?\*\/\})|("(?:[^"\\\n]|\\.)*"|`(?:[^`\\]|\\.)*`)|\b(import|from|export|default|function|const|return|type|interface|async|await|new|throw|if)\b|(<\/?[A-Z]\w*)/g;
 /** Comments, texts, words of the language and parts of the kit are set apart; weight and colour, no more. */
 function marked(code: string): ReactNode[] {
   const out: ReactNode[] = [];
