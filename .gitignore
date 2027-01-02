@@ -12,3 +12,4 @@ public/llms-full.txt
 site/made
 public/sitemap.xml
 public/robots.txt
+.env.local

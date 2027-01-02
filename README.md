@@ -74,7 +74,7 @@ npm run pack:lib    # the same as one file, dist/kitaloo-<version>.tgz, for a re
 
 Rules: no `any`, at most 299 lines in a file, an effect returns a function or nothing, logical properties in CSS, sizes by container and not by screen.
 
-The same checks run on GitHub for every pull request. Who is behind the website stands in `site/company.ts`; what is empty there is shown as missing on `/legal`.
+The same checks run on GitHub for every pull request. Who is behind the website stands in `.env.local` on the computer that publishes (see `site/company.ts`); what is empty there is shown as missing on `/legal`.
 
 ## Licence
 
