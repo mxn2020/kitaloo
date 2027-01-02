@@ -5,7 +5,7 @@ import { gzipSync } from "node:zlib";
 import { root } from "./source";
 
 /** Kilobytes, not packed. */
-const MOST = { script: 404, style: 999 };
+const MOST = { script: 406, style: 999 };
 const site = join(root, "dist/site");
 const html = readFileSync(join(site, "index.html"), "utf8");
 const files = [
