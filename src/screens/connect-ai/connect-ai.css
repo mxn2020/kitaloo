@@ -1,0 +1,77 @@
+@layer kitaloo.sets {
+  [data-k="connect-ai"] {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: var(--k-gap-l);
+    width: 100%;
+    max-width: var(--k-connect-ai-width, 46rem);
+    min-width: 0;
+  }
+  [data-k="ai-way"] {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: var(--k-gap-l);
+    min-width: 0;
+  }
+  [data-k="ai-way"] p {
+    margin: 0;
+    text-wrap: pretty;
+  }
+  [data-k="ai-form"] {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    justify-items: start;
+    gap: var(--k-gap);
+    max-width: 30rem;
+  }
+  [data-k="ai-form"] > [data-k="field"] {
+    width: 100%;
+  }
+  [data-k="ai-keys"] {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+  [data-k="ai-keys"] > li {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0 var(--k-gap);
+    min-height: max(var(--k-control), var(--k-touch));
+    border-block-end: max(1px, var(--k-border)) var(--k-border-style) var(--k-line);
+  }
+  [data-k="ai-keys"] > li > strong {
+    font-weight: var(--k-weight-strong);
+  }
+  [data-k="ai-keys"] > li > span {
+    flex: 1;
+    min-width: 8rem;
+    color: var(--k-soft);
+  }
+  [data-k="ai-clients"] > h2 {
+    margin: 0 0 var(--k-gap-s);
+    font-family: var(--k-font-head);
+    font-size: var(--k-h3);
+    font-weight: var(--k-head-weight);
+    font-stretch: var(--k-head-width);
+    letter-spacing: var(--k-head-track);
+    line-height: 1.2;
+  }
+  [data-k="ai-code"] {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    justify-items: start;
+    gap: var(--k-gap-s);
+    margin-block-start: var(--k-gap-s);
+  }
+  [data-k="ai-code"] > pre {
+    width: 100%;
+    margin: 0;
+    padding: var(--k-gap);
+    overflow-x: auto;
+    border-radius: min(var(--k-corner), 16px);
+    background: var(--k-fill);
+    color: var(--k-ink);
+    font: 0.86em/1.55 var(--k-font-mono);
+  }
+}

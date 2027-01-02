@@ -4,6 +4,7 @@ import { makeVars } from "../theme/make";
 import type { Mode, PartLooks, Theme } from "../theme/types";
 import { join } from "./Bit";
 import { KitContext, useKit } from "./context";
+import { readLanguage } from "./say";
 
 export interface KitProps {
   /** The look. Left out, the values of the page (a theme as CSS file) or the built-in ones count. */
@@ -33,7 +34,7 @@ export function Kit({
   theme,
   mode,
   words,
-  language,
+  language: given,
   direction,
   looks,
   className,
@@ -41,6 +42,8 @@ export function Kit({
   children,
 }: KitProps) {
   const around = useKit();
+  // "de_AT" from a server setting would stop every number and date with a fault.
+  const language = given === undefined ? undefined : readLanguage(given);
   const [portal, setPortal] = useState<HTMLElement | null>(null);
   const vars = useMemo(() => (theme ? makeVars(theme) : undefined), [theme]);
   const value = useMemo(

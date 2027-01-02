@@ -1,0 +1,92 @@
+@layer kitaloo.parts {
+  [data-k="before-after"] {
+    position: relative;
+    display: grid;
+    width: 100%;
+    min-width: 0;
+    overflow: hidden;
+    border-radius: min(var(--k-before-after-corner, var(--k-corner-box)), 24px);
+    background: var(--k-paper);
+    isolation: isolate;
+  }
+  [data-k="before-after-side"] {
+    grid-area: 1 / 1;
+    min-width: 0;
+  }
+  [data-k="before-after-side"] > :is(img, video, svg) {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+  [data-k="before-after-side"][data-old] {
+    z-index: 1;
+    background: var(--k-paper);
+    clip-path: inset(0 calc(100% - var(--_at)) 0 0);
+  }
+  [data-k="before-after-side"][data-old]:dir(rtl) {
+    clip-path: inset(0 0 0 calc(100% - var(--_at)));
+  }
+  [data-k="before-after-label"] {
+    position: absolute;
+    z-index: 3;
+    inset-block-end: var(--k-gap-s);
+    inset-inline-start: var(--k-gap-s);
+    max-width: 45%;
+    padding: 0.2em 0.7em;
+    overflow: hidden;
+    border-radius: min(var(--k-corner-small), 1em);
+    background: var(--k-ink);
+    color: var(--k-paper);
+    font-size: var(--k-text-small);
+    text-overflow: ellipsis;
+    white-space: nowrap;
+    pointer-events: none;
+    transition: opacity var(--k-fast) var(--k-curve);
+  }
+  [data-k="before-after-label"][data-end] {
+    inset-inline: auto var(--k-gap-s);
+  }
+  [data-k="before-after-label"][data-faint] {
+    opacity: 0;
+  }
+  /* The whole picture is the handle; sideways pulls, up and down still scrolls the page. */
+  [data-k="before-after-range"] {
+    position: absolute;
+    z-index: 4;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    margin: 0;
+    opacity: 0;
+    cursor: ew-resize;
+    touch-action: pan-y;
+  }
+  [data-k="before-after-line"] {
+    position: absolute;
+    z-index: 2;
+    inset-block: 0;
+    inset-inline-start: calc(var(--_at) - 1.5px);
+    width: 3px;
+    background: var(--k-before-after-line, var(--k-accent));
+    box-shadow: 0 0 0 1px var(--k-paper);
+    pointer-events: none;
+  }
+  [data-k="before-after-line"]::after {
+    content: "";
+    position: absolute;
+    inset-block-start: calc(50% - 1.25rem);
+    inset-inline-start: calc(1.5px - 1.25rem);
+    width: 2.5rem;
+    height: 2.5rem;
+    border: 3px solid var(--k-paper);
+    border-radius: min(var(--k-corner), 50%);
+    background:
+      linear-gradient(var(--k-on-accent) 0 0) 38% 50% / 2px 40% no-repeat,
+      linear-gradient(var(--k-on-accent) 0 0) 62% 50% / 2px 40% no-repeat,
+      var(--k-accent);
+  }
+  [data-k="before-after-range"]:focus-visible + [data-k="before-after-line"]::after {
+    outline: 3px solid var(--k-ink);
+  }
+}

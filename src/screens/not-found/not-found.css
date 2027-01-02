@@ -1,0 +1,32 @@
+@layer kitaloo.sets {
+  [data-k="not-found"] {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: var(--k-not-found-gap, var(--k-gap-xl));
+    width: 100%;
+    min-width: 0;
+  }
+  [data-k="not-found"] > [data-k="field"] {
+    max-width: 28rem;
+  }
+  [data-k="not-found-near"] > p {
+    margin: 0 0 var(--k-gap-s);
+    color: var(--k-soft);
+  }
+  [data-k="not-found-near"] > ul {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0 var(--k-gap-l);
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+  [data-k="not-found-near"] [data-k="link"] {
+    display: inline-flex;
+    align-items: center;
+    min-height: max(2rem, var(--k-touch));
+    font-size: var(--k-text-big);
+    font-weight: var(--k-weight-strong);
+    overflow-wrap: anywhere;
+  }
+}

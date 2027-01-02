@@ -142,8 +142,10 @@ Rules that hold for everything:
 - Values are plain: \`value\`, \`onChange(value)\`, never an event. \`start\` instead of \`value\` lets the part hold its value itself.
 - Booleans begin with is, has or can: \`isBusy\`, \`isDisabled\`, \`canChange\`.
 - Look: 1. \`<Kit theme={theme}>\`, 2. CSS variables of one part (\`--k-button-corner\`), 3. \`pieces={{ label: "my-class" }}\` or \`{ label: { render: <Mine /> } }\`, 4. \`kitaloo/bare/…\`. CSS of the kit lies in @layer kitaloo, so any rule of yours outside a layer wins.
-- Words: \`<Kit words={de} language="de">\` with \`import { de } from "kitaloo/words/de"\`; also nl; English is built in.
+- Words: \`<Kit words={de} language="de">\` with \`import { de } from "kitaloo/words/de"\`; also nl, fr, es, it, pt and ar (with direction="rtl"); English is built in.
 - \`toast()\` needs one \`<Toaster />\` in the app; \`await confirm({ title, lead, doLabel, isDanger })\` and \`await ask({ title, label, doLabel })\` from "kitaloo/question" need one \`<Questions />\`. Never use the browser's confirm, prompt or alert. Put a \`<PageCatcher>\` around every page.
+- To own the source of a part: \`npx kitaloo add button\` copies it into src/kit, once the package is installed.
+- MCP server with search, details and themes: https://kitaloo.avs-media.com/mcp (HTTP, no account)
 - One JSON for each unit with props, pieces, variables and a full example: /parts/<name>.json. All of them: /parts.json
 `;
 write(

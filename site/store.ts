@@ -1,5 +1,12 @@
 import { useSyncExternalStore } from "react";
 import { flushSync } from "react-dom";
+// From its own file: the settings themselves bring a slider along, and the first page need not wait for it.
+import {
+  applyDisplay,
+  type Display,
+  isDisplay,
+  USUAL,
+} from "../src/sets/display-settings/useDisplay";
 import { type LookName, looks } from "kitaloo/looks";
 import { type Mode, readTheme, type Theme } from "kitaloo/theme";
 import { loadFonts } from "./fonts";
@@ -11,6 +18,9 @@ interface State {
   /** The look it began with; the editor goes back to it. */
   base: LookName;
   mode: Mode;
+  /** Larger letters, 1 is normal. */
+  letters: number;
+  isStill: boolean;
   language: Language;
   isEditing: boolean;
 }
@@ -21,6 +31,9 @@ const isLanguage = (value: unknown): value is Language =>
 const isMode = (value: unknown): value is Mode =>
   ["light", "dark", "system"].includes(value as string);
 
+/** "/parts/" is the same page as "/parts". */
+const pathNow = () => location.pathname.replace(/(.)\/+$/, "$1");
+
 function read(): State {
   let saved: Record<string, unknown> = {};
   try {
@@ -30,11 +43,13 @@ function read(): State {
   }
   const first = navigator.languages.map((one) => one.slice(0, 2)).find(isLanguage) ?? "en";
   const base = isLook(saved.base) ? saved.base : "sprue";
+  const mode = isMode(saved.mode) ? saved.mode : USUAL.mode;
+  const display = { mode, letters: saved.letters, isStill: saved.isStill };
   return {
-    path: location.pathname,
+    ...(isDisplay(display) ? display : { ...USUAL, mode }),
+    path: pathNow(),
     base,
     theme: readTheme(saved.theme) ?? looks[base],
-    mode: isMode(saved.mode) ? saved.mode : "system",
     language: isLanguage(saved.language) ? saved.language : first,
     isEditing: false,
   };
@@ -43,10 +58,13 @@ let state = read();
 const listeners = new Set<() => void>();
 function set(more: Partial<State>): void {
   state = { ...state, ...more };
-  const { base, theme, mode, language } = state;
+  const { base, theme, mode, letters, isStill, language } = state;
   try {
     const own = theme === looks[base] ? undefined : theme;
-    localStorage.setItem(KEY, JSON.stringify({ base, mode, language, theme: own }));
+    localStorage.setItem(
+      KEY,
+      JSON.stringify({ base, mode, letters, isStill, language, theme: own }),
+    );
   } catch {
     // It works for this visit only.
   }
@@ -75,19 +93,34 @@ export function setLook(base: LookName): void {
   loadFonts(looks[base]);
   softly(() => set({ base, theme: looks[base] }));
 }
-export const setMode = (mode: Mode) => set({ mode });
+export function setDisplay(display: Display): void {
+  set(display);
+  applyDisplay(display);
+}
 export const setLanguage = (language: Language) => set({ language });
+export const languageNow = () => state.language;
 export const setEditing = (isEditing: boolean) => set({ isEditing });
 
+/** Brings a place on the page into sight; a page that is still being fetched gets some time. */
+function show(id: string, tries = 20): void {
+  const place = id ? document.getElementById(id) : null;
+  if (place) return place.scrollIntoView();
+  if (id && tries > 0) setTimeout(() => show(id, tries - 1), 50);
+}
 export function go(to: string): void {
   const url = new URL(to, location.origin);
   if (url.origin !== location.origin) return location.assign(to);
-  if (url.pathname !== location.pathname) {
-    history.pushState(null, "", url.pathname + url.hash);
-    set({ path: url.pathname });
-    window.scrollTo(0, 0);
+  const id = decodeURIComponent(url.hash.slice(1));
+  // On the same page the browser does it, and everybody who listens for the address hears of it.
+  if (url.pathname === location.pathname) {
+    if (url.hash) location.hash = url.hash;
+    else window.scrollTo(0, 0);
+    return;
   }
-  if (url.hash) document.querySelector(url.hash)?.scrollIntoView();
+  history.pushState(null, "", url.pathname + url.hash);
+  set({ path: pathNow() });
+  window.scrollTo(0, 0);
+  show(id);
 }
 
 const encode = (text: string) =>
@@ -119,6 +152,7 @@ function takeFromAddress(): void {
 export function startSite(): void {
   takeFromAddress();
   loadFonts(state.theme);
-  window.addEventListener("popstate", () => set({ path: location.pathname }));
+  applyDisplay(state);
+  window.addEventListener("popstate", () => set({ path: pathNow() }));
   window.addEventListener("hashchange", takeFromAddress);
 }

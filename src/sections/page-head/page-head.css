@@ -37,6 +37,7 @@
     color: var(--k-page-lead-ink, var(--k-soft));
     font-size: var(--k-text-big);
     line-height: 1.4;
+    overflow-wrap: anywhere;
     text-wrap: pretty;
   }
   [data-k="page-actions"] {

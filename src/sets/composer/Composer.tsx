@@ -202,6 +202,7 @@ export function Composer(props: ComposerProps) {
             <input
               ref={picker}
               type="file"
+              aria-label={say("composer.files")}
               multiple
               hidden
               onChange={(event) => {

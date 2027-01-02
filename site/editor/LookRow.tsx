@@ -11,7 +11,12 @@ interface LookRowProps {
 /** The eight looks to choose from, each name written in its own look. */
 export function LookRow({ label, value, onChange }: LookRowProps) {
   useEffect(() => {
-    Object.values(looks).forEach(loadFonts);
+    // Eight fonts for eight words: after everything else, and not where somebody counts every byte.
+    const { connection } = navigator as Navigator & { connection?: { saveData?: boolean } };
+    if (connection?.saveData) return;
+    const load = () => Object.values(looks).forEach(loadFonts);
+    const timer = setTimeout(load, document.readyState === "complete" ? 0 : 1200);
+    return () => clearTimeout(timer);
   }, []);
   return (
     <div className="look-row" role="group" aria-label={label}>

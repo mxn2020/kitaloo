@@ -1,0 +1,34 @@
+# The same checks as on your own computer: npm run check, build and the package. Nothing is published from here.
+name: Check
+on:
+  push:
+    branches: [main]
+  pull_request:
+permissions:
+  contents: read
+concurrency:
+  group: check-${{ github.ref }}
+  cancel-in-progress: true
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - name: Rules, sizes, contrast, names
+        run: npm run check
+      - name: Website
+        run: npm run build
+      - name: Package
+        run: npm run pack:lib
+      - name: Everything is written as prettier writes it
+        run: npx prettier --check .
+      - name: Files made by scripts are up to date
+        run: git diff --exit-code

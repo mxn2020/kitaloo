@@ -106,6 +106,7 @@ export function FileDrop(props: FileDropProps) {
         <input
           ref={input}
           type="file"
+          aria-label={say(most === 1 ? "file.single" : "file.drop")}
           hidden
           accept={accept}
           multiple={most > 1}

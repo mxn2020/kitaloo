@@ -60,6 +60,14 @@
     gap: var(--k-gap-s);
     margin-inline-start: auto;
   }
+  /* Larger letters need more room than a phone has: then the tools go below the name. */
+  @container k-frame (max-width: 40rem) {
+    [data-k="frame-bar"],
+    [data-k="frame-tools"] {
+      flex-wrap: wrap;
+      row-gap: 0;
+    }
+  }
   [data-k="frame-page"] {
     display: flex;
     flex: 1;

@@ -1,0 +1,112 @@
+@layer kitaloo.parts {
+  [data-k="timeline"] {
+    --_mark: var(--k-timeline-mark, 0.8rem);
+    --_side: max(2rem, var(--_mark));
+    display: grid;
+    justify-items: start;
+    gap: var(--k-gap-l);
+    width: 100%;
+    min-width: 0;
+  }
+  [data-k="timeline-none"] {
+    margin: 0;
+    color: var(--k-soft);
+  }
+  [data-k="timeline-day"] {
+    width: 100%;
+    min-width: 0;
+  }
+  [data-k="timeline-day"] > :is(h2, h3, h4) {
+    margin: 0 0 var(--k-gap-s);
+    color: var(--k-soft);
+    font: inherit;
+    font-size: var(--k-text-small);
+    font-weight: var(--k-weight-strong);
+  }
+  [data-k="timeline-day"] > ol {
+    display: grid;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+  [data-k="timeline-item"] {
+    position: relative;
+    display: grid;
+    grid-template-columns: var(--_side) minmax(0, 1fr);
+    gap: var(--k-gap-s);
+    padding-block-end: var(--k-timeline-gap, var(--k-gap-l));
+  }
+  [data-k="timeline-item"]:last-child {
+    padding-block-end: 0;
+  }
+  /* The line runs from mark to mark and ends with the last one. */
+  [data-k="timeline-item"]:not(:last-child)::before {
+    content: "";
+    position: absolute;
+    inset-block: 1.5em 0;
+    inset-inline-start: calc(var(--_side) / 2 - max(1px, var(--k-border)) / 2);
+    border-inline-start: max(1px, var(--k-border)) var(--k-border-style)
+      var(--k-timeline-line, var(--k-line));
+  }
+  [data-k="timeline-mark"] {
+    z-index: 1;
+    display: grid;
+    place-items: center;
+    place-self: start center;
+    width: var(--_mark);
+    height: var(--_mark);
+    margin-block-start: calc((1lh - var(--_mark)) / 2);
+    border-radius: min(var(--k-corner-small), 50%);
+    background: var(--_colour, var(--k-edge));
+  }
+  [data-k="timeline-mark"][data-icon] {
+    width: 2rem;
+    height: 2rem;
+    margin-block-start: calc((1lh - 2rem) / 2);
+    border-radius: min(var(--k-corner), 50%);
+    background: var(--_tint, var(--k-fill));
+    color: var(--_colour, var(--k-ink));
+  }
+  [data-k="timeline-mark"][data-kind="accent"] {
+    --_colour: var(--k-accent-ink);
+    --_tint: var(--k-tint);
+  }
+  [data-k="timeline-mark"][data-kind="good"] {
+    --_colour: var(--k-good-ink);
+    --_tint: var(--k-good-tint);
+  }
+  [data-k="timeline-mark"][data-kind="warn"] {
+    --_colour: var(--k-warn-ink);
+    --_tint: var(--k-warn-tint);
+  }
+  [data-k="timeline-mark"][data-kind="bad"] {
+    --_colour: var(--k-bad-ink);
+    --_tint: var(--k-bad-tint);
+  }
+  [data-k="timeline-body"] {
+    min-width: 0;
+  }
+  [data-k="timeline-row"] {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 0 var(--k-gap);
+  }
+  [data-k="timeline-row"] > time {
+    color: var(--k-soft);
+    font-size: var(--k-text-small);
+    font-variant-numeric: var(--k-numbers, tabular-nums);
+  }
+  [data-k="timeline-title"] {
+    min-width: 0;
+    font-weight: var(--k-weight-strong);
+    overflow-wrap: anywhere;
+  }
+  [data-k="timeline-text"] {
+    max-width: 42rem;
+    color: var(--k-soft);
+    overflow-wrap: anywhere;
+    text-wrap: pretty;
+  }
+}

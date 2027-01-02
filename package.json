@@ -1,6 +1,6 @@
 {
   "name": "kitaloo",
-  "version": "0.2.0",
+  "version": "0.3.0",
   "private": true,
   "description": "React parts, sets and screens with one theme engine: one kit, any look.",
   "license": "MIT",
@@ -20,12 +20,13 @@
   },
   "scripts": {
     "dev": "npm run make && vite --port 5350 --strictPort",
-    "make": "tsx scripts/make-entries.ts && tsx scripts/make-base.ts && tsx scripts/make-docs.ts",
+    "make": "tsx scripts/make-entries.ts && tsx scripts/make-base.ts && tsx scripts/make-docs.ts && tsx scripts/make-site.ts",
     "build": "npm run make && tsc --noEmit && vite build",
     "build:lib": "npm run make && tsx scripts/build-lib.ts",
     "pack:lib": "npm run build:lib && npm pack ./dist/lib --pack-destination dist",
     "typecheck": "tsc --noEmit",
-    "check": "npm run make && tsx scripts/check-rules.ts && tsx scripts/check-css.ts && tsx scripts/check-contrast.ts && tsx scripts/check-sizes.ts",
+    "check": "npm run make && tsx scripts/check-rules.ts && tsx scripts/check-css.ts && tsx scripts/check-contrast.ts && tsx scripts/check-sizes.ts && tsx scripts/check-kept.ts",
+    "keep": "npm run make && tsx scripts/check-kept.ts --keep && prettier --write scripts/kept.json",
     "format": "prettier --write .",
     "preview": "wrangler dev --port 5351"
   },

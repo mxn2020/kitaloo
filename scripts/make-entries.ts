@@ -28,6 +28,6 @@ write(
   `export * from "../theme/types";\nexport * from "../theme/make";\nexport * from "../theme/colour";\nexport * from "../theme/colours";\nexport * from "../theme/read";\n`,
 );
 write("entry/looks.ts", `export * from "../theme/looks/index";\n`);
-for (const one of ["en", "de", "nl"])
+for (const one of ["en", "de", "nl", "fr", "es", "it", "pt", "ar"])
   write(`entry/words/${one}.ts`, `export * from "../../words/${one}";\n`);
 console.log(`entries: ${units.length} units`);

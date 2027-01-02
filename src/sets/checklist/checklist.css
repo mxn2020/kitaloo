@@ -1,0 +1,104 @@
+@layer kitaloo.sets {
+  [data-k="checklist"] {
+    container-type: inline-size;
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: var(--k-gap);
+    width: 100%;
+    min-width: 0;
+    padding: var(--k-checklist-pad, var(--k-gap-l));
+    border: var(--k-border) var(--k-border-style) var(--k-checklist-rim, var(--k-line));
+    border-radius: var(--k-checklist-corner, var(--k-corner-box));
+    background: var(--k-checklist-ground, var(--k-paper));
+  }
+  [data-k="checklist-head"] {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--k-gap);
+  }
+  [data-k="checklist-head"] > :is(h2, h3) {
+    min-width: 0;
+    margin: 0;
+    font-family: var(--k-font-head);
+    font-size: var(--k-h3);
+    font-weight: var(--k-head-weight);
+    font-stretch: var(--k-head-width);
+    letter-spacing: var(--k-head-track);
+    line-height: 1.2;
+    overflow-wrap: anywhere;
+    hyphens: auto;
+  }
+  /* The title says it already; for screen readers the bar keeps its name. */
+  [data-k="checklist"] > [data-k="progress"] > [data-k="progress-label"] {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+  }
+  [data-k="checklist-ready"] {
+    margin: 0;
+  }
+  [data-k="checklist-steps"] {
+    display: grid;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+  [data-k="checklist-step"] {
+    display: grid;
+    grid-template-columns: 1.75rem minmax(0, 1fr);
+    align-items: start;
+    gap: var(--k-gap-s);
+    padding-block: var(--k-gap);
+    border-block-start: max(1px, var(--k-border)) var(--k-border-style) var(--k-line);
+  }
+  [data-k="checklist-step"] > [data-k="button"] {
+    grid-column: 2;
+    justify-self: start;
+  }
+  [data-k="checklist-mark"] {
+    display: grid;
+    place-items: center;
+    width: 1.5rem;
+    height: 1.5rem;
+    border: max(1.5px, var(--k-border)) solid var(--k-edge);
+    border-radius: min(var(--k-corner-small), 50%);
+    color: var(--k-on-good);
+  }
+  [data-k="checklist-step"][data-next] > [data-k="checklist-mark"] {
+    border-color: var(--k-accent-ink);
+    box-shadow: 0 0 0 3px var(--k-tint);
+  }
+  [data-k="checklist-step"][data-done] > [data-k="checklist-mark"] {
+    border-color: var(--k-good);
+    background: var(--k-good);
+  }
+  [data-k="checklist-body"] {
+    min-width: 0;
+    overflow-wrap: anywhere;
+  }
+  [data-k="checklist-body"] > strong {
+    font-weight: var(--k-weight-strong);
+  }
+  [data-k="checklist-step"][data-done] strong {
+    color: var(--k-soft);
+    font-weight: var(--k-weight);
+  }
+  [data-k="checklist-body"] > p {
+    max-width: 36rem;
+    margin: 0.2em 0 0;
+    color: var(--k-soft);
+    text-wrap: pretty;
+  }
+  @container (min-width: 34rem) {
+    [data-k="checklist-step"] {
+      grid-template-columns: 1.75rem minmax(0, 1fr) auto;
+      align-items: center;
+    }
+    [data-k="checklist-step"] > [data-k="button"] {
+      grid-column: 3;
+    }
+  }
+}

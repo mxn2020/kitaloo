@@ -12,7 +12,7 @@ export default function Guide() {
       <PageHead title={title} lead={lead} />
       <ol className="ways">
         {steps.map((one) => (
-          <li key={one.id}>
+          <li key={one.id} id={one.id}>
             <div>
               <h2>{one.title}</h2>
               <p>{one.text}</p>
