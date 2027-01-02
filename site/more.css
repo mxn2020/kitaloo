@@ -39,3 +39,13 @@
 .ways > li[id] {
   scroll-margin-block-start: 2rem;
 }
+
+/* Letters of twice the size on a phone: long words break before they leave the screen. */
+.caption {
+  grid-template-columns: minmax(0, 1fr);
+}
+.caption > *,
+.tile-link {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
