@@ -2,6 +2,39 @@
 
 Until 1.0 a minor version may rename things; each such change is listed here with what to do.
 
+## 0.5.0 (2027-01-02)
+
+Beauty by rules, a look from a colour and a typeface, and a first page that stands after five minutes.
+
+New
+
+- `brandTheme({ colour, font, voice })` from `kitaloo/theme`: a whole theme from the colour of a brand, the name of its typeface and "calm" or "loud". The kind of letters (plain, with serifs, slab, round, typewriter) decides how buttons, fields, lists and the frame are drawn. What comes back is a plain `Theme`. The editor on the website and `make_theme` for assistants know it too
+- `Theme.texture`: lines, a grid or dots on the ground. `Theme.type.labels`: small labels plain, in capitals or italic
+- `displayScript` also lies in `kitaloo/theme`, so that a server component may call it
+- The README leads from an empty folder to a page, with Vite and with Next.js. The steps are followed word by word at every change, and the pages are opened
+- New values: `--k-page-head-print`, `--k-page-head-pad`, `--k-card-head-pad`, `--k-card-head-rule`, `--k-badge-pad`, `--k-badge-rim`, `--k-tabs-rim`, `--k-place-on-shadow`
+
+Better
+
+- Colours are no longer stirred but turned: the soft tone of a green accent on a pink page is green and no longer grey. Lines, fields, shadows and the pictures of persons follow the same rule
+- All eight looks were gone over, above all Counter, Index cards and Reading room
+- A `Kit` that is the whole page reaches its edges and the bottom of the window without CSS of yours
+- Only files that need the browser say "use client", so themes can be worked out on a server
+- Buttons give way a little when they are pressed
+
+Mended
+
+- Long labels in the bar of a phone broke anywhere ("Ersatzteillage-r"). Now they part before a sound, with a hyphen, and never leave one or two letters alone
+- The title of a page broke inside a word when buttons stood beside it, and in typewriter letters. Amounts in tables broke inside the number
+- A themed `Kit` inside another one took over the other theme's `vars`
+
+What to do
+
+- Nothing has to be changed: every name of 0.4.0 is still there
+- The eight looks have other colours and edges than before. To keep the look as it was, copy its file from 0.4.0 into your app and give it to `Kit`
+- If you relied on the `vars` of an outer theme inside a `Kit` with a theme of its own, write them into the inner theme as well
+- If the body of your page had its usual margin around the `Kit` on purpose, write `body { margin: 8px }`
+
 ## 0.4.0 (2027-01-02)
 
 Two real apps were read to see what keeps them from being built with the kit. This version closes what was found.

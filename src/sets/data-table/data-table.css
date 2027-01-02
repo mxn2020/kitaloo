@@ -51,7 +51,10 @@
   [data-k="table"] th {
     color: var(--k-table-head-ink, var(--k-soft));
     font-size: var(--k-text-small);
-    font-weight: var(--k-weight-strong);
+    font-weight: var(--k-label-weight, var(--k-weight-strong));
+    font-style: var(--k-label-style);
+    letter-spacing: var(--k-label-track);
+    text-transform: var(--k-label-case);
   }
   [data-k="table"] thead {
     background: var(--k-table-head-ground, transparent);
@@ -67,7 +70,9 @@
     background: none;
     color: inherit;
     font: inherit;
+    letter-spacing: inherit;
     text-align: inherit;
+    text-transform: inherit;
     cursor: pointer;
   }
   [data-k="table-sort"]:is(:hover, [data-on]) {
@@ -81,6 +86,10 @@
   }
   [data-k="table-cell"] {
     overflow-wrap: anywhere;
+  }
+  /* An amount stays in one piece as long as there is any room. */
+  [data-k="table-cell"][data-align="end"] {
+    overflow-wrap: break-word;
   }
   [data-k="table-cell"][data-first] {
     font-weight: var(--k-weight-strong);

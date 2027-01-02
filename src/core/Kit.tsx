@@ -62,9 +62,15 @@ export function Kit({
   // "de_AT" from a server setting would stop every number and date with a fault.
   const language = given === undefined ? undefined : readLanguage(given);
   const [portal, setPortal] = useState<HTMLElement | null>(null);
-  const vars = useMemo(() => (theme ? makeVars(theme) : undefined), [theme]);
+  const vars = useMemo(() => {
+    if (!theme) return undefined;
+    // What the look around adds for itself ends here: one look inside another is only itself.
+    const ended = Object.keys(around.vars ?? {}).map((name) => [name, "initial"]);
+    return { ...Object.fromEntries(ended), ...makeVars(theme) } as Record<string, string>;
+  }, [theme, around.vars]);
   const value = useMemo(
     () => ({
+      vars: theme ? { ...around.vars, ...theme.vars } : around.vars,
       looks: { ...(theme ? theme.looks : around.looks), ...looks },
       words: words ? { ...around.words, ...words } : around.words,
       language: language ?? around.language,

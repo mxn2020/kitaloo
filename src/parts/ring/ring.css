@@ -12,7 +12,7 @@
     position: absolute;
     inset: 0;
     fill: none;
-    stroke: var(--k-ring-ground, color-mix(in srgb, var(--k-ink) 16%, var(--k-paper)));
+    stroke: var(--k-ring-ground, var(--k-fill-more));
     stroke-width: var(--k-ring-width, 4);
     rotate: -90deg;
   }

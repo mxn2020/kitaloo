@@ -37,7 +37,7 @@ export interface UnitDoc {
   size: { js: number; css: number };
   example: string;
 }
-const themeNames = new Set(Object.keys(makeVars(looks.sprue)));
+const themeNames = new Set(Object.keys(makeVars({ ...looks.sprue, vars: {} })));
 const unique = (list: readonly string[]) => [...new Set(list)].sort();
 const kb = (bytes: number) => Math.round(bytes / 102.4) / 10;
 
@@ -146,6 +146,7 @@ Rules that hold for everything:
 - Import each unit by itself: \`import { Button } from "kitaloo/button"\`. CSS comes along. \`kitaloo/bare/button\` is the same behaviour without any CSS.
 - Values are plain: \`value\`, \`onChange(value)\`, never an event. \`start\` instead of \`value\` lets the part hold its value itself.
 - Booleans begin with is, has or can: \`isBusy\`, \`isDisabled\`, \`canChange\`.
+- A first look: \`brandTheme({ colour: "#0b5468", font: "Archivo", voice: "calm" })\` from "kitaloo/theme" works out a whole theme for light and dark; voice is calm or loud. Give it to \`<Kit theme>\` and load the typeface yourself. Leave out CSS that a project template brings: rules outside a layer beat the kit.
 - Look: 1. \`<Kit theme={theme}>\`, 2. CSS variables of one part (\`--k-button-corner\`), 3. \`pieces={{ label: "my-class" }}\` or \`{ label: { render: <Mine /> } }\`, 4. \`kitaloo/bare/…\`. CSS of the kit lies in @layer kitaloo, so any rule of yours outside a layer wins.
 - Words: \`<Kit words={de} language="de">\` with \`import { de } from "kitaloo/words/de"\`; also nl, fr, es, it, pt and ar (with direction="rtl"); English is built in.
 - \`toast()\` needs one \`<Toaster />\` in the app; \`await confirm({ title, lead, doLabel, isDanger })\` and \`await ask({ title, label, doLabel })\` from "kitaloo/question" need one \`<Questions />\`. Never use the browser's confirm, prompt or alert. Put a \`<PageCatcher>\` around every page.

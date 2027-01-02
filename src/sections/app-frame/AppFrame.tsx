@@ -8,6 +8,7 @@ import {
 } from "react";
 import { Bit, type Pieces } from "../../core/Bit";
 import { useLook } from "../../core/context";
+import { parted } from "../../core/split";
 import { IconMenu } from "../../parts/icon/icons";
 import { Sheet } from "../../parts/sheet/Sheet";
 import type { PartLooks } from "../../theme/types";
@@ -107,7 +108,7 @@ export function AppFrame(props: AppFrameProps) {
       title={isSmall ? one.label : undefined}
     >
       {one.icon}
-      <span data-k="place-label">{one.label}</span>
+      <span data-k="place-label">{isSmall ? parted(one.label) : one.label}</span>
       {one.count ? <span data-k="place-count">{one.count}</span> : null}
     </Bit>
   );
@@ -132,7 +133,7 @@ export function AppFrame(props: AppFrameProps) {
             {brand}
           </a>
           <nav data-k="frame-places" aria-label={say("frame.places")}>
-            {places.map((one) => link(one))}
+            {places.map((one) => link(one, look === "rail"))}
           </nav>
           {aside && <div data-k="frame-aside">{aside}</div>}
           {tools && <div data-k="frame-tools">{tools}</div>}

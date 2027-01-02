@@ -1,6 +1,6 @@
 import type { Theme } from "../types";
 
-/** A letter by air: thin blue paper, dashed edges, a slab serif from a form, and a red stamp. */
+/** A letter by air: thin blue paper, dashed edges, a slab serif from a form, and a red stamp, and the striped edge of the envelope along the top. */
 export const airmail: Theme = {
   name: "Airmail",
   colour: {
@@ -13,7 +13,7 @@ export const airmail: Theme = {
   type: {
     body: '"Zilla Slab", "Roboto Slab", Rockwell, Georgia, serif',
     size: 17,
-    scale: 1.27,
+    scale: 1.32,
     headWeight: 700,
     headTrack: -0.015,
     strong: 600,
@@ -32,5 +32,12 @@ export const airmail: Theme = {
     badge: "line",
     frame: "side",
     head: "centre",
+  },
+  vars: {
+    "--k-kit-ground":
+      "repeating-linear-gradient(135deg, light-dark(#c22f3d, #e0616c) 0 16px, #0000 0 26px, light-dark(#1f4f96, #6f9fdd) 0 42px, #0000 0 52px) 0 0 / 100% 9px no-repeat, var(--k-ground)",
+    "--k-app-frame-side-ground": "none",
+    "--k-field-border-style": "solid",
+    "--k-field-border": "1.5px",
   },
 };

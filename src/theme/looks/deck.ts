@@ -6,13 +6,13 @@ export const deck: Theme = {
   colour: {
     accent: { light: "#0b5468", dark: "#7dd3e4" },
     ground: { light: "#ffffff", dark: "#0f1b1e" },
-    paper: { light: "#f1f6f6", dark: "#17272b" },
+    paper: { light: "#edf5f6", dark: "#17272b" },
     ink: { light: "#10262c", dark: "#e6f1f1" },
   },
   type: {
     body: 'system-ui, -apple-system, "Segoe UI", Roboto, sans-serif',
     size: 15,
-    scale: 1.16,
+    scale: 1.22,
     headWeight: 650,
     headTrack: -0.01,
     line: 1.42,
@@ -33,7 +33,9 @@ export const deck: Theme = {
     head: "plain",
   },
   vars: {
-    "--k-app-frame-side-ground": "var(--k-accent)",
-    "--k-app-frame-side-ink": "var(--k-on-accent)",
+    // By night the rail stays deep water; a bright one would dazzle beside a dark page.
+    "--k-app-frame-side-ground": "light-dark(#0b5468, #0b3b4a)",
+    "--k-app-frame-side-ink": "light-dark(#ffffff, #dff3f6)",
+    "--k-card-ground": "var(--k-paper)",
   },
 };

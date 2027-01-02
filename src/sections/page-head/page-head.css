@@ -16,8 +16,15 @@
     gap: var(--k-gap) var(--k-gap-l);
   }
   [data-k="page-head-text"] {
-    flex: 1 1 18rem;
+    flex: 1 1 min-content;
     min-width: 0;
+  }
+  /* As wide as the longest word of the title, and 18rem at the least: else the buttons go below it. */
+  [data-k="page-head-text"]::before {
+    content: "";
+    display: block;
+    width: 18rem;
+    max-width: 100%;
   }
   [data-k="page-title"] {
     margin: 0;
@@ -46,9 +53,9 @@
     gap: var(--k-gap-s);
   }
   [data-k="page-head"][data-look="band"] {
-    padding: var(--k-gap-xl) var(--k-gap-l);
+    padding: var(--k-page-head-pad, var(--k-gap-xl) var(--k-gap-l));
     border-radius: var(--k-page-head-corner, var(--k-corner-box));
-    background: var(--k-page-head-ground, var(--k-accent));
+    background: var(--k-page-head-print, none), var(--k-page-head-ground, var(--k-accent));
     color: var(--k-page-head-ink, var(--k-on-accent));
   }
   [data-k="page-head"][data-look="band"] [data-k="page-lead"] {

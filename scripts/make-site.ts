@@ -4,6 +4,7 @@ import { join } from "node:path";
 import { PAGES, SITE } from "../site/routes";
 import { looks } from "../src/theme/looks/index";
 import { root, units } from "./source";
+import { stepsOf } from "./steps";
 
 interface Group {
   kind?: "new" | "better" | "mended" | "todo";
@@ -51,6 +52,15 @@ if (changes[0]?.version !== version) {
 }
 mkdirSync(join(root, "site/made"), { recursive: true });
 writeFileSync(join(root, "site/made/changes.json"), `${JSON.stringify(changes, null, 2)}\n`);
+
+/** The guide shows the very steps of the README that scripts/try-start.ts follows. */
+const steps = Object.fromEntries(
+  ["vite", "next"].map((name) => [
+    name,
+    stepsOf(readFileSync(join(root, "README.md"), "utf8"), name),
+  ]),
+);
+writeFileSync(join(root, "site/made/start.json"), `${JSON.stringify(steps, null, 2)}\n`);
 
 const addresses = [
   ...PAGES.map((one) => one.path),

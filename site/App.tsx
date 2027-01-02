@@ -14,7 +14,6 @@ import { Foot } from "./Foot";
 import { fresh } from "./fresh";
 import { Mark } from "./marks";
 import { Home } from "./pages/Home";
-import { Lost } from "./pages/Lost";
 import { partList } from "./parts";
 import { routeOf } from "./routes";
 import { go, useSite } from "./store";
@@ -32,6 +31,7 @@ const Help = lazy(() => import("./pages/Help"));
 const Changes = lazy(() => import("./pages/Changes"));
 const Legal = lazy(() => import("./pages/Law").then((one) => ({ default: one.Legal })));
 const Privacy = lazy(() => import("./pages/Law").then((one) => ({ default: one.Privacy })));
+const Lost = lazy(() => import("./pages/Lost").then((one) => ({ default: one.Lost })));
 const Finder = lazy(() => import("./finder/Finder"));
 const ThemeEditor = lazy(() =>
   import("./editor/ThemeEditor").then((one) => ({ default: one.ThemeEditor })),

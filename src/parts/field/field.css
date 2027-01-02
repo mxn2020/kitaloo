@@ -15,7 +15,10 @@
     gap: 0 0.5em;
     color: var(--k-field-label-ink, var(--k-ink));
     font-size: var(--k-field-label-text, var(--k-text-small));
-    font-weight: var(--k-field-label-weight, var(--k-weight-strong));
+    font-weight: var(--k-field-label-weight, var(--k-label-weight, var(--k-weight-strong)));
+    font-style: var(--k-label-style);
+    letter-spacing: var(--k-label-track);
+    text-transform: var(--k-label-case);
     line-height: 1.35;
     hyphens: auto;
     overflow-wrap: anywhere;
@@ -59,7 +62,8 @@
     min-height: max(var(--k-field-height, var(--k-control)), var(--k-touch));
     margin: 0;
     padding: 0 var(--k-field-pad, var(--k-control-pad));
-    border: var(--k-field-border, var(--k-border)) var(--k-border-style) var(--_rim);
+    border: var(--k-field-border, var(--k-border))
+      var(--k-field-border-style, var(--k-border-style)) var(--_rim);
     border-radius: var(--k-field-corner, var(--k-corner));
     background: var(--k-field-ground, var(--k-paper));
     color: var(--k-ink);
@@ -90,7 +94,10 @@
     outline-offset: calc(var(--k-border) * -1);
   }
   [data-k="field-box"][data-look="fill"] {
-    background: var(--k-field-ground, color-mix(in srgb, var(--k-ink) 6%, var(--k-paper)));
+    background: var(
+      --k-field-ground,
+      var(--k-well, color-mix(in srgb, var(--k-ink) 6%, var(--k-paper)))
+    );
     border-color: transparent;
     border-bottom: max(1px, var(--k-border)) solid var(--_rim);
     border-radius: min(var(--k-field-corner, var(--k-corner)), 0.75rem);

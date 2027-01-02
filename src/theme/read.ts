@@ -5,7 +5,7 @@ type Loose = Record<string, unknown>;
 const isObject = (value: unknown): value is Loose =>
   typeof value === "object" && value !== null && !Array.isArray(value);
 /** Letters, numbers and the signs CSS values need; nothing that could load a file or end the declaration. */
-const isSafe = (value: unknown, most = 200): value is string =>
+const isSafe = (value: unknown, most = 400): value is string =>
   typeof value === "string" &&
   value.length <= most &&
   /^[\w\s"'.,()#%+*/-]*$/.test(value) &&
@@ -38,6 +38,7 @@ const NUMBERS = {
   motion: { speed: [0, 5] },
 } as const;
 const CHOICES = {
+  type: { labels: ["plain", "caps", "italic"] },
   shape: {
     borderStyle: ["solid", "dashed", "dotted", "double"],
     lines: ["quiet", "clear", "ink"],
@@ -98,15 +99,18 @@ export function readTheme(value: unknown): Theme | null {
       .filter(([name, one]) => /^--k-[\w-]{1,60}$/.test(name) && isSafe(one))
       .slice(0, 200),
   );
-  const depth = choices(value, { depth: ["flat", "soft", "hard", "plate"] });
+  const whole = choices(value, {
+    depth: ["flat", "soft", "hard", "plate"],
+    texture: ["none", "grid", "dots", "lines"],
+  });
   // Every piece was checked above against the same names the type has.
   return {
     name: typeof value.name === "string" && value.name ? value.name.slice(0, 60) : "My look",
     colour,
-    type: { ...numbers(value.type, NUMBERS.type), ...fonts },
+    type: { ...numbers(value.type, NUMBERS.type), ...choices(value.type, CHOICES.type), ...fonts },
     shape: { ...numbers(value.shape, NUMBERS.shape), ...choices(value.shape, CHOICES.shape) },
     space: numbers(value.space, NUMBERS.space),
-    ...depth,
+    ...whole,
     motion: { ...numbers(value.motion, NUMBERS.motion), ...choices(value.motion, CHOICES.motion) },
     looks: choices(value.looks, LOOKS),
     ...(Object.keys(vars).length ? { vars } : {}),

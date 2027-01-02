@@ -76,3 +76,26 @@ jobs:
           path: .pictures
           include-hidden-files: true
           retention-days: 7
+  start:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - run: npm run pack:lib
+      - name: The first five minutes, step by step as the README says
+        run: npm run try-start
+      - name: Pictures to look at
+        if: ${{ !cancelled() }}
+        uses: actions/upload-artifact@v4
+        with:
+          name: start
+          path: .pictures
+          include-hidden-files: true
+          retention-days: 7

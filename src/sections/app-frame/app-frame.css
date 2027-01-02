@@ -117,6 +117,7 @@
   }
   [data-k="place"]:is([aria-current], [data-here]) {
     background: var(--k-place-on-ground, var(--k-tint));
+    box-shadow: var(--k-place-on-shadow, none);
     color: var(--k-place-on-ink, var(--k-on-tint));
     font-weight: var(--k-weight-strong);
   }
@@ -157,17 +158,20 @@
     min-width: 0;
     min-height: 3.25rem;
     padding: 4px 2px;
-    font-size: clamp(0.66rem, 3cqi, 0.78rem);
+    font-size: min(clamp(0.66rem, 3cqi, 0.78rem), 3.8cqi);
     line-height: 1.15;
     text-align: center;
   }
   [data-k="frame-phone"] [data-k="place-label"] {
     display: -webkit-box;
     max-width: 100%;
-    overflow-wrap: anywhere;
-    hyphens: auto;
     -webkit-box-orient: vertical;
-    -webkit-line-clamp: 2;
+    -webkit-line-clamp: 3;
+  }
+  /* Where a long word may be parted (core/split.tsx): a hyphen that shows only at the end of a line. */
+  [data-k="part"]::before {
+    content: "\00AD";
+    content: "\00AD" / "";
   }
   [data-k="frame-phone"] [data-k="icon"] {
     width: 1.4rem;

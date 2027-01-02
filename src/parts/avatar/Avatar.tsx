@@ -23,8 +23,9 @@ function lettersOf(name: string): string {
   const last = words.length > 1 ? ([...(words.at(-1) ?? "")][0] ?? "") : "";
   return (first + last).toLocaleUpperCase();
 }
+/** How far from the hue of the accent: a family of colours and not the whole rainbow. */
 const hueOf = (name: string) =>
-  [...name].reduce((sum, one) => (sum * 31 + (one.codePointAt(0) ?? 0)) % 360, 7);
+  ([...name].reduce((sum, one) => (sum * 31 + (one.codePointAt(0) ?? 0)) % 360, 7) % 7) * 25 - 75;
 /**
  * A face, or letters in a colour that always belongs to the same name when there is no picture or it fails.
  *

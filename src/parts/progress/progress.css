@@ -19,7 +19,7 @@
     height: var(--k-progress-height, 8px);
     overflow: hidden;
     border-radius: var(--k-progress-corner, var(--k-corner));
-    background: var(--k-progress-ground, color-mix(in srgb, var(--k-ink) 16%, var(--k-paper)));
+    background: var(--k-progress-ground, var(--k-fill-more));
   }
   [data-k="progress-fill"] {
     height: 100%;

@@ -1,22 +1,24 @@
 import type { Theme } from "../types";
 
-/** A quiet room with books: one serif, rules in place of boxes, lines to write on, a green lamp and much margin. */
+/** A quiet room with books: one serif and its italics, rules in place of boxes, figures with tails, a green lamp and much margin. */
 export const reading: Theme = {
   name: "Reading room",
   colour: {
     accent: { light: "#1d5a3c", dark: "#a8d9b4" },
-    ground: { light: "#e3ebdd", dark: "#14201a" },
-    paper: { light: "#f4f8f0", dark: "#1c2b23" },
+    ground: { light: "#eaf0e2", dark: "#121e17" },
+    paper: { light: "#f8fbf3", dark: "#1b2a21" },
     ink: { light: "#1a2a20", dark: "#e6efe6" },
+    warn: { light: "#9c4a12", dark: "#f0b878" },
   },
   type: {
     body: '"Literata Variable", Literata, "Iowan Old Style", Georgia, serif',
     size: 17,
-    scale: 1.28,
-    headWeight: 420,
-    headTrack: -0.022,
-    strong: 620,
+    scale: 1.34,
+    headWeight: 380,
+    headTrack: -0.03,
+    strong: 600,
     line: 1.6,
+    labels: "italic",
   },
   shape: { corner: 0, cornerBox: 0, border: 1, lines: "quiet", icon: 1.25 },
   space: { unit: 5, control: 42 },
@@ -32,5 +34,17 @@ export const reading: Theme = {
     badge: "line",
     frame: "page",
     head: "plain",
+  },
+  vars: {
+    "--k-numbers": "oldstyle-nums tabular-nums",
+    "--k-badge-rim": "transparent",
+    "--k-badge-pad": "0",
+    "--k-label-weight": "450",
+    "--k-place-on-ground": "none",
+    "--k-place-on-shadow": "0 2px 0 var(--k-accent-ink)",
+    "--k-place-on-ink": "var(--k-accent-ink)",
+    "--k-tabs-mark-height": "2px",
+    "--k-avatar-corner": "50%",
+    "--k-switch-corner": "99px",
   },
 };

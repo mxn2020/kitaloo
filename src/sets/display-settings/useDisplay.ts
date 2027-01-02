@@ -1,6 +1,10 @@
 import { useEffect, useSyncExternalStore } from "react";
 import { keep, recall } from "../../core/save";
+import { LETTERS } from "../../theme/display";
 import type { Mode } from "../../theme/types";
+
+export { LETTERS };
+export { displayScript } from "../../theme/display";
 
 export interface Display {
   mode: Mode;
@@ -10,7 +14,6 @@ export interface Display {
   isStill: boolean;
 }
 export const USUAL: Display = { mode: "system", letters: 1, isStill: false };
-export const LETTERS = { least: 0.9, most: 2 } as const;
 export const isDisplay = (value: unknown): value is Display => {
   if (typeof value !== "object" || value === null) return false;
   const { mode, letters, isStill } = value as Record<string, unknown>;
@@ -40,18 +43,6 @@ export function applyDisplay({ letters, isStill }: Display): void {
   const root = document.documentElement;
   root.style.fontSize = letters === 1 ? "" : `${Math.round(letters * 100)}%`;
   root.toggleAttribute("data-still", isStill);
-}
-/**
- * A few lines of script for the `<head>`: they put light or dark, letters and movement on the page before it is drawn,
- * so that a dark page does not begin with a white flash. Write them into the page on your server, or into a file of
- * their own when your rules forbid scripts inside the page.
- *
- * @example
- * const html = `<head><script>${displayScript()}</script>`;
- */
-export function displayScript(rememberAs = "kitaloo.display"): string {
-  const key = JSON.stringify(rememberAs).replaceAll("<", "\\u003c");
-  return `try{let d=JSON.parse(localStorage.getItem(${key})),r=document.documentElement,n=d&&d.letters;if(d){if(/^(light|dark)$/.test(d.mode))r.style.colorScheme=d.mode;if(n>=${LETTERS.least}&&n<=${LETTERS.most}&&n!==1)r.style.fontSize=Math.round(n*100)+"%";if(d.isStill===true)r.setAttribute("data-still","")}}catch{}`;
 }
 /**
  * Keeps what somebody chose on this device and applies it to the page: the letters through the font size of the root

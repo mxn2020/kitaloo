@@ -3,6 +3,8 @@ import type { PartLooks } from "../theme/types";
 
 export interface KitValue {
   looks: PartLooks;
+  /** What the themes around add for themselves. */
+  vars?: Readonly<Record<string, string>> | undefined;
   /** Words of the app or of a language; what is missing stays English. */
   words: Readonly<Record<string, string>>;
   language: string;

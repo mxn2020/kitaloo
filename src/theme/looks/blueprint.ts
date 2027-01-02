@@ -1,6 +1,6 @@
 import type { Theme } from "../types";
 
-/** A drawing for the workshop: one width of letter, every cell ruled, no corners, nothing floats. Blue by day and by night. */
+/** A drawing for the workshop: one width of letter, every cell ruled, no corners, nothing floats, and the squares of the sheet show through. Blue by day and by night. */
 export const blueprint: Theme = {
   name: "Blueprint",
   colour: {
@@ -15,16 +15,18 @@ export const blueprint: Theme = {
   type: {
     body: '"Martian Mono Variable", "Martian Mono", ui-monospace, Menlo, monospace',
     size: 13,
-    scale: 1.2,
+    scale: 1.28,
     weight: 350,
     strong: 600,
     headWeight: 400,
     headTrack: -0.05,
     headWidth: 87,
     line: 1.55,
+    labels: "caps",
   },
   shape: { corner: 0, cornerBox: 0, border: 1, lines: "ink", icon: 1.5, iconEnds: "square" },
   space: { unit: 3, control: 32 },
+  texture: "grid",
   depth: "flat",
   motion: { speed: 2, curve: "straight" },
   looks: {

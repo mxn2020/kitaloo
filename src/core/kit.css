@@ -1,7 +1,7 @@
 @layer kitaloo.parts {
   [data-k="kit"] {
     color-scheme: inherit;
-    background: var(--k-kit-ground, var(--k-ground));
+    background: var(--k-texture), var(--k-kit-ground, var(--k-ground));
     color: var(--k-ink);
     font-family: var(--k-font);
     font-size: var(--k-text);
@@ -9,6 +9,13 @@
     line-height: var(--k-line-height);
     -webkit-text-size-adjust: 100%;
     -webkit-tap-highlight-color: transparent;
+  }
+  /* A kit that is the whole page reaches its edges, without a line of CSS of yours. Any rule of yours is stronger. */
+  body:has(> [data-k="kit"], > :is(#root, #app, #__next) > [data-k="kit"]) {
+    margin: 0;
+  }
+  :is(body, #root, #app, #__next) > [data-k="kit"] {
+    min-height: 100dvh;
   }
   [data-k="kit"][data-mode="light"] {
     color-scheme: light;

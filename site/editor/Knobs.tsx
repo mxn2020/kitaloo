@@ -2,8 +2,9 @@ import type { ReactNode } from "react";
 import { ColourField } from "kitaloo/colour-field";
 import { Segments } from "kitaloo/segments";
 import { Select } from "kitaloo/select";
+import { Button } from "kitaloo/button";
 import { Slider } from "kitaloo/slider";
-import { type Pair, type PartLooks, type Theme, toLch } from "kitaloo/theme";
+import { brandTheme, type Pair, type PartLooks, type Theme, toLch } from "kitaloo/theme";
 import { LETTERS } from "../fonts";
 import { setTheme } from "../store";
 import { useSay } from "../words";
@@ -28,6 +29,9 @@ const GROUNDS = [
   "#20272b",
   "#123a7c",
 ];
+const LINES = ["quiet", "clear", "ink"] as const;
+const DEPTHS = ["flat", "soft", "hard", "plate"] as const;
+const TEXTURES = ["none", "lines", "grid", "dots"] as const;
 const LOOKS = {
   frame: ["side", "rail", "top", "page"],
   button: ["solid", "plate", "line", "text"],
@@ -82,6 +86,15 @@ export function Knobs({ theme, isDark }: { theme: Theme; isDark: boolean }) {
       },
     });
   };
+  /** From the colour and the letters alone; everything else is worked out. */
+  const byBrand = (voice: "calm" | "loud") =>
+    brandTheme({
+      name: theme.name,
+      colour: shown(colour.accent, isDark),
+      voice,
+      ...(type.body ? { font: type.body } : {}),
+      ...(type.head ? { headFont: type.head } : {}),
+    });
   const px = (value: number) => `${Math.round(value)} px`;
   const corner = Math.min(shape.corner ?? 6, 32);
   return (
@@ -101,6 +114,14 @@ export function Knobs({ theme, isDark }: { theme: Theme; isDark: boolean }) {
         />
       </Group>
       <Group title={say("edit.letters")}>
+        <div className="row">
+          {(["calm", "loud"] as const).map((voice) => (
+            <Button key={voice} size="small" onClick={() => setTheme(byBrand(voice))}>
+              {say(`edit.${voice}`)}
+            </Button>
+          ))}
+        </div>
+        <p className="editor-read">{say("edit.brand")}</p>
         <Select
           label={say("edit.letters")}
           isLabelHidden
@@ -174,7 +195,7 @@ export function Knobs({ theme, isDark }: { theme: Theme; isDark: boolean }) {
           label={say("edit.lines")}
           isWide
           value={shape.lines ?? "clear"}
-          options={(["quiet", "clear", "ink"] as const).map((value) => ({
+          options={LINES.map((value) => ({
             value,
             label: say(`edit.lines.${value}`),
           }))}
@@ -184,11 +205,18 @@ export function Knobs({ theme, isDark }: { theme: Theme; isDark: boolean }) {
           label={say("edit.depth")}
           isWide
           value={theme.depth ?? "soft"}
-          options={(["flat", "soft", "hard", "plate"] as const).map((value) => ({
+          options={DEPTHS.map((value) => ({
             value,
             label: say(`edit.depth.${value}`),
           }))}
           onChange={(depth) => change({ depth })}
+        />
+        <Segments
+          label={say("edit.texture")}
+          isWide
+          value={theme.texture ?? "none"}
+          options={TEXTURES.map((value) => ({ value, label: say(`edit.texture.${value}`) }))}
+          onChange={(texture) => change({ texture })}
         />
       </Group>
       <Group title={say("edit.room")}>
