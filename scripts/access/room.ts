@@ -32,7 +32,8 @@ export async function lookForRoom(bench: Bench): Promise<string[]> {
             range.setStart(node, word.index);
             range.setEnd(node, word.index + word[0].length);
             const lines = new Set([...range.getClientRects()].map((box) => Math.round(box.top)));
-            if (lines.size > 1) faults.push(`breaks inside "${word[0]}"`);
+            if (lines.size > 1)
+              faults.push(`breaks inside "${word[0]}" of ${head.outerHTML.slice(0, 120)}`);
           }
       }
       return [...new Set(faults)];

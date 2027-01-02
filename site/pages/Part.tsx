@@ -18,6 +18,7 @@ import { Try } from "../show/Try";
 import { useSite } from "../store";
 import { fetchDetails, type PartDetails, partInfos } from "../what";
 import { useSay } from "../words";
+import "./part.css";
 
 /** These need a place of their own on every look: they cover or fill a whole screen. */
 const FULL = new Set(["app-frame", "sign-in"]);

@@ -22,9 +22,10 @@ function colourVars(light: Colours, dark: Colours): Vars {
 }
 
 type Type = NonNullable<Theme["type"]>;
-/** Heavy and wide letters need more room. Measured at the fonts of the eight looks; monospaced ones are all 0.6 wide. */
+/** About how wide an "n" is. Letters that are wide and heavy at once grow faster than either number says. */
 function letterOf({ headWidth = 100, headWeight = 700, headTrack = -0.015 }: Type): number {
-  const wide = 0.6 * (headWidth / 100) * (1 + Math.max(0, headWeight - 400) / 2500);
+  const stretch = (headWidth / 100) ** (headWidth > 100 ? 1.5 : 1);
+  const wide = 0.6 * stretch * (1 + Math.max(0, headWeight - 400) / 2500);
   return Math.round((wide + headTrack) * 1000) / 1000;
 }
 function typeVars({ type = {} }: Theme): Vars {
