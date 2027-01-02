@@ -1,6 +1,5 @@
 import "./site.css";
 import "./pages.css";
-import "./more.css";
 import { StrictMode } from "react";
 import { createRoot } from "react-dom/client";
 import { App } from "./App";

@@ -18,7 +18,7 @@ import type { MenuItem } from "../../parts/menu/items";
 import { Pages } from "../../parts/pages/Pages";
 import { Skeleton } from "../../parts/skeleton/Skeleton";
 import type { PartLooks } from "../../theme/types";
-import { enDesk } from "../../words/en/desk";
+import { enTable } from "../../words/en/table";
 import { useWords } from "../../words/useWords";
 import { EditCell, keepFocus, openRow } from "./Cell";
 import { type Column, download, type Sorting, sortRows, toCsv, writeCell } from "./columns";
@@ -71,7 +71,7 @@ export interface DataTableProps<Row> {
 export function DataTable<Row>(props: DataTableProps<Row>) {
   const { label, isLabelShown, rows, columns, idOf, bulk, actions, onOpen, pageSize } = props;
   const { exportAs, isLoading, empty, className, pieces } = props;
-  const say = useWords(enDesk);
+  const say = useWords(enTable);
   const { language } = useKit();
   const look = useLook("table", props.look, "lines");
   const [sorting, setSorting] = useValue(props.sorting, null, props.onSort);

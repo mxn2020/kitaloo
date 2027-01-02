@@ -23,7 +23,4 @@ export const enFew = {
   "avatar.more": "and {n} more",
   "crumbs.label": "Where you are",
   "crumbs.hidden": "Show the places in between",
-  "copy.do": "Copy",
-  "copy.done": "Copied",
-  "copy.failed": "Copying is not allowed here. Select the text and copy it by hand.",
 } as const;

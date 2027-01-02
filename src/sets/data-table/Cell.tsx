@@ -1,7 +1,7 @@
 import { type MouseEvent, useState } from "react";
 import { trouble } from "../../core/save";
 import { IconPencil } from "../../parts/icon/icons";
-import { enDesk } from "../../words/en/desk";
+import { enTable } from "../../words/en/table";
 import { useWords } from "../../words/useWords";
 import { type Column, writeCell } from "./columns";
 
@@ -13,7 +13,7 @@ interface EditCellProps<Row> {
 }
 /** A cell that turns into a field. Enter saves, Escape puts the old value back, leaving saves too. */
 export function EditCell<Row>({ row, column, name, language }: EditCellProps<Row>) {
-  const say = useWords(enDesk);
+  const say = useWords(enTable);
   const [text, setText] = useState<string | null>(null);
   const [fault, setFault] = useState<string>();
   const value = column.get(row);

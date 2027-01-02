@@ -1,5 +1,5 @@
 import { useEffect, useState } from "react";
-import { enFew } from "../../words/en/few";
+import { enCopy } from "../../words/en/copy";
 import { useWords } from "../../words/useWords";
 import { Button, type ButtonProps } from "../button/Button";
 import { IconCheck, IconCopy } from "../icon/icons";
@@ -35,7 +35,7 @@ export async function copyText(text: string): Promise<boolean> {
  * <CopyButton text="npm install kitaloo" />
  */
 export function CopyButton({ text, label, isIconOnly, ...rest }: CopyButtonProps) {
-  const say = useWords(enFew);
+  const say = useWords(enCopy);
   const [state, setState] = useState<"" | "done" | "failed">("");
   useEffect(() => {
     if (!state) return;
