@@ -9,6 +9,7 @@ import { Knobs } from "./Knobs";
 import { LookRow } from "./LookRow";
 import { surprise } from "./surprise";
 import { TakeAway } from "./TakeAway";
+import "./editor.css";
 
 const useMedia = (query: string) =>
   useSyncExternalStore(

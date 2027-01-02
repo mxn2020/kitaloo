@@ -67,6 +67,7 @@
     outline-color: currentColor;
   }
   [data-k="toast-action"] {
+    max-width: 32%;
     min-height: max(2rem, var(--k-touch));
     padding: 0 0.6rem;
     border: 0;

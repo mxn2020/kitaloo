@@ -16,7 +16,7 @@
         transparent 2.5px
       )
       0 0 / 22px 22px,
-    color-mix(in srgb, var(--k-accent) 14%, var(--k-ground));
+    light-dark(#f1c6cd, #1f4a3a);
 }
 .board > svg {
   width: 100%;

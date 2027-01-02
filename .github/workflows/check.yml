@@ -30,9 +30,6 @@ jobs:
       - name: What the first page weighs
         if: ${{ !cancelled() }}
         run: npx tsx scripts/check-first.ts
-      - name: TEMP what is in the first script
-        if: ${{ !cancelled() }}
-        run: npx tsx scripts/temp-first.ts
       - name: The Worker, packed as at a release
         if: ${{ !cancelled() }}
         run: npx wrangler deploy --dry-run --outdir .packed

@@ -48,6 +48,13 @@ The folder [example](example) is a complete small app made only from the kit: st
 
 <!-- weights -->
 
+| units | script | style |
+| ----- | ------ | ----- |
+| 1     | 6.0    | 2.6   |
+| 5     | 45.3   | 4.9   |
+| 20    | 89.1   | 10.0  |
+| 87    | 158.5  | 20.4  |
+
 <!-- /weights -->
 
 Packed with gzip, in kB, without React. Measured at the finished package for every pull request; a number that is no longer right stops the check. The first part brings the engine for themes along, and a part with a window or a list brings Base UI for it; the next one shares both.
@@ -79,6 +86,7 @@ npm run check       # rules, contrast, sizes, docs, and that no name went missin
 npm run access      # keys, names, contrast, large letters, server, example app; needs Chrome
 npm run weigh       # after build:lib: what one, five and twenty units weigh
 npm run keep        # after a release: remembers the names of this version
+bash scripts/deploy.sh # publishes the website and looks at it afterwards; only a person runs it
 npm run build       # the website into dist/site
 npm run build:lib   # the package into dist/lib
 npm run pack:lib    # the same as one file, dist/kitaloo-<version>.tgz, for a release
