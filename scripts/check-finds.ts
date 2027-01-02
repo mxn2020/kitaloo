@@ -78,6 +78,11 @@ const WANTED: Readonly<Record<string, string>> = {
   period: "time-field",
   attendance: "segments",
   rsvp: "segments",
+  "star rating": "rating",
+  "upload photo": "file-drop",
+  "chat bubble": "message-thread",
+  "colour picker": "colour-field",
+  "price table": "plan-cards",
   agenda: "timeline",
 };
 const list = JSON.parse(readFileSync(join(root, "public/parts.json"), "utf8")) as {

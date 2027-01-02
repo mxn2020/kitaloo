@@ -73,7 +73,7 @@ export const ALSO: Readonly<Record<string, string>> = {
     "dark mode theme switch font size accessibility barrierefrei schriftgröße theme colour scheme",
   "filter-bar": "filters facets saved views filtern amount price range date range chips",
   form: "validation draft submit formular formulier unsaved changes save bar undo address ungespeichert",
-  "message-thread": "chat conversation messages comments inbox unterhaltung gesprek",
+  "message-thread": "chat bubble bubbles conversation messages comments inbox unterhaltung gesprek",
   "share-sheet": "share link invite public teilen delen",
   "item-list":
     "list rows tiles gallery cards feed results liste kacheln lijst tegels members people contacts mitglieder leden",
@@ -86,7 +86,7 @@ export const ALSO: Readonly<Record<string, string>> = {
   "page-catcher": "error boundary crash fehler",
   "page-foot": "footer bottom links fußzeile voettekst",
   "page-head": "header hero title überschrift",
-  "plan-cards": "pricing table subscription prices preise prijzen",
+  "plan-cards": "price table pricing table subscription prices preise prijzen",
   "status-board": "status page uptime incidents störung storing",
   "usage-meter": "quota limit storage cost verbrauch verbruik chart",
   account: "profile settings delete account security konto",

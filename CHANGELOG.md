@@ -23,6 +23,7 @@ New
 - `hasUnsaved()` from `kitaloo/form` tells your router or sheet that something typed is not saved, and `form.look()` shows the faults without saving
 - `DataTable page` and `onPage`: the app can hold the page, for the address or the way back. Days may be "2027-03-09" and follow `format`
 - Every part's page, its JSON and `llms.txt` show the shapes of columns, options, filters and forms. `/parts/kit.json` and `/parts/theme.json` are new, and the search knows other names for things, in three languages
+- The search field on the page of parts finds as well as the one for assistants: "star rating", "upload photo" and "chat bubble" found nothing there, now the best comes first.
 
 Better
 
