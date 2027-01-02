@@ -13,3 +13,4 @@ site/made
 public/sitemap.xml
 public/robots.txt
 .env.local
+.packed

@@ -5,7 +5,7 @@ import ts from "typescript";
 import { root } from "./source";
 
 const faults: string[] = [];
-const files = ["src", "site", "scripts", "worker", "cli"].flatMap((folder) =>
+const files = ["src", "site", "scripts", "bench", "worker", "cli"].flatMap((folder) =>
   readdirSync(join(root, folder), { recursive: true, encoding: "utf8" })
     .filter((one) => /\.(tsx?|css)$/.test(one) && !/(^|\/)\._/.test(one))
     .map((one) => join(root, folder, one)),

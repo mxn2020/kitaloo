@@ -26,9 +26,29 @@ jobs:
         run: npm run check
       - name: Website
         run: npm run build
+      - name: What the first page weighs
+        run: npx tsx scripts/check-first.ts
+      - name: TEMP what is in the first script
+        run: npx tsx scripts/temp-first.ts
+      - name: The Worker, packed as at a release
+        run: npx wrangler deploy --dry-run --outdir .packed
       - name: Package
         run: npm run pack:lib
       - name: Everything is written as prettier writes it
         run: npx prettier --check .
       - name: Files made by scripts are up to date
         run: git diff --exit-code
+  access:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - name: Keys, names, contrast, large letters
+        run: npm run access
