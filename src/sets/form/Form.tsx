@@ -99,7 +99,12 @@ export function Form<V extends object>(props: FormProps<V>) {
             {say(form.canRestore ? "form.redo" : "form.undo")}
           </Button>
         )}
-        <span data-k="form-state" role="status" data-wrong={wrong > 0 || undefined}>
+        <span
+          data-k="form-state"
+          role="status"
+          data-unsaved={form.isChanged || undefined}
+          data-wrong={wrong > 0 || undefined}
+        >
           {wrong > 0
             ? say("form.faults", { n: wrong })
             : form.isChanged

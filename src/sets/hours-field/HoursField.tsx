@@ -5,7 +5,6 @@ import { useValue } from "../../core/useValue";
 import { Button } from "../../parts/button/Button";
 import { addDays, firstWeekday, sayDay } from "../../parts/date-field/days";
 import { Field } from "../../parts/field/Field";
-import { IconButton } from "../../parts/icon-button/IconButton";
 import { IconClose, IconCopy, IconPlus } from "../../parts/icon/icons";
 import { Switch } from "../../parts/switch/Switch";
 import { TimeField } from "../../parts/time-field/TimeField";
@@ -88,25 +87,21 @@ export function HoursField(props: HoursFieldProps) {
                     {time(i, 1, span)}
                   </div>
                 ))}
-                {one && spans.length === 1 && (
+                {one && (
                   <Button
                     size="small"
                     kind="quiet"
-                    icon={<IconPlus />}
-                    aria-label={say("hours.add", words)}
-                    onClick={() => set(day, withBreak(one))}
+                    icon={spans.length > 1 ? <IconClose /> : <IconPlus />}
+                    aria-label={say(spans.length > 1 ? "hours.join" : "hours.add", words)}
+                    onClick={() =>
+                      set(
+                        day,
+                        spans.length > 1 ? [[one[0], spans.at(-1)?.[1] ?? one[1]]] : withBreak(one),
+                      )
+                    }
                   >
                     {say("hours.break")}
                   </Button>
-                )}
-                {one && spans.length > 1 && (
-                  <IconButton
-                    size="small"
-                    label={say("hours.join", words)}
-                    onClick={() => set(day, [[one[0], spans.at(-1)?.[1] ?? one[1]]])}
-                  >
-                    <IconClose />
-                  </IconButton>
                 )}
               </div>
             </Field>

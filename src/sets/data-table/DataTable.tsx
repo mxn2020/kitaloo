@@ -105,13 +105,12 @@ export function DataTable<Row>(props: DataTableProps<Row>) {
     exportAs && download(exportAs, toCsv(chosen.length ? chosen : sorted, columns, language));
   const cellOf = (row: Row, column: Column<Row>, i: number) => {
     if (column.onEdit) return <EditCell {...{ row, column, language }} name={nameOf(row)} />;
-    const words = writeCell(column.get(row), language, column.format);
-    // A long word is parted with a hyphen, not just anywhere.
-    const inside = column.show
+    const words = column.show
       ? column.show(row)
-      : /\p{L}{13}/u.test(words)
-        ? parted(words)
-        : words;
+      : writeCell(column.get(row), language, column.format);
+    // A long word is parted with a hyphen, not just anywhere.
+    const isLong = typeof words === "string" && /\p{L}{13}/u.test(words);
+    const inside = isLong ? <span>{parted(words)}</span> : words;
     if (i > 0 || !onOpen) return inside;
     return (
       <button type="button" data-k="table-open" onClick={() => onOpen(row)}>

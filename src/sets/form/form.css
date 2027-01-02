@@ -51,6 +51,13 @@
     color: var(--k-soft);
     font-size: var(--k-text-small);
   }
+  /* On a phone the button to undo says it already, and the row stays low. */
+  @container (max-width: 30rem) {
+    [data-sticky] > [data-unsaved]:not([data-wrong]) {
+      position: absolute;
+      clip-path: inset(50%);
+    }
+  }
   [data-k="form-state"][data-wrong] {
     color: var(--k-bad-ink);
     font-weight: var(--k-weight-strong);

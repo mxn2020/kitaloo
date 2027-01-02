@@ -67,8 +67,10 @@
   }
   /* In the row the labels would cost a second line; the controls say what they are themselves. */
   [data-k="filter-controls"] > :is([data-k="field"], [data-k="filter-many"]) {
+    min-width: 9rem;
+  }
+  [data-k="filter-controls"] > [data-k="filter-many"] {
     width: 10rem;
-    min-width: 8rem;
   }
   [data-k="filter-actions"] {
     display: flex;

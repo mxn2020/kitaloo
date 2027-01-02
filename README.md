@@ -225,10 +225,10 @@ The folder [example](example) is a complete small app made only from the kit: st
 
 | units | script | style |
 | ----- | ------ | ----- |
-| 1     | 6.7    | 2.8   |
-| 5     | 46.0   | 5.2   |
-| 20    | 90.2   | 10.4  |
-| 87    | 159.5  | 20.8  |
+| 1     | 6.2    | 2.8   |
+| 5     | 45.5   | 5.2   |
+| 20    | 89.9   | 10.6  |
+| 93    | 163.5  | 22.5  |
 
 <!-- /weights -->
 
