@@ -21,6 +21,9 @@ const INSIDE = new Set([
   "frame.ts",
   "QuestionField.tsx",
   "MenuSheet.tsx",
+  "Bubble.tsx",
+  "useCarry.ts",
+  "KeyForm.tsx",
 ]);
 
 export interface Unit {

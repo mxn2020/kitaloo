@@ -1,0 +1,81 @@
+@layer kitaloo.sets {
+  [data-k="page-foot"] {
+    container-type: inline-size;
+    width: 100%;
+    min-width: 0;
+    padding-block: var(--k-page-foot-pad, var(--k-gap-xl) var(--k-gap-l));
+    border-block-start: max(1px, var(--k-border)) var(--k-border-style)
+      var(--k-page-foot-rule, var(--k-line));
+    color: var(--k-page-foot-ink, inherit);
+  }
+  [data-k="foot-top"] {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: var(--k-gap-l) var(--k-gap-xl);
+  }
+  [data-k="foot-brand"] > div {
+    font-family: var(--k-font-head);
+    font-size: var(--k-text-big);
+    font-weight: var(--k-head-weight);
+    font-stretch: var(--k-head-width);
+    letter-spacing: var(--k-head-track);
+  }
+  [data-k="foot-brand"] > p {
+    max-width: 26rem;
+    margin: 0.4em 0 0;
+    color: var(--k-soft);
+    text-wrap: pretty;
+  }
+  [data-k="foot-groups"] {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 9.5rem), 1fr));
+    gap: var(--k-gap-l);
+    min-width: 0;
+  }
+  [data-k="foot-group"] {
+    min-width: 0;
+  }
+  [data-k="foot-group"] > :is(h2, h3) {
+    margin: 0 0 var(--k-unit);
+    font: inherit;
+    font-size: var(--k-text-small);
+    font-weight: var(--k-weight-strong);
+    overflow-wrap: anywhere;
+    hyphens: auto;
+  }
+  [data-k="foot-group"] > ul {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+  [data-k="foot-group"] [data-k="link"] {
+    display: inline-flex;
+    align-items: center;
+    min-height: max(2rem, var(--k-touch));
+    max-width: 100%;
+    color: var(--k-page-foot-link, var(--k-soft));
+    overflow-wrap: anywhere;
+    hyphens: auto;
+  }
+  [data-k="foot-group"] [data-k="link"]:hover {
+    color: var(--k-ink);
+  }
+  [data-k="foot-end"] {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--k-gap);
+    margin-block-start: var(--k-gap-xl);
+  }
+  [data-k="foot-small"] {
+    min-width: 0;
+    color: var(--k-soft);
+    font-size: var(--k-text-small);
+  }
+  @container (min-width: 46rem) {
+    [data-k="foot-top"]:has(> [data-k="foot-brand"]) {
+      grid-template-columns: minmax(0, 2fr) minmax(0, 5fr);
+    }
+  }
+}

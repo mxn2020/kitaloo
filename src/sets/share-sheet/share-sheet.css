@@ -1,0 +1,19 @@
+@layer kitaloo.sets {
+  [data-k="share"] {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    justify-items: start;
+    gap: var(--k-share-gap, var(--k-gap-l));
+  }
+  [data-k="share"] > :is([data-k="field"], [data-k="banner"]) {
+    width: 100%;
+  }
+  [data-k="share"] > p {
+    margin: 0;
+  }
+  [data-k="share-ways"] {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--k-gap-s);
+  }
+}

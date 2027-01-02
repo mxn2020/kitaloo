@@ -186,3 +186,29 @@ export const IconPaint = /*#__PURE__*/ drawIcon(path("M5 4h14v6H5V4zM12 10v4M10 
 export const IconBook = drawIcon(
   <path d="M12 6.5C10 5 7 4.500 3.500 4.500v13.500c3.500 0 6.500.5 8.500 2 2-1.500 5-2 8.500-2V4.500C17 4.500 14 5 12 6.500zM12 6.500V20" />,
 );
+export const IconGlobe = /*#__PURE__*/ drawIcon(
+  <>
+    <circle cx="12" cy="12" r="9" />
+    <path d="M3 12h18M12 3c3 3 4 6 4 9s-1 6-4 9c-3-3-4-6-4-9s1-6 4-9z" />
+  </>,
+);
+export const IconLink = /*#__PURE__*/ drawIcon(
+  path(
+    "M10 14a4 4 0 005.700 0l3.500-3.500a4 4 0 00-5.700-5.700L12.300 6M14 10a4 4 0 00-5.700 0l-3.500 3.500a4 4 0 005.700 5.700l1.200-1.200",
+  ),
+);
+export const IconShare = /*#__PURE__*/ drawIcon(
+  path("M12 15V3.500M7.500 8L12 3.500 16.500 8M6 11H5v10h14V11h-1"),
+);
+export const IconLetters = /*#__PURE__*/ drawIcon(
+  path("M2.500 19L8 5l5.500 14M4.500 14h7M14.500 19l3.500-9 3.500 9M15.800 16h4.400"),
+);
+export const IconHalf = /*#__PURE__*/ drawIcon(
+  <>
+    <circle cx="12" cy="12" r="8.500" />
+    <path d="M12 3.500a8.500 8.500 0 010 17z" fill="currentColor" stroke="none" />
+  </>,
+);
+export const IconSpark = /*#__PURE__*/ drawIcon(
+  path("M12 3l2 7 7 2-7 2-2 7-2-7-7-2 7-2zM19 3v4M17 5h4"),
+);

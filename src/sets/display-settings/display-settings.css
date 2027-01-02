@@ -1,0 +1,20 @@
+@layer kitaloo.sets {
+  [data-k="display-settings"] {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: var(--k-display-settings-gap, var(--k-gap-l));
+    width: 100%;
+    min-width: 0;
+  }
+  [data-k="display-settings"] > [data-k="button"] {
+    justify-self: start;
+  }
+  :root[data-still] *,
+  :root[data-still] *::before,
+  :root[data-still] *::after {
+    scroll-behavior: auto !important;
+    transition-duration: 1ms !important;
+    animation-duration: 1ms !important;
+    animation-iteration-count: 1 !important;
+  }
+}

@@ -1,0 +1,170 @@
+@layer kitaloo.sets {
+  [data-k="thread"] {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    width: 100%;
+    min-width: 0;
+    height: var(--k-thread-height, 26rem);
+  }
+  [data-k="thread-scroll"] {
+    flex: 1;
+    min-height: 0;
+    overflow-y: auto;
+    overscroll-behavior: contain;
+    scrollbar-gutter: stable;
+  }
+  [data-k="thread-scroll"]:focus-visible {
+    outline-offset: -2px;
+  }
+  /* A short conversation stands at the lower edge, beside the field to write in. */
+  [data-k="thread-list"] {
+    display: flex;
+    flex-direction: column;
+    align-items: stretch;
+    justify-content: flex-end;
+    min-height: 100%;
+    padding: var(--k-gap-s);
+  }
+  [data-k="thread-list"] > [data-k="button"] {
+    align-self: center;
+  }
+  [data-k="thread-empty"] {
+    margin: auto;
+    color: var(--k-soft);
+    text-align: center;
+  }
+  [data-k="thread-day"],
+  [data-k="thread-unread"] {
+    display: flex;
+    align-items: center;
+    gap: var(--k-gap);
+    margin: var(--k-gap-l) 0 0;
+    color: var(--k-soft);
+    font-size: var(--k-text-small);
+  }
+  [data-k="thread-day"] {
+    justify-content: center;
+  }
+  [data-k="thread-unread"] {
+    color: var(--k-accent-ink);
+    font-weight: var(--k-weight-strong);
+  }
+  [data-k="thread-unread"]::after {
+    content: "";
+    flex: 1;
+    border-block-start: max(1px, var(--k-border)) solid currentColor;
+  }
+  [data-k="message"] {
+    display: grid;
+    grid-template-columns: 2rem minmax(0, 1fr);
+    gap: var(--k-gap-s);
+    margin-block-start: var(--k-gap);
+  }
+  [data-k="message"][data-next] {
+    margin-block-start: 3px;
+  }
+  [data-k="message-body"] {
+    display: flex;
+    grid-column: 2;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 3px;
+    min-width: 0;
+  }
+  [data-k="message"][data-mine] > [data-k="message-body"] {
+    grid-column: 1 / -1;
+    align-items: flex-end;
+  }
+  [data-k="message-head"] {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    gap: 0 0.6em;
+    max-width: 100%;
+    margin: 0;
+    color: var(--k-soft);
+    font-size: var(--k-text-small);
+  }
+  [data-k="message-head"] > b {
+    min-width: 0;
+    color: var(--k-ink);
+    font-weight: var(--k-weight-strong);
+    overflow-wrap: anywhere;
+  }
+  [data-k="message-bubble"] {
+    max-width: min(var(--k-message-width, 34rem), 88%);
+    padding: calc(var(--k-unit) * 2) calc(var(--k-unit) * 3);
+    border-radius: min(var(--k-message-corner, var(--k-corner-box)), 20px);
+    background: var(--k-message-ground, var(--k-fill));
+    overflow-wrap: anywhere;
+    white-space: pre-line;
+  }
+  [data-k="message"][data-mine] [data-k="message-bubble"] {
+    background: var(--k-message-mine-ground, var(--k-tint));
+    color: var(--k-message-mine-ink, var(--k-on-tint));
+  }
+  [data-k="message-bubble"] > small {
+    font-size: var(--k-text-tiny);
+  }
+  [data-k="message"][data-state="sending"] [data-k="message-bubble"] {
+    opacity: 0.7;
+  }
+  [data-k="message"][data-state="failed"] [data-k="message-bubble"] {
+    outline: max(1px, var(--k-border)) dashed var(--k-bad-ink);
+  }
+  [data-k="message-state"] {
+    display: flex;
+    align-items: center;
+    gap: var(--k-gap-s);
+    margin: 0;
+    color: var(--k-soft);
+    font-size: var(--k-text-small);
+  }
+  [data-k="message"][data-state="failed"] [data-k="message-state"] {
+    color: var(--k-bad-ink);
+  }
+  [data-k="message-reactions"] {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 4px;
+  }
+  [data-k="reaction"] {
+    min-width: max(2.5rem, var(--k-touch));
+    min-height: max(1.75rem, var(--k-touch));
+    padding: 0 0.6em;
+    border: max(1px, var(--k-border)) solid var(--k-line);
+    border-radius: min(var(--k-corner), 2rem);
+    background: var(--k-paper);
+    color: inherit;
+    font: inherit;
+    font-size: var(--k-text-small);
+    cursor: pointer;
+  }
+  [data-k="reaction"]:disabled {
+    cursor: default;
+  }
+  [data-k="reaction"][aria-pressed="true"] {
+    border-color: var(--k-accent-ink);
+    background: var(--k-tint);
+    color: var(--k-on-tint);
+  }
+  [data-k="thread-writing"] {
+    min-height: 1.5em;
+    margin: var(--k-unit) 0 0;
+    color: var(--k-soft);
+    font-size: var(--k-text-small);
+  }
+  [data-k="thread-down"] {
+    position: absolute;
+    inset-block-end: var(--k-gap);
+    inset-inline: 0;
+    display: flex;
+    justify-content: center;
+    pointer-events: none;
+  }
+  [data-k="thread-down"] > [data-k="button"] {
+    box-shadow: var(--k-shadow-high);
+    pointer-events: auto;
+  }
+}

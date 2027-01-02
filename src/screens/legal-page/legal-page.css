@@ -1,0 +1,81 @@
+@layer kitaloo.sets {
+  [data-k="legal"] {
+    container-type: inline-size;
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: var(--k-legal-gap, var(--k-gap-xl));
+    width: 100%;
+    max-width: var(--k-legal-width, 46rem);
+    min-width: 0;
+  }
+  [data-k="legal-facts"] {
+    display: grid;
+    margin: 0;
+  }
+  [data-k="legal-facts"] > div {
+    display: grid;
+    gap: 2px var(--k-gap-l);
+    padding-block: var(--k-gap);
+    border-block-start: max(1px, var(--k-border)) var(--k-border-style) var(--k-line);
+  }
+  [data-k="legal-facts"] dt {
+    color: var(--k-soft);
+    overflow-wrap: anywhere;
+    hyphens: auto;
+  }
+  [data-k="legal-facts"] dd {
+    min-width: 0;
+    margin: 0;
+    overflow-wrap: anywhere;
+    white-space: pre-line;
+  }
+  [data-k="legal-facts"] > [data-missing] > dd {
+    justify-self: start;
+    padding-inline: 0.5em;
+    border: max(1px, var(--k-border)) dashed var(--k-warn-ink);
+    border-radius: min(var(--k-corner-small), 1em);
+    color: var(--k-warn-ink);
+  }
+  [data-k="legal-contents"] > p {
+    margin: 0 0 var(--k-gap-s);
+    font-weight: var(--k-weight-strong);
+  }
+  [data-k="legal-contents"] > ol {
+    margin: 0;
+    padding-inline-start: 1.5em;
+  }
+  [data-k="legal-contents"] li {
+    padding-block: max(0.2em, calc((var(--k-touch) - 1.5em) / 2));
+  }
+  [data-k="legal-section"] {
+    scroll-margin-block-start: 4rem;
+  }
+  [data-k="legal-section"] > h2 {
+    margin: 0 0 var(--k-gap-s);
+    font-family: var(--k-font-head);
+    font-size: var(--k-h3);
+    font-weight: var(--k-head-weight);
+    font-stretch: var(--k-head-width);
+    letter-spacing: var(--k-head-track);
+    line-height: 1.2;
+    overflow-wrap: anywhere;
+    hyphens: auto;
+  }
+  [data-k="legal-section"] > div {
+    overflow-wrap: anywhere;
+    text-wrap: pretty;
+  }
+  [data-k="legal-section"] :where(p, ul) {
+    margin: 0 0 0.8em;
+  }
+  [data-k="legal-updated"] {
+    margin: 0;
+    color: var(--k-soft);
+    font-size: var(--k-text-small);
+  }
+  @container (min-width: 34rem) {
+    [data-k="legal-facts"] > div {
+      grid-template-columns: 12rem minmax(0, 1fr);
+    }
+  }
+}

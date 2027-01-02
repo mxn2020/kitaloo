@@ -1,0 +1,30 @@
+@layer kitaloo.sets {
+  [data-k="answers"] {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: var(--k-answers-gap, var(--k-gap-xl));
+    width: 100%;
+    max-width: var(--k-answers-width, 48rem);
+    min-width: 0;
+  }
+  [data-k="answers-search"] > p {
+    min-height: 1.5em;
+    margin: var(--k-unit) 0 0;
+    color: var(--k-soft);
+    font-size: var(--k-text-small);
+  }
+  [data-k="answers-group"] > :is(h2, h3) {
+    margin: 0 0 var(--k-gap-s);
+    font-family: var(--k-font-head);
+    font-size: var(--k-h3);
+    font-weight: var(--k-head-weight);
+    font-stretch: var(--k-head-width);
+    letter-spacing: var(--k-head-track);
+    line-height: 1.2;
+    overflow-wrap: anywhere;
+    hyphens: auto;
+  }
+  [data-k="answers-anchor"] {
+    scroll-margin-block-start: 6rem;
+  }
+}

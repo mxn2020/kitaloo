@@ -1,0 +1,94 @@
+@layer kitaloo.sets {
+  [data-k="changelog"] {
+    container-type: inline-size;
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    justify-items: start;
+    width: 100%;
+    min-width: 0;
+  }
+  [data-k="changelog-none"] {
+    margin: 0;
+    color: var(--k-soft);
+  }
+  [data-k="release"] {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: var(--k-gap);
+    width: 100%;
+    padding-block: var(--k-changelog-gap, var(--k-gap-xl));
+    border-block-start: max(1px, var(--k-border)) var(--k-border-style)
+      var(--k-changelog-rule, var(--k-line));
+    scroll-margin-block-start: 4rem;
+  }
+  [data-k="release"]:first-child {
+    padding-block-start: 0;
+    border: 0;
+  }
+  [data-k="release-head"] {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    align-content: start;
+    gap: var(--k-gap-s);
+  }
+  [data-k="release-version"] {
+    margin: 0;
+    font-family: var(--k-font-head);
+    font-size: var(--k-h2);
+    font-weight: var(--k-head-weight);
+    font-stretch: var(--k-head-width);
+    letter-spacing: var(--k-head-track);
+    line-height: 1.1;
+    overflow-wrap: anywhere;
+  }
+  [data-k="release-head"] > time {
+    flex-basis: 100%;
+    color: var(--k-soft);
+    font-size: var(--k-text-small);
+  }
+  [data-k="release-body"] {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: var(--k-gap-l);
+    max-width: 46rem;
+  }
+  [data-k="release-title"],
+  [data-k="release-lead"] {
+    margin: 0;
+  }
+  [data-k="release-title"] {
+    font-size: var(--k-text-big);
+    font-weight: var(--k-weight-strong);
+  }
+  [data-k="release-group"] > :is(h3, h4) {
+    margin: 0 0 var(--k-gap-s);
+    font: inherit;
+    font-weight: var(--k-weight-strong);
+  }
+  [data-k="release-group"] > ul {
+    display: grid;
+    gap: var(--k-gap-s);
+    margin: 0;
+    padding-inline-start: 1.2em;
+  }
+  [data-k="release-group"] li {
+    overflow-wrap: anywhere;
+    text-wrap: pretty;
+  }
+  [data-k="release-group"] li::marker {
+    color: var(--k-accent-ink);
+  }
+  /* Work for the reader must not be overlooked between good news. */
+  [data-k="release-group"][data-kind="todo"] {
+    padding: var(--k-gap-l);
+    border-radius: var(--k-corner-box);
+    background: var(--k-warn-tint);
+  }
+  @container (min-width: 50rem) {
+    [data-k="release"] {
+      grid-template-columns: 13rem minmax(0, 1fr);
+      gap: var(--k-gap-xl);
+    }
+  }
+}
