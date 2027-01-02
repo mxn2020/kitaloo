@@ -4,7 +4,7 @@ Until 1.0 a minor version may rename things; each such change is listed here wit
 
 ## 0.6.0 (2027-01-02)
 
-Strangers built with the kit and wrote down where they stumbled. This version is the answer to their lists.
+Assistants that had never seen the kit built small apps with it and wrote down where they stumbled. This version is the answer to their lists.
 
 New
 

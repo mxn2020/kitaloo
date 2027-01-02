@@ -35,6 +35,14 @@
     flex: 1 1 11rem;
     min-width: 0;
   }
+  /* A button there stands on the line of the title and does not make the head taller. */
+  [data-k="card-head"] > [data-k="button"] {
+    --_h: max(var(--k-control), var(--k-touch));
+    margin-block: min(0px, (1.2 * var(--k-card-title-text, var(--k-h3)) - var(--_h)) / 2);
+  }
+  [data-k="card-head"] > [data-size="small"] {
+    --_h: max(var(--k-control-small), var(--k-touch));
+  }
   [data-k="card-title"] {
     margin: 0;
     font-family: var(--k-font-head);
