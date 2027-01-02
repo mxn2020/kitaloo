@@ -1,5 +1,6 @@
 import type { ReactNode } from "react";
 import { Bit, type Pieces } from "../../core/Bit";
+import { fit } from "../../core/fit";
 import { Button } from "../../parts/button/Button";
 import { IconButton } from "../../parts/icon-button/IconButton";
 import { IconCheck, IconClose } from "../../parts/icon/icons";
@@ -47,7 +48,7 @@ export function Checklist(props: ChecklistProps) {
   return (
     <Bit as="section" k="checklist" className={className} piece={pieces?.root}>
       <header data-k="checklist-head">
-        <Title>{title ?? say("steps.title")}</Title>
+        <Title style={fit(title ?? say("steps.title"))}>{title ?? say("steps.title")}</Title>
         {onHide && (
           <IconButton label={say("steps.hide")} look="solid" onClick={onHide}>
             <IconClose />

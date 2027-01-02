@@ -28,6 +28,7 @@ export const reading: Theme = {
     tabs: "line",
     card: "bare",
     table: "lines",
+    list: "lines",
     badge: "line",
     frame: "page",
     head: "plain",

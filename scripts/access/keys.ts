@@ -19,7 +19,7 @@ interface Stop {
 const stopNow = (page: Page): Promise<Stop | null> =>
   page.evaluate(() => {
     const at = document.activeElement;
-    if (!(at instanceof HTMLElement) || at === document.body) return null;
+    if (!(at instanceof HTMLElement) || at === document.body || at.id === "bench-end") return null;
     const box = window as unknown as { stops?: WeakMap<Element, number>; stopCount?: number };
     box.stops ??= new WeakMap();
     let n = box.stops.get(at);
@@ -29,7 +29,11 @@ const stopNow = (page: Page): Promise<Stop | null> =>
     }
     at.setAttribute("data-stop", String(n));
     /** The focus may be drawn by the element or by the frame around it. */
-    const around = [at, at.parentElement, at.closest('[data-k="field-box"], [data-k="choice"]')];
+    const around = [
+      at,
+      at.parentElement,
+      at.closest('[data-k="field-box"], [data-k="choice"], [data-k="composer"], [data-k="item"]'),
+    ];
     const drawn = (one: Element) => {
       const { outlineStyle, outlineWidth, boxShadow, borderColor } = getComputedStyle(one);
       return `${outlineStyle} ${outlineWidth} ${boxShadow} ${borderColor}`;
@@ -69,11 +73,22 @@ async function sameNames(session: CDPSession): Promise<string[]> {
   }
   return [...seen].filter(([, n]) => n > 1).map(([key, n]) => `${n} times ${key}`);
 }
+/** Two things with one id: then a label or a hint leads to the wrong one. */
+const doubles = (page: Page): Promise<string[]> =>
+  page.evaluate(() => {
+    const ids = [...document.querySelectorAll("[id]")].map((one) => one.id);
+    return [...new Set(ids.filter((one, i) => ids.indexOf(one) !== i))].map(
+      (one) => `id twice: ${one}`,
+    );
+  });
 /** Pressable, in sight, and never reached: neither by Tab nor as part of a group that arrows move through. */
 const missed = (page: Page): Promise<string[]> =>
   page.evaluate(() =>
     [...document.querySelectorAll<HTMLElement>("button, a[href], input, select, textarea")]
       .filter((one) => {
+        // Arrow keys in the field do what these do; digits belong to one field.
+        if (one.matches('[tabindex="-1"]') && one.closest('[data-k="field"]')) return false;
+        if (one.hasAttribute("data-length") || one.id.startsWith("bench-")) return false;
         if (one.hasAttribute("data-stop") || one.closest("[inert], [aria-hidden=true]"))
           return false;
         if (one.matches(":disabled, [aria-disabled=true], [type=file], [type=hidden]"))
@@ -90,7 +105,8 @@ const missed = (page: Page): Promise<string[]> =>
   );
 /** Opens what is under the focus with Enter, looks at the names in it, and closes it with Escape. */
 async function openIt(page: Page, session: CDPSession, stop: Stop): Promise<string[]> {
-  await page.keyboard.press("Enter");
+  // In a field that also takes words Enter is for the words.
+  await page.keyboard.press(stop.html.startsWith("<input") ? "ArrowDown" : "Enter");
   await page.waitForTimeout(120);
   const inside = [...(await namesIn(session)), ...(await sameNames(session))];
   const isOpen = await page.evaluate(
@@ -99,7 +115,7 @@ async function openIt(page: Page, session: CDPSession, stop: Stop): Promise<stri
       document.querySelector("dialog[open], [data-open][role], :popover-open") !== null,
     stop.n,
   );
-  if (!isOpen) return [`does not open with Enter: ${stop.html}`];
+  if (!isOpen) return [`does not open: ${stop.html}`];
   await page.keyboard.press("Escape");
   await page.waitForTimeout(120);
   const after = await stopNow(page);
@@ -109,7 +125,11 @@ async function openIt(page: Page, session: CDPSession, stop: Stop): Promise<stri
   ];
 }
 async function walk(page: Page, session: CDPSession): Promise<{ faults: string[]; stops: number }> {
-  const faults = [...(await namesIn(session)), ...(await sameNames(session))];
+  const faults = [
+    ...(await namesIn(session)),
+    ...(await sameNames(session)),
+    ...(await doubles(page)),
+  ];
   const seen = new Set<number>();
   for (let i = 0; i < MOST; i++) {
     await page.keyboard.press("Tab");

@@ -34,4 +34,8 @@
     background: var(--k-tint);
     box-shadow: 0 0 0 1px var(--k-accent-ink) inset;
   }
+  /* The soft colour is made for the grounds of the page, not for this tint. */
+  [data-k="choice"][data-card]:has([data-checked]) [data-k="choice-hint"] {
+    color: var(--k-on-tint);
+  }
 }

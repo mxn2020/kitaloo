@@ -13,6 +13,8 @@ export interface PartLooks {
   card?: "box" | "fill" | "bare";
   /** lines: rules between rows · grid: every cell · zebra: every second row · cards: each row its own sheet */
   table?: "lines" | "grid" | "zebra" | "cards";
+  /** lines: rules between things · cards: each its own sheet · plain: only room between them */
+  list?: "lines" | "cards" | "plain";
   badge?: "tint" | "line" | "solid";
   /** side: wide side bar · rail: narrow icons · top: one bar above · page: a centred column, the places under the title */
   frame?: "side" | "rail" | "top" | "page";

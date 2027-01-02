@@ -1,5 +1,6 @@
 import { type ReactNode, useState } from "react";
 import { Bit, type Pieces } from "../../core/Bit";
+import { fit } from "../../core/fit";
 import { useKit } from "../../core/context";
 import { trouble } from "../../core/save";
 import { Banner } from "../../parts/banner/Banner";
@@ -181,7 +182,7 @@ export function Plans(props: PlansProps) {
       )}
       {bills.length > 0 && (
         <section data-k="plans-bills">
-          <h2>{say("plans.bills")}</h2>
+          <h2 style={fit(say("plans.bills"))}>{say("plans.bills")}</h2>
           <ul>
             {bills.map((one) => (
               <li key={one.id}>

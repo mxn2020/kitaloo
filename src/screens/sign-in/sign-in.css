@@ -8,10 +8,12 @@
   }
   [data-k="sign-in-sides"] {
     display: grid;
+    grid-template-columns: minmax(0, 1fr);
     align-items: center;
   }
   [data-k="sign-in-main"] {
     display: grid;
+    grid-template-columns: minmax(0, 1fr);
     gap: var(--k-gap-l);
     width: min(100%, var(--k-sign-in-width, 27rem));
     margin-inline: auto;
@@ -30,7 +32,7 @@
   [data-k="sign-in-title"] {
     margin: 0;
     font-family: var(--k-font-head);
-    font-size: var(--k-h2);
+    font-size: min(var(--k-h2), var(--k-fit, 99rem));
     font-weight: var(--k-head-weight);
     font-stretch: var(--k-head-width);
     letter-spacing: var(--k-head-track);

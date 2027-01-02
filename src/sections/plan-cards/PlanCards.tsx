@@ -1,5 +1,6 @@
 import type { ReactNode } from "react";
 import { Bit, type Pieces } from "../../core/Bit";
+import { fit } from "../../core/fit";
 import { useKit } from "../../core/context";
 import { useValue } from "../../core/useValue";
 import { Badge } from "../../parts/badge/Badge";
@@ -103,7 +104,9 @@ export function PlanCards(props: PlanCardsProps) {
               piece={pieces?.plan}
             >
               <header data-k="plan-head">
-                <Title data-k="plan-name">{one.name}</Title>
+                <Title data-k="plan-name" style={fit(one.name)}>
+                  {one.name}
+                </Title>
                 {isCurrent ? (
                   <Badge kind="good">{say("plan.current")}</Badge>
                 ) : (

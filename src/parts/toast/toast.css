@@ -3,7 +3,8 @@
     position: fixed;
     z-index: 60;
     inset-block-end: max(var(--k-toaster-gap, 1rem), env(safe-area-inset-bottom));
-    inset-inline-end: 1rem;
+    inset-inline: var(--k-toaster-side, auto 1rem);
+    margin-inline: auto;
     display: flex;
     flex-direction: column-reverse;
     gap: 0.6rem;

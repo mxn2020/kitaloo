@@ -1,0 +1,57 @@
+@layer kitaloo.parts {
+  [data-k="text"] {
+    max-width: var(--k-text-width, 42rem);
+    margin: 0;
+    color: var(--_ink, inherit);
+    font-size: inherit;
+    font-weight: inherit;
+    overflow-wrap: anywhere;
+    text-wrap: pretty;
+  }
+  [data-k="text"][data-size="lead"] {
+    font-size: var(--k-text-big);
+    line-height: 1.4;
+  }
+  [data-k="text"][data-size="small"] {
+    font-size: var(--k-text-small);
+    line-height: 1.45;
+  }
+  [data-k="text"][data-strong] {
+    font-weight: var(--k-weight-strong);
+  }
+  [data-k="text"][data-tone="quiet"] {
+    --_ink: var(--k-soft);
+  }
+  [data-k="text"][data-tone="good"] {
+    --_ink: var(--k-good-ink);
+  }
+  [data-k="text"][data-tone="warn"] {
+    --_ink: var(--k-warn-ink);
+  }
+  [data-k="text"][data-tone="bad"] {
+    --_ink: var(--k-bad-ink);
+  }
+  [data-k="title"] {
+    --_size: var(--k-h2);
+    margin: 0;
+    font-family: var(--k-font-head);
+    font-size: min(var(--_size), var(--k-fit, 99rem));
+    font-weight: var(--k-head-weight);
+    font-stretch: var(--k-head-width);
+    letter-spacing: var(--k-head-track);
+    line-height: 1.15;
+    overflow-wrap: break-word;
+    hyphens: auto;
+    text-wrap: balance;
+  }
+  [data-k="title"][data-size="1"] {
+    --_size: var(--k-h1);
+    line-height: 1.04;
+  }
+  [data-k="title"][data-size="3"] {
+    --_size: var(--k-h3);
+  }
+  [data-k="title"][data-size="4"] {
+    --_size: var(--k-h4);
+  }
+}

@@ -16,6 +16,8 @@ export interface ButtonProps extends Omit<ComponentPropsWithRef<"button">, "type
   after?: ReactNode;
   /** At work: a spinner, no second press, and the focus stays. */
   isBusy?: boolean;
+  /** For a button that stays pressed: a star, a filter. It is read aloud as on or off. */
+  isOn?: boolean;
   /** As wide as its place. */
   isWide?: boolean;
   /** With an address it is a real link that looks like a button. */
@@ -39,6 +41,7 @@ export function Button({
   icon,
   after,
   isBusy = false,
+  isOn,
   isWide = false,
   href,
   as,
@@ -57,6 +60,7 @@ export function Button({
     "data-size": size,
     "data-wide": isWide || undefined,
     "data-busy": isBusy || undefined,
+    "data-on": isOn || undefined,
     children: (
       <>
         {(icon || isBusy) && (
@@ -102,6 +106,7 @@ export function Button({
       type={type}
       disabled={disabled}
       aria-busy={isBusy || undefined}
+      aria-pressed={isOn ?? rest["aria-pressed"]}
       onClick={click}
       piece={root}
       {...shared}

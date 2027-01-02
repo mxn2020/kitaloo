@@ -196,7 +196,7 @@ export function DataTable<Row>(props: DataTableProps<Row>) {
                 </th>
               );
             })}
-            {actions && <th data-slim="" aria-label={say("table.actions", { name: "" }).trim()} />}
+            {actions && <td data-slim="" />}
           </tr>
         </thead>
         <tbody>

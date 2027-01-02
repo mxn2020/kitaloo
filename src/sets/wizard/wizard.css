@@ -59,7 +59,7 @@
     margin: 0;
     outline: 0;
     font-family: var(--k-font-head);
-    font-size: var(--k-h2);
+    font-size: min(var(--k-h2), var(--k-fit, 99rem));
     font-weight: var(--k-head-weight);
     font-stretch: var(--k-head-width);
     letter-spacing: var(--k-head-track);

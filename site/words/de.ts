@@ -115,6 +115,7 @@ export const de: SiteWords = {
   "edit.tabs": "Reiter",
   "edit.card": "Karten",
   "edit.table": "Tabellen",
+  "edit.list": "Listen",
   "edit.head": "Seitenkopf",
   "edit.take": "Mitnehmen",
   "edit.ts": "Gestaltungsdatei",

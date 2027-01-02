@@ -112,6 +112,7 @@ export const en = {
   "edit.tabs": "Tabs",
   "edit.card": "Cards",
   "edit.table": "Tables",
+  "edit.list": "Lists",
   "edit.head": "Page head",
   "edit.take": "Take it with you",
   "edit.ts": "Theme file",

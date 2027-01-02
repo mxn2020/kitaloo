@@ -35,6 +35,7 @@ const LOOKS = {
   tabs: ["line", "box", "folder"],
   card: ["box", "fill", "bare"],
   table: ["lines", "grid", "zebra", "cards"],
+  list: ["lines", "cards", "plain"],
   head: ["plain", "band", "centre"],
 } as const satisfies Partial<Record<keyof PartLooks, readonly string[]>>;
 const NAMES = {
@@ -44,6 +45,7 @@ const NAMES = {
   tabs: "edit.tabs",
   card: "edit.card",
   table: "edit.table",
+  list: "edit.list",
   head: "edit.head",
 } as const;
 

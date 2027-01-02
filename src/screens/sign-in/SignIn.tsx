@@ -1,5 +1,6 @@
 import { type ReactNode, useState } from "react";
 import { Bit, type Pieces } from "../../core/Bit";
+import { fit } from "../../core/fit";
 import { Banner } from "../../parts/banner/Banner";
 import { Button } from "../../parts/button/Button";
 import { Divider } from "../../parts/divider/Divider";
@@ -253,7 +254,7 @@ export function SignIn(props: SignInProps) {
       <div data-k="sign-in-sides">
         <Bit k="sign-in-main" piece={pieces?.form}>
           {brand && <div data-k="sign-in-brand">{brand}</div>}
-          <Bit as="h1" k="sign-in-title" piece={pieces?.title}>
+          <Bit as="h1" k="sign-in-title" style={fit(say(titles[step]))} piece={pieces?.title}>
             {say(titles[step])}
           </Bit>
           {lead && (step === first || step === "up") && <p data-k="sign-in-lead">{lead}</p>}

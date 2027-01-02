@@ -114,6 +114,7 @@ export const nl: SiteWords = {
   "edit.tabs": "Tabs",
   "edit.card": "Kaarten",
   "edit.table": "Tabellen",
+  "edit.list": "Lijsten",
   "edit.head": "Paginakop",
   "edit.take": "Neem het mee",
   "edit.ts": "Themabestand",

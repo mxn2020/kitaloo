@@ -1,6 +1,7 @@
 import { Radio } from "@base-ui/react/radio";
 import { RadioGroup } from "@base-ui/react/radio-group";
 import { bit, type Pieces } from "../../core/Bit";
+import { Seat } from "../../core/Seat";
 import { Field, type FieldPiece, type FieldShared } from "../field/Field";
 import type { Option } from "../select/Select";
 
@@ -35,17 +36,18 @@ export function Segments<V extends string = string>(props: SegmentsProps<V>) {
         disabled={props.isDisabled}
       >
         {options.map((one) => (
-          <Radio.Root
-            key={one.value}
-            {...bit("segment", pieces?.option)}
-            value={one.value}
-            disabled={one.isDisabled}
-            aria-label={one.label}
-            title={isIconOnly ? one.label : undefined}
-          >
-            {one.icon}
-            {!(isIconOnly && one.icon) && <span>{one.label}</span>}
-          </Radio.Root>
+          <Seat key={one.value}>
+            <Radio.Root
+              {...bit("segment", pieces?.option)}
+              value={one.value}
+              disabled={one.isDisabled}
+              aria-label={one.label}
+              title={isIconOnly ? one.label : undefined}
+            >
+              {one.icon}
+              {!(isIconOnly && one.icon) && <span>{one.label}</span>}
+            </Radio.Root>
+          </Seat>
         ))}
       </RadioGroup>
     </Field>

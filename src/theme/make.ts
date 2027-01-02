@@ -21,6 +21,12 @@ function colourVars(light: Colours, dark: Colours): Vars {
   return out;
 }
 
+type Type = NonNullable<Theme["type"]>;
+/** Heavy and wide letters need more room. Measured at the fonts of the eight looks; monospaced ones are all 0.6 wide. */
+function letterOf({ headWidth = 100, headWeight = 700, headTrack = -0.015 }: Type): number {
+  const wide = 0.56 * (headWidth / 100) * (1 + Math.max(0, headWeight - 400) / 2500);
+  return Math.round((wide + headTrack) * 1000) / 1000;
+}
 function typeVars({ type = {} }: Theme): Vars {
   const size = type.size ?? 16;
   const scale = type.scale ?? 1.2;
@@ -50,6 +56,8 @@ function typeVars({ type = {} }: Theme): Vars {
     "--k-head-weight": String(type.headWeight ?? 700),
     "--k-head-track": `${type.headTrack ?? -0.015}em`,
     "--k-head-width": `${type.headWidth ?? 100}%`,
+    // How wide a letter of a heading is, about; core/fit.ts reckons with it.
+    "--k-head-letter": String(letterOf(type)),
     "--k-line-height": String(type.line ?? 1.5),
   };
 }

@@ -28,6 +28,7 @@ export const airmail: Theme = {
     tabs: "folder",
     card: "box",
     table: "lines",
+    list: "lines",
     badge: "line",
     frame: "side",
     head: "centre",

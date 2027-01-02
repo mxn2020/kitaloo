@@ -1,5 +1,6 @@
 import type { ReactNode } from "react";
 import { Bit, type Pieces } from "../../core/Bit";
+import { fit } from "../../core/fit";
 import { useKit } from "../../core/context";
 import { sayWhen, stampOf } from "../../core/say";
 import { Banner } from "../../parts/banner/Banner";
@@ -83,7 +84,7 @@ export function LegalPage(props: LegalPageProps) {
       )}
       {sections.map((one) => (
         <Bit as="section" key={one.id} k="legal-section" id={one.id} piece={pieces?.section}>
-          <h2>{one.title}</h2>
+          <h2 style={fit(one.title)}>{one.title}</h2>
           <div>{one.content}</div>
         </Bit>
       ))}

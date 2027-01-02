@@ -1,5 +1,6 @@
 import { type ReactElement, type ReactNode, useId, useState } from "react";
 import type { Pieces } from "../../core/Bit";
+import { fit } from "../../core/fit";
 import { trouble } from "../../core/save";
 import { enParts } from "../../words/en/parts";
 import { useWords } from "../../words/useWords";
@@ -62,7 +63,7 @@ export function Confirm(props: ConfirmProps) {
         data-size="small"
       >
         <header data-k="dialog-head">
-          <h2 data-k="dialog-title" id={id}>
+          <h2 data-k="dialog-title" id={id} style={fit(title)}>
             {title}
           </h2>
         </header>

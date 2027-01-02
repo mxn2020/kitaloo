@@ -1,5 +1,6 @@
 import { type ReactNode, useEffect, useState } from "react";
 import { Bit, type Pieces } from "../../core/Bit";
+import { fit } from "../../core/fit";
 import { Accordion } from "../../parts/accordion/Accordion";
 import { EmptyState } from "../../parts/empty-state/EmptyState";
 import { SearchField } from "../../parts/search-field/SearchField";
@@ -91,7 +92,7 @@ export function Answers(props: AnswersProps) {
       )}
       {groups.map((group) => (
         <Bit as="section" key={group} k="answers-group" piece={pieces?.group}>
-          {group && <Title>{group}</Title>}
+          {group && <Title style={fit(group)}>{group}</Title>}
           <Accordion
             level={group ? ((level + 1) as 3 | 4) : level}
             value={open}

@@ -26,6 +26,7 @@ export const indexCards: Theme = {
     tabs: "folder",
     card: "box",
     table: "lines",
+    list: "cards",
     badge: "tint",
     frame: "top",
     head: "plain",

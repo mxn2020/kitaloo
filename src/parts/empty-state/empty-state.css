@@ -9,10 +9,16 @@
     color: var(--k-accent-ink);
     font-size: 2rem;
   }
+  [data-k="empty-state"][data-kind="bad"] {
+    border-inline-start: max(3px, var(--k-border)) solid var(--k-bad-ink);
+  }
+  [data-k="empty-state"][data-kind="bad"] > [data-k="empty-picture"] {
+    color: var(--k-bad-ink);
+  }
   [data-k="empty-title"] {
     margin: 0;
     font-family: var(--k-font-head);
-    font-size: var(--k-h3);
+    font-size: min(var(--k-h3), var(--k-fit, 99rem));
     font-weight: var(--k-head-weight);
     font-stretch: var(--k-head-width);
     letter-spacing: var(--k-head-track);

@@ -42,6 +42,18 @@ export function applyDisplay({ letters, isStill }: Display): void {
   root.toggleAttribute("data-still", isStill);
 }
 /**
+ * A few lines of script for the `<head>`: they put light or dark, letters and movement on the page before it is drawn,
+ * so that a dark page does not begin with a white flash. Write them into the page on your server, or into a file of
+ * their own when your rules forbid scripts inside the page.
+ *
+ * @example
+ * const html = `<head><script>${displayScript()}</script>`;
+ */
+export function displayScript(rememberAs = "kitaloo.display"): string {
+  const key = JSON.stringify(rememberAs).replaceAll("<", "\\u003c");
+  return `try{let d=JSON.parse(localStorage.getItem(${key})),r=document.documentElement,n=d&&d.letters;if(d){if(/^(light|dark)$/.test(d.mode))r.style.colorScheme=d.mode;if(n>=${LETTERS.least}&&n<=${LETTERS.most}&&n!==1)r.style.fontSize=Math.round(n*100)+"%";if(d.isStill===true)r.setAttribute("data-still","")}}catch{}`;
+}
+/**
  * Keeps what somebody chose on this device and applies it to the page: the letters through the font size of the root
  * (every size of the kit follows it), less movement as `data-still` there. Give `mode` to your `Kit`.
  *
@@ -63,6 +75,8 @@ export function useDisplay(rememberAs = "kitaloo.display"): [Display, (next: Dis
   );
   useEffect(() => {
     applyDisplay(value);
+    // What `displayScript` put there before the first picture follows the choice from now on.
+    document.documentElement.style.colorScheme = value.mode === "system" ? "" : value.mode;
   }, [value]);
   const set = (next: Display) => {
     const store = storeOf(rememberAs);

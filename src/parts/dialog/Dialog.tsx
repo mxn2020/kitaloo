@@ -1,5 +1,6 @@
 import { type ReactElement, type ReactNode, useId } from "react";
 import { Bit, type Pieces } from "../../core/Bit";
+import { fit } from "../../core/fit";
 import { enParts } from "../../words/en/parts";
 import { useWords } from "../../words/useWords";
 import { IconButton } from "../icon-button/IconButton";
@@ -51,7 +52,7 @@ export function Dialog(props: DialogProps) {
         data-size={size}
       >
         <header data-k="dialog-head">
-          <Bit as="h2" k="dialog-title" id={id} piece={pieces?.title}>
+          <Bit as="h2" k="dialog-title" id={id} style={fit(title)} piece={pieces?.title}>
             {title}
           </Bit>
           <IconButton label={say("close")} look="solid" onClick={() => change(false)}>

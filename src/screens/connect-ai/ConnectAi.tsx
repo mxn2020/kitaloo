@@ -1,5 +1,6 @@
 import type { ReactNode } from "react";
 import { Bit, type Pieces } from "../../core/Bit";
+import { fit } from "../../core/fit";
 import { CopyButton } from "../../parts/copy-button/CopyButton";
 import { Tabs } from "../../parts/tabs/Tabs";
 import { TextField } from "../../parts/text-field/TextField";
@@ -93,7 +94,7 @@ export function ConnectAi(props: ConnectAiProps) {
               />
               {assistant.clients && assistant.clients.length > 0 && (
                 <section data-k="ai-clients">
-                  <h2>{say("ai.clients")}</h2>
+                  <h2 style={fit(say("ai.clients"))}>{say("ai.clients")}</h2>
                   <Accordion
                     items={assistant.clients.map((one) => ({
                       value: one.name,

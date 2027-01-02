@@ -1,5 +1,6 @@
 import { type ReactNode, useEffect, useRef, useState } from "react";
 import { Bit, type Pieces } from "../../core/Bit";
+import { fit } from "../../core/fit";
 import { trouble } from "../../core/save";
 import { Banner } from "../../parts/banner/Banner";
 import { Button } from "../../parts/button/Button";
@@ -126,7 +127,14 @@ export function Wizard(props: WizardProps) {
       </Bit>
       <div data-k="wizard-page" key={step.id}>
         <p data-k="wizard-count">{say("wizard.step", { n: at + 1, all: steps.length })}</p>
-        <Bit as={`h${level}`} k="wizard-title" ref={title} tabIndex={-1} piece={pieces?.title}>
+        <Bit
+          as={`h${level}`}
+          k="wizard-title"
+          ref={title}
+          tabIndex={-1}
+          style={fit(step.title)}
+          piece={pieces?.title}
+        >
           {step.title}
         </Bit>
         {step.lead && <p data-k="wizard-lead">{step.lead}</p>}

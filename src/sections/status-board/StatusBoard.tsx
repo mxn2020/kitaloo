@@ -1,5 +1,6 @@
 import type { CSSProperties, ReactNode } from "react";
 import { Bit, type Pieces } from "../../core/Bit";
+import { fit } from "../../core/fit";
 import { useKit } from "../../core/context";
 import { sayWhen } from "../../core/say";
 import { Badge } from "../../parts/badge/Badge";
@@ -95,7 +96,7 @@ export function StatusBoard(props: StatusBoardProps) {
       </ul>
       {past && (
         <section data-k="status-past">
-          <Title>{say("state.past")}</Title>
+          <Title style={fit(say("state.past"))}>{say("state.past")}</Title>
           {past.length ? (
             <Timeline items={past} level={level === 2 ? 3 : 4} />
           ) : (

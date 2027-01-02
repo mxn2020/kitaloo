@@ -3,7 +3,7 @@
     display: inline-flex;
     align-items: center;
     gap: 0.5em;
-    white-space: nowrap;
+    max-width: 100%;
   }
   [data-k="approval-body"] {
     display: grid;

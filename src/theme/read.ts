@@ -17,6 +17,7 @@ const LOOKS: { readonly [K in keyof Required<PartLooks>]: readonly NonNullable<P
   tabs: ["line", "box", "folder"],
   card: ["box", "fill", "bare"],
   table: ["lines", "grid", "zebra", "cards"],
+  list: ["lines", "cards", "plain"],
   badge: ["tint", "line", "solid"],
   frame: ["side", "rail", "top", "page"],
   head: ["plain", "band", "centre"],

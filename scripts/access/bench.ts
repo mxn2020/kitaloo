@@ -3,7 +3,7 @@ import { existsSync } from "node:fs";
 import { join } from "node:path";
 import { type Browser, chromium, type Page } from "playwright-core";
 import { createServer, type ViteDevServer } from "vite";
-import type { Shown } from "../../bench/main";
+import type { Shown } from "../../bench/drawn";
 import { root } from "../source";
 
 const PORT = 5369;

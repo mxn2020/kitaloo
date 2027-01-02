@@ -8,7 +8,7 @@ import { PageCatcher } from "kitaloo/page-catcher";
 import { PageHead } from "kitaloo/page-head";
 import { Skeleton } from "kitaloo/skeleton";
 import { TextField } from "kitaloo/text-field";
-import { examples, fetchDetails, type PartDetails, partList } from "../parts";
+import { examples } from "../examples";
 import { Code } from "../show/Code";
 import { LookFrame } from "../show/LookFrame";
 import { Rich } from "../show/Rich";
@@ -16,6 +16,7 @@ import { Props } from "../show/Props";
 import { Seen } from "../show/Seen";
 import { Try } from "../show/Try";
 import { useSite } from "../store";
+import { fetchDetails, type PartDetails, partInfos } from "../what";
 import { useSay } from "../words";
 
 /** These need a place of their own on every look: they cover or fill a whole screen. */
@@ -38,7 +39,7 @@ function useDetails(name: string) {
 export default function Part({ name }: { name: string }) {
   const say = useSay();
   const { language } = useSite();
-  const info = partList.find((one) => one.name === name);
+  const info = partInfos.find((one) => one.name === name);
   const { details, isLost } = useDetails(name);
   const [values, setValues] = useState<Readonly<Record<string, string>>>({});
   const Example = examples[name];

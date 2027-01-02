@@ -1,5 +1,7 @@
 /** Other names people look for, in English, German and Dutch: for the search here and for assistants. */
 export const ALSO: Readonly<Record<string, string>> = {
+  stack: "layout grid row column flex container page spacing gap abstand raster indeling",
+  text: "typography heading paragraph title h1 h2 überschrift schrift kop tekst",
   accordion: "collapse disclosure expand faq aufklappen uitklappen",
   avatar: "profile picture face user image bild profilbild gezicht",
   badge: "tag label chip status pill abzeichen etiket",
@@ -66,6 +68,7 @@ export const ALSO: Readonly<Record<string, string>> = {
   form: "validation draft submit formular formulier",
   "message-thread": "chat conversation messages comments inbox unterhaltung gesprek",
   "share-sheet": "share link invite public teilen delen",
+  "item-list": "list rows tiles gallery cards feed results liste kacheln lijst tegels",
   "sortable-list": "reorder drag drop sortieren volgorde",
   wizard: "multi step form assistent stappen",
   answers: "faq help questions accordion hilfe häufige fragen",
