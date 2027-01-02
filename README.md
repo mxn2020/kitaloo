@@ -207,7 +207,7 @@ The folder [example](example) is a complete small app made only from the kit: st
 | ----- | ------ | ----- |
 | 1     | 6.7    | 2.8   |
 | 5     | 46.0   | 5.2   |
-| 20    | 90.2   | 10.3  |
+| 20    | 90.2   | 10.4  |
 | 87    | 159.5  | 20.8  |
 
 <!-- /weights -->
