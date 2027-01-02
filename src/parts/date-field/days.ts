@@ -61,20 +61,34 @@ export function weeksOf(day: Day, first: number): Day[][] {
     Array.from({ length: 7 }, (_, i) => addDays(start, row * 7 + i - before)),
   );
 }
+/** 3 for "mar", "march" or "märz"; undefined when no month begins like that. */
+const monthOf = (word: string, language: string): number | undefined =>
+  Array.from({ length: 12 }, (_, i) => i + 1).find((month) =>
+    (["short", "long"] as const).some((style) => {
+      const name = sayDay(dayOf(2027, month, 1), language, { month: style }).toLowerCase();
+      return name.startsWith(word) || word === name.replace(/\P{L}/gu, "");
+    }),
+  );
 /**
- * Reads what people type: 2027-03-09, 9.3.27, 3/9/2027, 9 3; the order is that of the language. A year of two digits is
+ * Reads what people type: 2027-03-09, 9.3.27, 3/9/2027, 9 3, 9 March 2027; the order is that of the language. A year of two digits is
  * one of the last century when it would otherwise lie after `max` or more than twenty years ahead: 7.4.88 is 1988.
  */
 export function readDay(text: string, language: string, max?: Day): Day | undefined {
   const typed = text.trim();
   if (isDay(typed)) return typed;
   const numbers = typed.match(/\d+/g)?.map(Number);
-  if (!numbers || numbers.length < 2 || numbers.length > 3) return undefined;
+  if (!numbers) return undefined;
   const order = new Intl.DateTimeFormat(language, { dateStyle: "short", timeZone: "UTC" })
     .formatToParts(new Date(0))
     .map((one) => one.type)
     .filter((type) => type === "day" || type === "month" || type === "year");
+  // "Mar 9, 2027": the month is a word, as the field itself writes it.
+  const word = /\p{L}{3,}/u.exec(typed.toLowerCase())?.[0];
+  const named = word ? monthOf(word, language) : 0;
+  if (named === undefined) return undefined;
+  if (named) numbers.splice(order.indexOf("month"), 0, named);
   const wanted = numbers.length === 2 ? order.filter((one) => one !== "year") : order;
+  if (numbers.length !== wanted.length) return undefined;
   const found = Object.fromEntries(wanted.map((type, i) => [type, numbers[i]]));
   const now = partsOf(today())[0];
   const given = found.year ?? now;

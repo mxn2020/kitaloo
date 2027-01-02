@@ -12,6 +12,7 @@
   /* An amount of money has to be read in full: where it is narrow it needs the room of the two buttons. */
   [data-k="field-box"][data-number="long"] {
     container-type: inline-size;
+    contain-intrinsic-inline-size: 13.5rem;
   }
   @container (max-width: 11rem) {
     [data-number="long"] > [data-k="number-step"][data-k] {

@@ -7,7 +7,7 @@ import { enBasic } from "../../words/en/basic";
 import { useWords } from "../../words/useWords";
 import { Field, type FieldPiece, type FieldShared } from "../field/Field";
 import { IconMinus, IconPlus } from "../icon/icons";
-import { readForeign } from "./foreign";
+import { readForeign } from "../../core/readNumber";
 
 export interface NumberFieldProps extends FieldShared {
   value?: number | null;

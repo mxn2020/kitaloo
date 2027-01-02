@@ -45,7 +45,7 @@
   [data-k="form"]:has(> [data-sticky])
     > [data-k="form-fields"]
     :is(a, button, input, textarea, [tabindex]) {
-    scroll-margin-block-end: calc(var(--k-app-frame-below, 0px) + 10rem);
+    scroll-margin-block-end: calc(var(--k-app-frame-below, 0px) + 13rem);
   }
   [data-k="form-state"] {
     color: var(--k-soft);

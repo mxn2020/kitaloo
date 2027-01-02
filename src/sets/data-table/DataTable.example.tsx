@@ -1,6 +1,7 @@
 import { useState } from "react";
 import { Button } from "kitaloo/button";
 import { type Column, DataTable } from "kitaloo/data-table";
+import { readNumber } from "kitaloo/number-field";
 import { toast } from "kitaloo/toast";
 
 interface Repair {
@@ -35,7 +36,7 @@ export default function Example() {
       align: "end",
       get: (one) => one.price,
       onEdit: (row, text) => {
-        const price = Number(text.replace(",", "."));
+        const price = readNumber(text, "en") ?? -1;
         if (!(price >= 0)) throw new Error("Only a number, please");
         setRepairs(repairs.map((one) => (one === row ? { ...one, price } : one)));
       },

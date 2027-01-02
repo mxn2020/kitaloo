@@ -12,7 +12,7 @@ import { parted } from "../../core/split";
 import { IconMenu } from "../../parts/icon/icons";
 import { Sheet } from "../../parts/sheet/Sheet";
 import type { PartLooks } from "../../theme/types";
-import { enSections } from "../../words/en/sections";
+import { enFrame } from "../../words/en/frame";
 import { useWords } from "../../words/useWords";
 
 /** One place of the app. */
@@ -94,7 +94,7 @@ export function AppFrame(props: AppFrameProps) {
     className,
   } = props;
   const { pieces } = props;
-  const say = useWords(enSections);
+  const say = useWords(enFrame);
   const look = useLook("frame", props.look, "side");
   const id = useId();
   const isOnline = useOnline();

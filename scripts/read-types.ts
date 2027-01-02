@@ -113,7 +113,9 @@ const elementOf = (name = "") =>
         ? "textarea"
         : /Button/.test(name)
           ? "button"
-          : "input";
+          : /Field|Input|Box/.test(name)
+            ? "input"
+            : "div";
 
 /** `function Row()` and `const Row = () =>` are both components. */
 const partIn = (node: ts.Node): ts.FunctionDeclaration | ts.ArrowFunction | undefined =>

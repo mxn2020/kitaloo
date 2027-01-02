@@ -1,12 +1,13 @@
+import { useState } from "react";
 import { useKit, useLook } from "../../core/context";
 import { Checkbox } from "../../parts/checkbox/Checkbox";
 import { DateRangeField, type DayRange } from "../../parts/date-field/DateField";
-import { Field } from "../../parts/field/Field";
 import { IconChevronDown } from "../../parts/icon/icons";
 import { Popover } from "../../parts/popover/Popover";
 import { Select } from "../../parts/select/Select";
 import { Switch } from "../../parts/switch/Switch";
 import { TextField } from "../../parts/text-field/TextField";
+import { numberIn } from "../../core/readNumber";
 import { enDesk } from "../../words/en/desk";
 import { type Say, useWords } from "../../words/useWords";
 import { endsOf, type FilterKind, type Filters } from "./filters";
@@ -25,6 +26,28 @@ export function writeEnds(
   return from ? `${say("filter.from")} ${from}` : to ? `${say("filter.to")} ${to}` : "";
 }
 
+interface EndProps {
+  label: string;
+  value: number | undefined;
+  onChange: (value: number | undefined) => void;
+}
+/** One end of a range. What is typed stays as it is; the number is read with the marks of any language. */
+function End({ label, value, onChange }: EndProps) {
+  const { language } = useKit();
+  const [typed, setTyped] = useState("");
+  const isOwn = numberIn(typed, language) === value;
+  return (
+    <TextField
+      label={label}
+      inputMode="decimal"
+      value={isOwn ? typed : (value?.toLocaleString(language, { useGrouping: false }) ?? "")}
+      onChange={(text) => {
+        setTyped(text);
+        onChange(numberIn(text, language));
+      }}
+    />
+  );
+}
 interface ControlProps {
   kind: FilterKind;
   value: Filters[string];
@@ -61,8 +84,7 @@ export function Control<Row>({
     );
   const isAmount = kind.kind === "amount";
   const chosen = Array.isArray(value) ? (value as readonly string[]) : [];
-  // As it was typed: 1.0 is on its way to 1.05.
-  const ends = typeof value === "string" ? value.split("..") : [];
+  const ends = endsOf(value);
   const words = isAmount
     ? writeEnds(value, kind.format, language, say)
     : kind.options
@@ -70,21 +92,22 @@ export function Control<Row>({
         .map((one) => one.label)
         .join(", ");
   const limit = (i: 0 | 1) => (
-    <TextField
+    <End
       label={say(i ? "filter.to" : "filter.from")}
-      type="number"
-      inputMode="decimal"
-      step="any"
-      value={ends[i] ?? ""}
-      onChange={(text) => {
-        const next = [0, 1].map((at) => (at === i ? text : (ends[at] ?? "")));
-        onChange(next[0] || next[1] ? `${next[0]}..${next[1]}` : undefined);
+      value={ends[i]}
+      onChange={(end) => {
+        const [from = "", to = ""] = i ? [ends[0], end] : [end, ends[1]];
+        onChange(from !== "" || to !== "" ? `${from}..${to}` : undefined);
       }}
     />
   );
   return (
     <div data-k="filter-many">
-      <Field label={label} isGroup>
+      {/* Only drawn like a field: inside a real one each box would be read aloud by its name. */}
+      <div data-k="field">
+        <div data-k="field-label" aria-hidden="true">
+          {label}
+        </div>
         <Popover
           align="start"
           trigger={
@@ -123,7 +146,7 @@ export function Control<Row>({
             ))
           )}
         </Popover>
-      </Field>
+      </div>
     </div>
   );
 }

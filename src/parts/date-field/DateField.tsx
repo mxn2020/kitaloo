@@ -38,7 +38,7 @@ function Sheet({ children, piece }: { children: ReactNode; piece?: Pieces<"popup
   );
 }
 /**
- * A day, typed as people write it ("9.3.", "3/9/27") or picked from a month page. The value is always "2027-03-09",
+ * A day, typed as people write it ("3/9/27" in English, "9.3." in German, or with the month as a word) or picked from a month page. The value is always "2027-03-09",
  * so no time zone moves it.
  *
  * @example

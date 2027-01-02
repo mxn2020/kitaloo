@@ -1,4 +1,4 @@
-import { type ReactNode, useRef } from "react";
+import { type ReactNode, useEffect, useRef, useState } from "react";
 import { Bit, type Pieces } from "../../core/Bit";
 import { Banner } from "../../parts/banner/Banner";
 import { Button } from "../../parts/button/Button";
@@ -40,17 +40,22 @@ export function Form<V extends object>(props: FormProps<V>) {
   const { form, children, saveLabel, more, isSticky, columns = 1, className, pieces } = props;
   const say = useWords(enDesk);
   const root = useRef<HTMLFormElement>(null);
-  const wrong = Object.values(form.faults).filter(Boolean).length;
+  const [isUnread, setIsUnread] = useState(false);
+  useEffect(() => {
+    setIsUnread(false);
+  }, [form.values]);
+  const wrong = Object.values(form.faults).filter(Boolean).length + Number(isUnread);
   const send = async () => {
     // A day that could not be read is not among the values: saving would lose it without a word.
-    const isUnread = root.current?.querySelector("[data-unread]");
-    if (isUnread) form.look();
-    else if (await form.save()) return;
+    if (root.current?.querySelector("[data-unread]")) {
+      form.look();
+      setIsUnread(true);
+    } else if (await form.save()) return;
     // The faults are drawn first; then the first one gets the keys.
     requestAnimationFrame(() =>
       root.current
         ?.querySelector<HTMLElement>(
-          '[data-k="field"][data-invalid] :is(input, textarea, button, [tabindex="0"])',
+          '[data-k="field"][data-invalid] :is(input, textarea, button:not([data-k="number-step"]), [tabindex="0"])',
         )
         ?.focus(),
     );

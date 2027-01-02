@@ -66,7 +66,8 @@ export function filterRows<Row>(
       if (one.kind === "one") return has === wanted;
       if (one.kind === "amount") {
         const [from = -Infinity, to = Infinity] = endsOf(wanted);
-        return typeof has === "number" && has >= from && has <= to;
+        // "300 to 100" means the same as "100 to 300".
+        return typeof has === "number" && has >= Math.min(from, to) && has <= Math.max(from, to);
       }
       if (!Array.isArray(wanted) || typeof has !== "string") return false;
       if (one.kind === "many") return wanted.includes(has);

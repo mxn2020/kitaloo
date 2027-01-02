@@ -67,7 +67,9 @@ export function RowsField<Row extends object>(props: RowsFieldProps<Row>) {
   const { widths, addLabel, least = 0, most = Infinity, className, pieces } = props;
   const say = useWords(enRows);
   const root = useRef<HTMLDivElement>(null);
-  const [gone, setGone] = useState<{ row: Row; at: number; name: string } | null>(null);
+  /** What was removed, the last one at the end: each can be brought back. */
+  const [lost, setLost] = useState<readonly { row: Row; at: number; name: string }[]>([]);
+  const gone = lost.at(-1);
   // A row keeps its key while it is changed, so that the focus stays where one types.
   const keys = useRef({ of: new WeakMap<Row, number>(), last: 0 });
   const keyOf = (row: Row): number => {
@@ -82,7 +84,7 @@ export function RowsField<Row extends object>(props: RowsFieldProps<Row>) {
     requestAnimationFrame(() => root.current?.querySelector<HTMLElement>(what)?.focus());
   const goToRow = (i: number) =>
     goTo(
-      `:scope > [data-k="rows"] > :nth-child(${i + 1}) :is(input, textarea, button):not(:disabled)`,
+      `:scope > [data-k="rows"] > :nth-child(${i + 1}) :is(input, textarea, button):not(:disabled, [data-k="number-step"])`,
     );
   const change = (row: Row, more: Partial<Row>) => {
     const next = { ...row, ...more };
@@ -90,7 +92,7 @@ export function RowsField<Row extends object>(props: RowsFieldProps<Row>) {
     onChange(value.map((one) => (one === row ? next : one)));
   };
   const remove = (row: Row, at: number) => {
-    setGone({ row, at, name: nameOf(row, at) });
+    setLost([...lost, { row, at, name: nameOf(row, at) }]);
     onChange(value.filter((one) => one !== row));
     goTo('[data-k="rows-foot"] button');
   };
@@ -142,7 +144,7 @@ export function RowsField<Row extends object>(props: RowsFieldProps<Row>) {
               kind="quiet"
               onClick={() => {
                 onChange(value.toSpliced(gone.at, 0, gone.row));
-                setGone(null);
+                setLost(lost.slice(0, -1));
                 goToRow(Math.min(gone.at, value.length));
               }}
             >
@@ -153,7 +155,7 @@ export function RowsField<Row extends object>(props: RowsFieldProps<Row>) {
             <Button
               icon={<IconPlus />}
               onClick={() => {
-                setGone(null);
+                setLost([]);
                 onChange([...value, fresh()]);
                 goToRow(value.length);
               }}

@@ -16,12 +16,12 @@
     gap: var(--k-gap-l);
     min-width: 0;
   }
-  @container k-beside (max-width: 51.99rem) {
+  @container k-beside (max-width: 43.99rem) {
     [data-narrow="hidden"] > [data-k="beside-in"] > [data-k="beside-side"] {
       display: none;
     }
   }
-  @container k-beside (min-width: 52rem) {
+  @container k-beside (min-width: 44rem) {
     [data-k="beside-in"] {
       grid-template-columns: minmax(0, 1fr) var(--k-beside-side, 20rem);
       column-gap: var(--k-beside-gap, var(--k-gap-xl));

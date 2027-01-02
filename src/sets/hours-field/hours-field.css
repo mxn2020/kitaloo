@@ -1,6 +1,7 @@
 @layer kitaloo.sets {
   [data-k="hours"] {
     container: k-hours / inline-size;
+    width: 100%;
     display: grid;
     grid-template-columns: minmax(0, 1fr);
     justify-items: start;

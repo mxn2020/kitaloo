@@ -13,7 +13,7 @@ export const ALSO: Readonly<Record<string, string>> = {
   checkbox: "tick check häkchen kästchen vinkje",
   "code-input": "otp one time pin verification code bestätigungscode",
   "colour-field": "color picker farbe kleur",
-  combobox: "autocomplete typeahead search select vorschläge",
+  combobox: "searchable autocomplete typeahead search select vorschläge",
   "context-menu": "right click rechtsklick rechtermuisknop",
   "copy-button": "clipboard kopieren kopiëren zwischenablage",
   "date-field":
@@ -54,12 +54,12 @@ export const ALSO: Readonly<Record<string, string>> = {
   "tags-field": "chips multi input stichwörter trefwoorden",
   "text-area": "multiline long text mehrzeilig",
   "text-field":
-    "input textbox eingabe invoer phone number telephone address street email telefon adresse straße",
+    "delivery input textbox eingabe invoer phone number telephone address street email telefon adresse straße",
   "time-field":
     "timepicker clock hour from to time range period start end von bis zeitspanne uhrzeit tijd",
   timeline: "agenda events history activity log feed events verlauf zeitachse tijdlijn",
   toast: "snackbar notification undo benachrichtigung melding",
-  tooltip: "hint help hover",
+  tooltip: "info hint help hover",
   tree: "treeview folders files hierarchy baum ordner boom mappen",
   "approval-card": "approve reject human in the loop freigabe goedkeuring",
   board: "kanban columns cards drag drop trello scrum tafel bord",
@@ -96,15 +96,15 @@ export const ALSO: Readonly<Record<string, string>> = {
   plans: "billing invoices cancel subscription checkout abo rechnungen invoice",
   "sign-in": "login signup register password magic code auth anmelden inloggen",
   beside:
-    "two columns side layout sidebar aside sticky summary split main content spalten neben zusammenfassung kolommen naast",
+    "zwei two columns side layout sidebar aside sticky summary split main content spalten neben zusammenfassung kolommen naast",
   facts:
     "details summary key value description list definition dl overview total sum properties übersicht einzelheiten zusammenfassung angaben gegevens overzicht",
   figures:
-    "stat stats statistic kpi dashboard numbers metrics key figures tile trend change chart graph sparkline money revenue kennzahlen umsatz zahlen cijfers omzet",
+    "line stat stats statistic kpi dashboard numbers metrics key figures tile trend change chart graph sparkline money revenue kennzahlen umsatz zahlen cijfers omzet",
   "slot-field":
     "time slots booking appointment free times availability size chips termin buchung uhrzeiten größe afspraak tijden maat",
   "rows-field":
-    "repeat repeatable field array line items order lines positions add row dynamic list invoice members positionen zeilen regels",
+    "artikel repeat repeatable field array line items order lines positions add row dynamic list invoice members positionen zeilen regels",
   "hours-field":
     "opening hours business hours week schedule weekdays öffnungszeiten sprechzeiten openingstijden",
 };

@@ -19,6 +19,7 @@ New
 - `Grid columns={3}`: never more beside each other, so three cards fill a wide page
 - `Switch isLabelHidden`, and `useForm` gives `canRestore` and `restore`
 - `isClosed` of a `DateField` may answer with a sentence: "Closed on Mondays". Before `min` and after `max` the field names the day
+- `readNumber("1.250,50", "de")` from `kitaloo/number-field` for fields and cells of your own
 - `hasUnsaved()` from `kitaloo/form` tells your router or sheet that something typed is not saved, and `form.look()` shows the faults without saving
 - `DataTable page` and `onPage`: the app can hold the page, for the address or the way back. Days may be "2027-03-09" and follow `format`
 - Every part's page, its JSON and `llms.txt` show the shapes of columns, options, filters and forms. `/parts/kit.json` and `/parts/theme.json` are new, and the search knows other names for things, in three languages
@@ -46,6 +47,8 @@ Mended
 - `Page` and a `DataTable` with pages on the same screen ruined each other: the page was centred and squeezed, and turned grey under the mouse
 - A day that was typed into a `DateField` and is closed or cannot be read was lost without a word when the form was saved. Now the form leads to it, and a closed day is called closed
 - A `NumberField` read "240,50" in English as 24,050 without a word. Marks of the other kind are now understood while they can only mean one thing; "1,250" stays a thousand and more
+- A list of several choices in `FilterBar`, and every `Popover` low on a page, made the page jump to its end when it opened, and each choice was read aloud by the name of the filter
+- A `DateField` could not read a month in words, not even the one it had written itself: "Mar 9, 2027"
 - A `DateField` read the birthday 7.4.88 as 2088. Two digits are now a year of the last century when `max` or good sense say so
 - On phones the bar for thumbs covered the save row of a form, and what the keys led to
 - The chosen day of a calendar could hardly be read while the mouse was on it
