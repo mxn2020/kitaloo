@@ -19,12 +19,19 @@ New
 - Values where only a CSS rule helped before: `--k-button-danger-ground`, `--k-button-quiet-line`, `--k-button-on-ground`, `--k-sheet-head-pad`, `--k-sheet-title-text`, `--k-sheet-body-pad`, `--k-dialog-title-text`, `--k-code-digit-ground`, `--k-code-digit-font`, `--k-toaster-side` and more on the pages of these parts
 - A complete small app in the folder `example`, built only with the kit, to look at and to copy
 
+Better
+
+- What one, five and twenty units weigh is measured at the finished package for every change and stands in the guide
+- Every example is drawn on a server first and taken over by the browser, for every change
+- The website begins with 376 kB of script, where it was 405
+
 Mended
 
 - In a `RadioGroup` every choice was read aloud with the name of the group and never with its own. Now each has its own name, and no id is there twice, also in `Segments` and `Rating`
 - Headings in letters of twice the size broke inside words on phones. Now they shrink until the longest word fits, and never below normal text
 - The hint under a chosen card of a `RadioGroup` was too pale in the dark in four looks
 - With large letters `ApprovalCard`, `Composer`, `SecretField`, `Rating`, `SignIn` and `PlanCards` were wider than a phone
+- Short messages covered the bar for thumbs on phones. Now they stand above it, and a long word on their button no longer squeezes the message
 - The last column of `DataTable` no longer has an empty heading
 
 What to do

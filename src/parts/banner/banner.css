@@ -3,6 +3,7 @@
     --_ground: var(--k-tint);
     --_ink: var(--k-accent-ink);
     display: flex;
+    flex-wrap: wrap;
     gap: var(--k-gap);
     padding: var(--k-gap);
     border-radius: min(var(--k-banner-corner, var(--k-corner-box)), 24px);
@@ -25,10 +26,11 @@
     color: var(--_ink);
   }
   [data-k="banner-body"] {
-    flex: 1;
-    min-width: 0;
+    flex: 1 1 0;
+    min-width: min-content;
+    max-width: 100%;
     line-height: 1.45;
-    overflow-wrap: anywhere;
+    overflow-wrap: break-word;
   }
   [data-k="banner-title"] {
     display: block;

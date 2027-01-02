@@ -26,7 +26,7 @@ export function fit(title: ReactNode): CSSProperties | undefined {
       .split(/[ \n\t\u00AD/–—-]+/)
       .map(widthOf),
   );
-  if (longest < 5) return undefined;
+  if (longest < 3) return undefined;
   return {
     "--k-fit": `max(var(--k-text), calc(88cqi / ${Math.round(longest * 10) / 10} / var(--k-head-letter, 0.6)))`,
   } as CSSProperties;
