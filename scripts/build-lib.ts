@@ -68,17 +68,30 @@ for (const one of entries) {
   const code = readFileSync(file, "utf8");
   writeFileSync(file, code.replaceAll('"../css/', `"${up}css/`));
 }
-/** Frameworks that render on a server must know which files need the browser; themes and words do not. */
-for (const folder of ["entry", "bare", "shared"])
-  for (const name of readdirSync(join(out, folder))) {
-    if (!name.endsWith(".js")) continue;
-    const file = join(out, folder, name);
-    const code = readFileSync(file, "utf8");
-    const isLive =
-      /from "(react|@base-ui)|export \* from|shared\//.test(code) &&
-      !/^(theme|looks)\.js$/.test(name);
-    if (isLive) writeFileSync(file, `"use client";\n${code}`);
-  }
+/**
+ * Frameworks that render on a server must know which files need the browser. That is every file that brings React or
+ * Base UI along, itself or through another one. Themes and words do not: a server may call their functions.
+ */
+const live = new Map<string, boolean>();
+function isLive(file: string): boolean {
+  const known = live.get(file);
+  if (known !== undefined) return known;
+  live.set(file, false);
+  const code = readFileSync(file, "utf8");
+  const near = [...code.matchAll(/(?:from|import) ?"(\.[^"]+\.js)"/g)];
+  const is =
+    /from ?"(?:react|@base-ui)/.test(code) ||
+    near.some((one) => isLive(join(file, "..", one[1] ?? "")));
+  live.set(file, is);
+  return is;
+}
+const made = ["entry", "bare", "shared"].flatMap((folder) =>
+  readdirSync(join(out, folder))
+    .filter((one) => one.endsWith(".js"))
+    .map((one) => join(out, folder, one)),
+);
+for (const file of made.filter(isLive))
+  writeFileSync(file, `"use client";\n${readFileSync(file, "utf8")}`);
 execFileSync(
   join(root, "node_modules/.bin/tsc"),
   ["-p", "tsconfig.lib.json", "--outDir", join(out, "types")],

@@ -9,6 +9,7 @@
     border-radius: var(--k-avatar-corner, min(50%, calc(var(--k-corner) * 1.8)));
     /* Everybody gets a hue near the accent's, in the lightness of its tint, so that writing on it is readable. */
     background: oklch(from var(--k-tint) l 0.075 calc(h + var(--_hue)));
+    box-shadow: inset 0 0 0 1px var(--k-line);
     color: var(--k-on-tint);
     font-size: calc(var(--_size) * 0.4);
     font-weight: var(--k-weight-strong);

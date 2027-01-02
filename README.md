@@ -3,7 +3,7 @@
 React 19 parts, sets and whole screens with one theme engine. Change a few values and everything follows, in light and dark.
 
 - **87 units**: 57 parts, 15 sets (form, filter bar, item list, table, board, command palette, composer, message thread, wizard, share sheet …), 9 sections (app frame, page foot, plan cards, questions, changelog, status …) and 6 screens (sign-in, account, plans, connect an AI, legal page, not found)
-- **Eight looks** that share no layout, and an engine that makes yours from two colours
+- **Eight looks** that share no layout, and an engine that makes yours from one colour, a typeface and "calm" or "loud"
 - **Readable always**: the engine moves every colour until writing on it has 4.5:1, normal text 7:1
 - **Plain CSS** in cascade layers; no Tailwind, no runtime styling
 - Keyboard and screen reader behaviour from [Base UI](https://base-ui.com) (MIT)
@@ -12,22 +12,177 @@ React 19 parts, sets and whole screens with one theme engine. Change a few value
 
 Not on npm yet, and names may still change until 1.0; [CHANGELOG.md](CHANGELOG.md) says what to do each time.
 
-## Use it
+## From an empty folder to a page
+
+These steps are followed word by word on GitHub at every change, in a fresh folder, and the page is opened afterwards. Should one of them not work for you, it is a fault of ours: please open an issue. You need Node 22 or newer.
+
+<!-- start:vite -->
+
+**1. Make an app and install the kit.** The second package is the typeface of the example; take any you like, or leave it out.
 
 ```sh
+npm create vite@latest harbour -- --template react-ts --no-interactive
+cd harbour
+npm install
+npm install https://github.com/mxn2020/kitaloo/releases/download/v0.5.0/kitaloo-0.5.0.tgz
+npm install @fontsource-variable/archivo
+```
+
+**2. `src/main.tsx`**: write this in place of what is there. The line for `index.css` is gone on purpose: the sample rules of Vite lie outside a layer, and such rules are stronger than the kit.
+
+```tsx
+// src/main.tsx
+import "@fontsource-variable/archivo/wdth.css";
+import { StrictMode } from "react";
+import { createRoot } from "react-dom/client";
+import App from "./App";
+
+createRoot(document.getElementById("root")!).render(
+  <StrictMode>
+    <App />
+  </StrictMode>,
+);
+```
+
+**3. `src/look.ts`**: your look. The colour of your brand, the name of your typeface, and whether you are `calm` or `loud`. All else is worked out, for light and dark.
+
+```ts
+// src/look.ts
+import { brandTheme } from "kitaloo/theme";
+
+export const look = brandTheme({
+  name: "Harbour",
+  colour: "#0b5468",
+  font: "Archivo",
+  voice: "calm",
+});
+```
+
+**4. `src/App.tsx`**: a whole page.
+
+```tsx
+// src/App.tsx
+import { AppFrame } from "kitaloo/app-frame";
+import { Badge } from "kitaloo/badge";
+import { Button } from "kitaloo/button";
+import { IconCalendar, IconHome, IconPlus } from "kitaloo/icon";
+import { Item, ItemList } from "kitaloo/item-list";
+import { Kit } from "kitaloo/kit";
+import { PageHead } from "kitaloo/page-head";
+import { Page } from "kitaloo/stack";
+import { toast, Toaster } from "kitaloo/toast";
+import { look } from "./look";
+
+const places = [
+  { id: "boats", label: "Boats", href: "/", icon: <IconHome /> },
+  { id: "berths", label: "Berths", href: "/berths", icon: <IconCalendar /> },
+];
+
+export default function App() {
+  return (
+    <Kit theme={look} mode="system">
+      <AppFrame brand="Harbour" places={places} here="boats">
+        <Page>
+          <PageHead
+            title="Boats"
+            lead="Two are in, one is out until Friday."
+            actions={
+              <Button kind="main" icon={<IconPlus />} onClick={() => toast("Berth 4 is free")}>
+                New boat
+              </Button>
+            }
+          />
+          <ItemList label="Boats" kind="tiles">
+            <Item title="Marie" note="Berth 2" badge={<Badge kind="good">In</Badge>} />
+            <Item title="Seeadler" note="Berth 7" badge={<Badge kind="good">In</Badge>} />
+            <Item title="Oleander" note="Back on Friday" badge={<Badge kind="warn">Out</Badge>} />
+          </ItemList>
+        </Page>
+      </AppFrame>
+      <Toaster />
+    </Kit>
+  );
+}
+```
+
+<!-- /start:vite -->
+
+`npm run dev` shows it. `npm run build` packs it.
+
+### A page drawn on a server
+
+With Next.js. The look is worked out on the server; the parts say themselves that they also need the browser, so you write `"use client"` only where you use `useState` or `onClick`.
+
+<!-- start:next -->
+
+```sh
+npx create-next-app@latest harbour-next --yes --ts --app --no-src-dir --no-tailwind --no-eslint --use-npm
+cd harbour-next
 npm install https://github.com/mxn2020/kitaloo/releases/download/v0.5.0/kitaloo-0.5.0.tgz
 ```
 
-The file holds the built package; nothing is built on your side. Your lock file keeps its checksum.
+```tsx
+// app/layout.tsx
+import { Kit } from "kitaloo/kit";
+import { brandTheme, displayScript } from "kitaloo/theme";
+import type { ReactNode } from "react";
+
+const look = brandTheme({ name: "Harbour", colour: "#c22f3d", font: "Georgia", voice: "calm" });
+
+export const metadata = { title: "Harbour" };
+
+export default function Layout({ children }: { children: ReactNode }) {
+  return (
+    <html lang="en" suppressHydrationWarning>
+      <head>
+        <script dangerouslySetInnerHTML={{ __html: displayScript() }} />
+      </head>
+      <body>
+        <Kit theme={look} mode="system">
+          {children}
+        </Kit>
+      </body>
+    </html>
+  );
+}
+```
 
 ```tsx
-import { Kit } from "kitaloo/kit";
+// app/page.tsx
+import { AppFrame } from "kitaloo/app-frame";
 import { Button } from "kitaloo/button";
+import { IconHome } from "kitaloo/icon";
+import { PageHead } from "kitaloo/page-head";
+import { Page } from "kitaloo/stack";
 
-<Kit theme={{ name: "Mine", colour: { accent: "#0b5468", ground: "#f1f6f6" } }}>
-  <Button kind="main">Send invoice</Button>
-</Kit>;
+export default function Boats() {
+  return (
+    <AppFrame
+      brand="Harbour"
+      places={[{ id: "boats", label: "Boats", href: "/", icon: <IconHome /> }]}
+      here="boats"
+    >
+      <Page>
+        <PageHead
+          title="Boats"
+          lead="Drawn on the server."
+          actions={
+            <Button kind="main" href="/new">
+              New boat
+            </Button>
+          }
+        />
+      </Page>
+    </AppFrame>
+  );
+}
 ```
+
+<!-- /start:next -->
+
+Another server with Vite: add `ssr: { noExternal: ["kitaloo"] }` to `vite.config.ts`. Node by itself cannot read the CSS that each part brings along; Vite can, once it packs the kit.
+
+### What else you will need soon
 
 Each unit is its own import and brings its own CSS. There is no import for everything.
 

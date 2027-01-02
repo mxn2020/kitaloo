@@ -4,3 +4,5 @@ export * from "../theme/make";
 export * from "../theme/colour";
 export * from "../theme/colours";
 export * from "../theme/read";
+export * from "../theme/brand";
+export { displayScript } from "../theme/display";

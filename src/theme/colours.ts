@@ -99,8 +99,9 @@ export function coloursOf(theme: Theme, isDarkMode: boolean): Colours {
   const g = toLch(ground);
   const ownPaper = typeof colour.paper === "string" ? undefined : colour.paper;
   const lifted = toHex({
-    l: isDark ? g.l + 0.05 : Math.min(1, g.l + 0.045),
-    c: isDark ? g.c : g.c * 0.25,
+    // Nearly white on any light ground: half-way between, a strong ground gives paper like cardboard.
+    l: isDark ? g.l + 0.05 : Math.min(1, Math.max(0.985, g.l + 0.045)),
+    c: isDark ? g.c : g.c * 0.2,
     h: g.h,
   });
   const given = typeof colour.paper === "string" && toLch(colour.paper).l > 0.5 !== isDark;

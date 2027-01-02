@@ -23,9 +23,14 @@ function colourVars(light: Colours, dark: Colours): Vars {
 
 type Type = NonNullable<Theme["type"]>;
 /** About how wide an "n" is. Letters that are wide and heavy at once grow faster than either number says. */
-function letterOf({ headWidth = 100, headWeight = 700, headTrack = -0.015 }: Type): number {
+function letterOf(type: Type): number {
+  const { headWidth = 100, headWeight = 700, headTrack = -0.015 } = type;
+  // In typewriter letters an "i" is as wide as an "m".
+  const plain = /mono|courier|code/i.test((type.head ?? type.body ?? "").split(",")[0] ?? "")
+    ? 0.77
+    : 0.6;
   const stretch = (headWidth / 100) ** (headWidth > 100 ? 1.5 : 1);
-  const wide = 0.6 * stretch * (1 + Math.max(0, headWeight - 400) / 2500);
+  const wide = plain * stretch * (1 + Math.max(0, headWeight - 400) / 2500);
   return Math.round((wide + headTrack) * 1000) / 1000;
 }
 function typeVars({ type = {} }: Theme): Vars {

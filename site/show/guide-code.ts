@@ -1,25 +1,13 @@
-import { version } from "../../package.json";
 import weights from "../../scripts/weights.json";
+import start from "../made/start.json";
 
 const line = ({ units, js, css }: { units: number; js: number; css: number }) =>
   `${String(units).padStart(5)}   ${js.toFixed(1).padStart(6)} kB   ${css.toFixed(1).padStart(5)} kB`;
 
 export const GUIDE_CODE: Readonly<Record<string, string>> = {
-  install: `npm install https://github.com/mxn2020/kitaloo/releases/download/v${version}/kitaloo-${version}.tgz`,
-  start: `import { Kit } from "kitaloo/kit";
-import { Button } from "kitaloo/button";
-import { toast, Toaster } from "kitaloo/toast";
-
-export function App() {
-  return (
-    <Kit mode="system">
-      <Button kind="main" onClick={() => toast("It works")}>
-        Try it
-      </Button>
-      <Toaster />
-    </Kit>
-  );
-}`,
+  install: start.vite.run,
+  start: `${start.vite.files["src/main.tsx"]}\n${start.vite.files["src/App.tsx"]}`,
+  brand: start.vite.files["src/look.ts"],
   theme: `import { type Theme, themeCss } from "kitaloo/theme";
 
 export const harbour: Theme = {
@@ -28,8 +16,9 @@ export const harbour: Theme = {
     accent: { light: "#0b5468", dark: "#7dd3e4" },
     ground: "#f1f6f6",
   },
-  type: { body: '"Figtree Variable", sans-serif', scale: 1.25 },
+  type: { body: '"Figtree Variable", sans-serif', scale: 1.25, labels: "caps" },
   shape: { corner: 8, border: 1 },
+  texture: "grid",
   looks: { button: "plate", frame: "rail" },
 };
 
@@ -106,14 +95,11 @@ import { readFilters, writeFilters } from "kitaloo/filter-bar";
   value={readFilters(location.search, kinds)}
   onChange={(next) => navigate("/invoices" + writeFilters(next))}
 />`,
-  server: `import { displayScript } from "kitaloo/display-settings";
-import { renderToString } from "react-dom/server";
-
-const html = \`<!doctype html>
-<head><script>\${displayScript()}</script></head>
-<div id="root">\${renderToString(<App />)}</div>\`;
-
-// Where scripts inside a page are forbidden, write it into a file while building.`,
+  server: `${start.next.run}
+${start.next.files["app/layout.tsx"]}
+${start.next.files["app/page.tsx"]}
+// A server of your own with Vite, in vite.config.ts:
+ssr: { noExternal: ["kitaloo"] }`,
   weight: `parts      script     style
 ${weights.map(line).join("\n")}`,
   words: `import { de } from "kitaloo/words/de";

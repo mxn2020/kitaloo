@@ -3,6 +3,7 @@ import { SITE } from "../site/routes";
 import { searchParts } from "../site/search";
 import { coloursOf, pairsOf } from "../src/theme/colours";
 import { contrast, isHex } from "../src/theme/colour";
+import { brandTheme } from "../src/theme/brand";
 import { type LookName, looks } from "../src/theme/looks/index";
 import { themeCss } from "../src/theme/make";
 import { readTheme } from "../src/theme/read";
@@ -55,12 +56,18 @@ export const TOOLS = [
     name: "make_theme",
     title: "Make a theme",
     description:
-      "Makes a theme from a main colour and a ground. The engine works out all other colours for light and dark and keeps writing readable (4.5:1 and more). Gives the theme as JSON, as CSS and as a link to look at it.",
+      "Makes a theme. From a brand: give accent, font and voice (calm or loud), and everything else is worked out, the ground too. Or from a main colour and a ground. The engine works out all other colours for light and dark and keeps writing readable (4.5:1 and more). Gives the theme as JSON, as CSS and as a link to look at it.",
     inputSchema: {
       type: "object",
       properties: {
         accent: text("Main colour as #rrggbb"),
-        ground: text("What the page lies on, as #rrggbb; usually light and nearly grey"),
+        ground: text(
+          "What the page lies on, as #rrggbb; usually light and nearly grey. Leave out to have it worked out from accent",
+        ),
+        voice: text("How the brand holds itself: in the background, or to be remembered", {
+          enum: ["calm", "loud"],
+        }),
+        font: text("Name of the typeface, for instance Lora. The app has to load it"),
         name: text("Name of the look"),
         like: text(
           "Take letters, corners, depth and the drawing of parts from this look; its colours are not used",
@@ -69,7 +76,7 @@ export const TOOLS = [
         corner: { type: "number", description: "Corners in pixels, 0 to 999 (pills)" },
         size: { type: "number", description: "Normal text in pixels, 11 to 26" },
       },
-      required: ["accent", "ground"],
+      required: ["accent"],
       additionalProperties: false,
     },
     annotations: READS,
@@ -150,17 +157,27 @@ const report = (theme: Theme): ToolAnswer => ({
     css: themeCss(theme),
   },
 });
-function make({ accent, ground, name, like, corner, size }: Given): ToolAnswer {
-  for (const [key, value] of Object.entries({ accent, ground }))
+function make({ accent, ground, voice, font, name, like, corner, size }: Given): ToolAnswer {
+  for (const [key, value] of Object.entries({ accent, ground: ground ?? accent }))
     if (typeof value !== "string" || !isHex(value))
       return { body: `${key} has to be a colour like #0b5468`, isBad: true };
   if (like !== undefined && !LOOK_NAMES.includes(like as LookName))
     return { body: `No such look. There are: ${LOOK_NAMES.join(", ")}`, isBad: true };
-  const from: Partial<Theme> = like === undefined ? {} : looks[like as LookName];
+  if (voice !== undefined && voice !== "calm" && voice !== "loud")
+    return { body: "voice is calm or loud", isBad: true };
+  if (font !== undefined && (typeof font !== "string" || font.length > 80))
+    return { body: "font is the name of a typeface", isBad: true };
+  const isBrand = ground === undefined || voice !== undefined || font !== undefined;
+  const brand = brandTheme({
+    colour: String(accent),
+    ...(voice ? { voice } : {}),
+    ...(font ? { font } : {}),
+  });
+  const from: Partial<Theme> = like !== undefined ? looks[like as LookName] : isBrand ? brand : {};
   const theme = readTheme({
     ...from,
     name: typeof name === "string" && name.trim() ? name.trim() : "Mine",
-    colour: { accent, ground },
+    colour: { accent, ground: ground ?? brand.colour.ground },
     type: { ...from.type, ...(size === undefined ? {} : { size }) },
     shape: { ...from.shape, ...(corner === undefined ? {} : { corner, cornerBox: undefined }) },
   });

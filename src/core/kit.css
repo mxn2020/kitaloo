@@ -10,6 +10,13 @@
     -webkit-text-size-adjust: 100%;
     -webkit-tap-highlight-color: transparent;
   }
+  /* A kit that is the whole page reaches its edges, without a line of CSS of yours. Any rule of yours is stronger. */
+  body:has(> [data-k="kit"], > :is(#root, #app, #__next) > [data-k="kit"]) {
+    margin: 0;
+  }
+  :is(body, #root, #app, #__next) > [data-k="kit"] {
+    min-height: 100dvh;
+  }
   [data-k="kit"][data-mode="light"] {
     color-scheme: light;
   }

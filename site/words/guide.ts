@@ -16,16 +16,21 @@ export const GUIDE: Readonly<
       {
         id: "install",
         title: "Install it",
-        text: "One file with the built package, attached to each release. Nothing is built on your side, and your lock file keeps its checksum.",
+        text: "A new app with Vite, then one file with the built package. Nothing is built on your side, and your lock file keeps its checksum. The last line is the typeface of this example; take any you like.",
       },
       {
         id: "start",
         title: "Put it in",
-        text: "Wrap your app in one Kit. Then take parts one by one; each brings its own CSS along, and nothing else is loaded. Without a Kit they work too, in the built-in look.",
+        text: "Two files of the new app get these contents. One Kit goes around everything; each part brings its own CSS along, and nothing else is loaded. index.css of the template is left out on purpose: its rules would be stronger than the kit.",
+      },
+      {
+        id: "brand",
+        title: "Your look from what you have",
+        text: "The colour of your brand, the name of your typeface, and calm or loud. Everything else is worked out from these three, for light and for dark. What comes back is a plain theme that you can change further.",
       },
       {
         id: "theme",
-        title: "Write a theme",
+        title: "Every value yourself",
         text: "Only the main colour and the ground are needed. The engine works out the rest, for light and for dark, and moves every colour until writing on it can be read. For apps that do not use React for the theme, themeCss writes it as a CSS file.",
       },
       {
@@ -61,7 +66,7 @@ export const GUIDE: Readonly<
       {
         id: "server",
         title: "Pages from a server",
-        text: "Every part can be drawn on a server; that is tried for all of them at each change. displayScript belongs into the head: it puts light or dark and the size of letters on the page before anything is drawn.",
+        text: "Here with Next.js. The look is worked out on the server, and the parts say themselves that they also need the browser. displayScript belongs into the head: it puts light or dark and the size of letters on the page before anything is drawn.",
       },
       {
         id: "weight",
@@ -87,16 +92,21 @@ export const GUIDE: Readonly<
       {
         id: "install",
         title: "Installieren",
-        text: "Eine Datei mit dem fertigen Paket, bei jeder Veröffentlichung dabei. Bei Ihnen wird nichts gebaut, und Ihre Lock-Datei behält die Prüfsumme.",
+        text: "Eine neue App mit Vite, dann eine Datei mit dem fertigen Paket. Bei Ihnen wird nichts gebaut, und Ihre Lock-Datei behält die Prüfsumme. Die letzte Zeile ist die Schrift dieses Beispiels; nehmen Sie eine, die Ihnen gefällt.",
       },
       {
         id: "start",
         title: "Einbauen",
-        text: "Umschließen Sie Ihre App mit einem Kit. Dann nehmen Sie Bauteile einzeln; jedes bringt sein CSS mit, und sonst wird nichts geladen. Ohne Kit funktionieren sie auch, im eingebauten Aussehen.",
+        text: "Zwei Dateien der neuen App bekommen diesen Inhalt. Um alles kommt ein Kit; jedes Bauteil bringt sein CSS mit, und sonst wird nichts geladen. index.css der Vorlage fehlt mit Absicht: Ihre Regeln wären stärker als der Baukasten.",
+      },
+      {
+        id: "brand",
+        title: "Ihr Aussehen aus dem, was Sie haben",
+        text: "Die Farbe Ihrer Marke, der Name Ihrer Schrift und ruhig (calm) oder laut (loud). Aus diesen dreien wird alles andere berechnet, hell und dunkel. Heraus kommt eine gewöhnliche Gestaltungsdatei, die Sie weiter ändern können.",
       },
       {
         id: "theme",
-        title: "Gestaltungsdatei schreiben",
+        title: "Jeden Wert selbst",
         text: "Nötig sind nur Hauptfarbe und Untergrund. Den Rest berechnet der Baukasten, hell und dunkel, und verschiebt jede Farbe so weit, bis Schrift darauf lesbar ist. Für Apps, die das Aussehen nicht über React setzen, schreibt themeCss eine CSS-Datei.",
       },
       {
@@ -132,7 +142,7 @@ export const GUIDE: Readonly<
       {
         id: "server",
         title: "Seiten vom Server",
-        text: "Jedes Bauteil lässt sich auf einem Server zeichnen; das wird bei jeder Änderung für alle ausprobiert. displayScript gehört in den head: Es setzt hell oder dunkel und die Schriftgröße, bevor etwas gezeichnet wird.",
+        text: "Hier mit Next.js. Das Aussehen wird auf dem Server berechnet, und die Bauteile sagen selbst, dass sie auch den Browser brauchen. displayScript gehört in den head: Es setzt hell oder dunkel und die Schriftgröße, bevor etwas gezeichnet wird.",
       },
       {
         id: "weight",
@@ -158,16 +168,21 @@ export const GUIDE: Readonly<
       {
         id: "install",
         title: "Installeren",
-        text: "Eén bestand met het gebouwde pakket, bij elke uitgave. Bij jou hoeft niets gebouwd te worden, en je lockbestand bewaart de controlesom.",
+        text: "Een nieuwe app met Vite, dan één bestand met het gebouwde pakket. Bij jou hoeft niets gebouwd te worden, en je lockbestand bewaart de controlesom. De laatste regel is het lettertype van dit voorbeeld; neem er een dat je mooi vindt.",
       },
       {
         id: "start",
         title: "Inbouwen",
-        text: "Zet één Kit om je app. Neem daarna onderdelen één voor één; elk brengt zijn eigen CSS mee en verder wordt er niets geladen. Zonder Kit werken ze ook, in het ingebouwde uiterlijk.",
+        text: "Twee bestanden van de nieuwe app krijgen deze inhoud. Om alles komt één Kit; elk onderdeel brengt zijn eigen CSS mee en verder wordt er niets geladen. index.css van het sjabloon ontbreekt met opzet: die regels zouden sterker zijn dan de bouwdoos.",
+      },
+      {
+        id: "brand",
+        title: "Je uiterlijk uit wat je al hebt",
+        text: "De kleur van je merk, de naam van je lettertype, en rustig (calm) of luid (loud). Uit deze drie wordt al het andere berekend, voor licht en donker. Wat je terugkrijgt is een gewoon thema dat je verder kunt veranderen.",
       },
       {
         id: "theme",
-        title: "Schrijf een thema",
+        title: "Elke waarde zelf",
         text: "Alleen de hoofdkleur en de ondergrond zijn nodig. De rest wordt berekend, voor licht en donker, en elke kleur schuift op tot tekst erop leesbaar is. Voor apps die het thema niet via React zetten, schrijft themeCss een CSS-bestand.",
       },
       {
@@ -203,7 +218,7 @@ export const GUIDE: Readonly<
       {
         id: "server",
         title: "Pagina’s van een server",
-        text: "Elk onderdeel kan op een server worden getekend; dat wordt bij elke wijziging voor allemaal geprobeerd. displayScript hoort in de head: het zet licht of donker en de lettergrootte voordat er iets wordt getekend.",
+        text: "Hier met Next.js. Het uiterlijk wordt op de server berekend, en de onderdelen zeggen zelf dat ze ook de browser nodig hebben. displayScript hoort in de head: het zet licht of donker en de lettergrootte voordat er iets wordt getekend.",
       },
       {
         id: "weight",
